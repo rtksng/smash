@@ -38,13 +38,14 @@ namespace DominoSmash.App
             _time.SlowMotionEnabled = s.slowMotion;
             _session.Input.Sensitivity = 70f * Mathf.Clamp(s.aimSensitivity, 0.3f, 2.5f);
             _session.Input.InvertPitch = s.invertAim;
+            _session.Input.FireWith = s.fireWithButton ? FireControl.Button : FireControl.Release;
             _trajectory.HighContrast = s.highContrastAim;
             _quality.SetPreference(s.qualityTier, s.targetFrameRate);
             ApplyVfxDensity();
             _ui.ApplyAccessibilityClasses();
             if (_session.Level != null && !_inBackdrop)
             {
-                bool arc = s.showAimArc || _armed.Contains(BoosterIds.LongSight);
+                bool arc = s.showAimArc;
                 if (_play.Mode == PlayModes.Daily && _play.Modifier == ChallengeModifier.NoArc) arc = false;
                 _session.Options.ShowTrajectory = arc;
                 _trajectory.SetVisible(arc && _session.State == SessionState.Aiming);
@@ -166,8 +167,34 @@ namespace DominoSmash.App
             if (library == null || _audio == null) return;
             AudioClip clip;
             float volume = 0.6f;
+            float pitch = 1f;
             switch (id)
             {
+                case "whoosh":
+                    clip = library.Whoosh;
+                    volume = 0.4f;
+                    pitch = 1.15f;
+                    break;
+                case "pop":
+                    clip = library.Pop;
+                    volume = 0.5f;
+                    break;
+                case "toggle":
+                    clip = library.Tap;
+                    volume = 0.4f;
+                    pitch = 1.25f;
+                    break;
+                case "chime":
+                    clip = library.Chime;
+                    break;
+                case "star1":
+                case "star2":
+                case "star3":
+                    // Each star of the result rings a little higher than the one before.
+                    clip = library.Star;
+                    volume = 0.85f;
+                    pitch = 1f + 0.12f * (id[4] - '1');
+                    break;
                 case "tap":
                     clip = library.Tap;
                     break;
@@ -189,7 +216,7 @@ namespace DominoSmash.App
                     break;
             }
 
-            if (clip != null) _audio.Play(clip, volume, 1f, 0f, 0.9f);
+            if (clip != null) _audio.Play(clip, volume, pitch, 0f, 0.9f);
         }
     }
 }

@@ -179,7 +179,7 @@ namespace DominoSmash.App
         }
 
         /// <summary>Gets a freshly started level to aiming, passing the level-start card where the UI has one.</summary>
-        private IEnumerator BeginLevel(string cardShot)
+        internal IEnumerator BeginLevel(string cardShot)
         {
             yield return Wait(0.6f);
             if (Router.TopModal != null && Router.TopModal.GetType().Name == "LevelStartModal")
@@ -233,13 +233,15 @@ namespace DominoSmash.App
     /// fresh, throwaway save, saves a screenshot of each, then quits. Used for before/after comparisons and for
     /// checking layouts at several window shapes:
     /// <code>DominoSmash.exe -screen-width 540 -screen-height 960 -screen-fullscreen 0 -ds-screen-tour D:\shots\phone</code>
-    /// Optional: <c>-ds-safe-area left,top,right,bottom</c> (screen pixels cut off by a notch or home indicator).
+    /// Optional: <c>-ds-safe-area left,top,right,bottom</c> (screen pixels cut off by a notch or home indicator);
+    /// <c>-ds-tour-aim</c> adds the aim view of the first, middle and last level of every world (camera checks).
     /// Where the UI has a layout audit, every screenshot is also checked and problems are listed in tour.txt.
     /// </summary>
     public sealed class ScreenTour : MonoBehaviour
     {
         private const string TourArg = "-ds-screen-tour";
         private const string SafeArg = "-ds-safe-area";
+        private const string AimArg = "-ds-tour-aim";
 
         private static string _outputDir;
         private readonly StringBuilder _log = new StringBuilder();
@@ -303,8 +305,49 @@ namespace DominoSmash.App
                 yield break;
             }
 
-            yield return new ScreenWalk(_app, Shot, Problem).Run();
+            var walk = new ScreenWalk(_app, Shot, Problem);
+            yield return walk.Run();
+            if (Array.IndexOf(Environment.GetCommandLineArgs(), AimArg) >= 0) yield return AimGallery(walk);
             Finish();
+        }
+
+        /// <summary>The aim view of the first, middle and last level of every world, aimed along the recorded solution.</summary>
+        private IEnumerator AimGallery(ScreenWalk walk)
+        {
+            List<string> order = _app.Catalog.OrderedLevelIds();
+            var picks = new List<string>();
+            foreach (WorldEntry world in _app.Catalog.worlds)
+            {
+                int n = world.levels.Count;
+                if (n == 0) continue;
+                foreach (int i in new[] { 0, n / 2, n - 1 })
+                {
+                    if (!picks.Contains(world.levels[i])) picks.Add(world.levels[i]);
+                }
+            }
+
+            foreach (string id in picks)
+            {
+                // A throwaway save: finishing the level before it unlocks this one.
+                int index = order.IndexOf(id);
+                if (index > 0) _app.Meta.Data.GetOrAddLevel(order[index - 1]).completed = true;
+                Router.CloseAllModals();
+                _app.ExitToHome();
+                yield return ScreenWalk.Wait(0.5f);
+                _app.PlayCampaignLevel(id);
+                yield return walk.BeginLevel(null);
+                LevelSession session = _app.Session;
+                if (session == null || session.Level.id != id)
+                {
+                    Problem("Level " + id + " did not start");
+                    continue;
+                }
+
+                SolutionDefinition solution = session.Level.solution;
+                if (solution != null && solution.hasSolution) session.Aim.Set(solution.yaw, solution.pitch, solution.power);
+                session.RefreshPreview();
+                yield return Shot("Aim-" + id, 1.3f);
+            }
         }
 
         private void ApplySafeAreaOverride()

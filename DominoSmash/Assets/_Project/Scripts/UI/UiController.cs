@@ -38,14 +38,17 @@ namespace DominoSmash.UI
         /// <summary>Overrides the failure reason text (e.g. a challenge rule that was not met).</summary>
         public string FailNote;
         public string WorldName = "";
+        /// <summary>The level is built and held behind the level-start card until the player taps Play.</summary>
+        public bool AwaitingStart;
 
         public string Title
         {
             get
             {
                 if (Mode == PlayModes.Daily) return "Daily Challenge";
-                if (Mode == PlayModes.Endless) return "Endless · Depth " + ((Endless?.Depth ?? 0) + 1);
-                return WorldNumber + "-" + IndexInWorld + "  " + (Level != null ? Level.name : "");
+                if (Mode == PlayModes.Endless) return "Depth " + ((Endless?.Depth ?? 0) + 1);
+                if (Mode == PlayModes.Custom) return Level != null ? Level.name : "Test level";
+                return "Level " + WorldNumber + "-" + IndexInWorld;
             }
         }
     }
@@ -74,6 +77,10 @@ namespace DominoSmash.UI
         void SetPaused(bool paused);
         void ExitToHome();
         void Fire();
+
+        /// <summary>Releases a level held behind the level-start card (boosters chosen there stay armed).</summary>
+        void ConfirmLevelStart();
+
         bool ToggleBooster(string boosterId);
         bool IsBoosterArmed(string boosterId);
         bool CanUseHint { get; }
@@ -93,7 +100,6 @@ namespace DominoSmash.UI
     public sealed class UiController : MonoBehaviour
     {
         private UIDocument _document;
-        private VisualElement _safe;
         private Rect _lastSafeArea;
         private Vector2Int _lastScreen;
         private readonly SubscriptionBag _subscriptions = new SubscriptionBag();
@@ -112,9 +118,9 @@ namespace DominoSmash.UI
             if (styleSheet != null) root.styleSheets.Add(styleSheet);
             root.AddToClassList("ds-root");
             root.pickingMode = PickingMode.Ignore;
-            _safe = UiKit.El("ds-safe", root);
-            _safe.pickingMode = PickingMode.Ignore;
-            Router = new UiRouter(app, _safe);
+            UiKit.Feedback = id => app.PlaySfx(id);
+            Motion.Clear();
+            Router = new UiRouter(app, root);
             Router.Register(new SplashScreen());
             Router.Register(new ConsentScreen());
             Router.Register(new HomeScreen());
@@ -127,13 +133,16 @@ namespace DominoSmash.UI
             Router.Register(new ShopScreen());
             Router.Register(new AchievementsScreen());
             Router.Register(new CreditsScreen());
+            Router.Register(new EndlessSummaryScreen());
             Router.Register(new PauseModal());
+            Router.Register(new LevelStartModal());
+            Router.Register(new LevelInfoModal());
             Router.Register(new DailyRewardModal());
             Router.Register(new ConfirmModal());
             Router.Register(new SimulatedAdModal());
-            Router.Register(new EndlessSummaryScreen());
             ApplyAccessibilityClasses();
             ApplySafeArea();
+            root.RegisterCallback<GeometryChangedEvent>(_ => ApplySafeArea());
 
             _subscriptions.Add(app.Bus.Subscribe<AchievementUnlocked>(e => Router.Toast(IconKind.Trophy, "Achievement unlocked: " + e.Title)));
             _subscriptions.Add(app.Bus.Subscribe<PurchaseGranted>(e =>
@@ -149,38 +158,51 @@ namespace DominoSmash.UI
             GameSettings s = App.Meta.Data.settings;
             Root.EnableInClassList("high-contrast", s.highContrastAim);
             Root.EnableInClassList("large-text", s.largeText);
+            Motion.Reduced = s.reducedMotion;
         }
 
         /// <summary>True when a screen position (Input System: origin bottom-left) is over interactive UI.</summary>
         public bool IsPointerOverUi(Vector2 screenPosition)
         {
             if (_document == null || _document.rootVisualElement?.panel == null) return false;
+            if (Router != null && Router.IsWiping) return true;
             IPanel panel = _document.rootVisualElement.panel;
             Vector2 panelPosition = RuntimePanelUtils.ScreenToPanel(panel, new Vector2(screenPosition.x, Screen.height - screenPosition.y));
             VisualElement picked = panel.Pick(panelPosition);
             return picked != null && picked.pickingMode == PickingMode.Position && picked != _document.rootVisualElement;
         }
 
+        /// <summary>Converts an Input System screen position (origin bottom-left) to panel coordinates.</summary>
+        public Vector2 ScreenToPanel(Vector2 screenPosition)
+        {
+            IPanel panel = _document != null ? _document.rootVisualElement?.panel : null;
+            return panel == null ? screenPosition : RuntimePanelUtils.ScreenToPanel(panel, new Vector2(screenPosition.x, Screen.height - screenPosition.y));
+        }
+
+        /// <summary>
+        /// Testing only: a safe area in screen pixels used instead of the device's (null: the device's own), so desktop
+        /// screenshot runs and tests can show notch and home-indicator layouts.
+        /// </summary>
+        public static Rect? SafeAreaOverride;
+
         private void ApplySafeArea()
         {
-            if (_safe == null || _document.rootVisualElement.panel == null) return;
-            Rect safe = Screen.safeArea;
+            if (Router == null || _document.rootVisualElement.panel == null) return;
+            Rect safe = SafeAreaOverride ?? Screen.safeArea;
             _lastSafeArea = safe;
             _lastScreen = new Vector2Int(Screen.width, Screen.height);
             IPanel panel = _document.rootVisualElement.panel;
             Vector2 topLeft = RuntimePanelUtils.ScreenToPanel(panel, new Vector2(safe.xMin, Screen.height - safe.yMax));
             Vector2 bottomRight = RuntimePanelUtils.ScreenToPanel(panel, new Vector2(safe.xMax, Screen.height - safe.yMin));
             Vector2 full = RuntimePanelUtils.ScreenToPanel(panel, new Vector2(Screen.width, Screen.height));
-            _safe.style.left = Mathf.Max(0f, topLeft.x);
-            _safe.style.top = Mathf.Max(0f, topLeft.y);
-            _safe.style.right = Mathf.Max(0f, full.x - bottomRight.x);
-            _safe.style.bottom = Mathf.Max(0f, full.y - bottomRight.y);
+            Router.SetSafeInsets(Mathf.Max(0f, topLeft.x), Mathf.Max(0f, topLeft.y), Mathf.Max(0f, full.x - bottomRight.x), Mathf.Max(0f, full.y - bottomRight.y));
         }
 
         private void Update()
         {
             if (Router == null) return;
-            if (Screen.safeArea != _lastSafeArea || Screen.width != _lastScreen.x || Screen.height != _lastScreen.y) ApplySafeArea();
+            Rect safe = SafeAreaOverride ?? Screen.safeArea;
+            if (safe != _lastSafeArea || Screen.width != _lastScreen.x || Screen.height != _lastScreen.y) ApplySafeArea();
             Router.Tick(Time.unscaledDeltaTime);
             var keyboard = UnityEngine.InputSystem.Keyboard.current;
             if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame) Router.HandleBack();

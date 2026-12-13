@@ -48,6 +48,7 @@ namespace DominoSmash.EditorTools
             VisualLibrary visuals = GenerateVisuals();
             AudioLibrary audio = GenerateAudio();
             PanelSettings panel = GeneratePanelSettings();
+            UiAssets.BuildFonts();
             var style = AssetDatabase.LoadAssetAtPath<StyleSheet>(UiDir + "/DominoSmash.uss");
             AppConfig config = LoadOrCreate<AppConfig>(ConfigPath);
             config.Visuals = visuals;
@@ -322,7 +323,8 @@ namespace DominoSmash.EditorTools
             panel.themeStyleSheet = theme;
             panel.scaleMode = PanelScaleMode.ScaleWithScreenSize;
             panel.referenceResolution = new Vector2Int(1080, 1920);
-            panel.screenMatchMode = PanelScreenMatchMode.Shrink;
+            // Expand: the layout always has at least 1080 x 1920 units; taller phones get more height, tablets more width.
+            panel.screenMatchMode = PanelScreenMatchMode.Expand;
             panel.sortingOrder = 0;
             panel.clearColor = false;
             EditorUtility.SetDirty(panel);

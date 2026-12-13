@@ -64,6 +64,12 @@ namespace DominoSmash.Tests
             Assert.IsTrue(app.Meta.Progression.IsUnlocked(firstId), "The first level must be unlocked on a fresh save");
 
             app.PlayCampaignLevel(firstId);
+            // A fresh level waits behind the level-start card (goals and boosters) until PLAY is pressed.
+            Assert.IsTrue(app.Play.AwaitingStart, "A fresh campaign level should wait for PLAY on the level-start card");
+            Assert.IsInstanceOf<LevelStartModal>(app.Ui.Router.TopModal, "The level-start card is not showing");
+            app.ConfirmLevelStart();
+            Assert.IsFalse(app.Play.AwaitingStart);
+            Assert.IsNull(app.Ui.Router.TopModal, "PLAY did not close the level-start card");
             LevelSession session = app.Session;
             deadline = Time.realtimeSinceStartup + 30f;
             while (session.State != SessionState.Aiming && Time.realtimeSinceStartup < deadline)

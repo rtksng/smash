@@ -14,12 +14,6 @@ namespace DominoSmash.App
     {
         private const float VictoryScreenDelay = 1.35f;
         private const float FailureScreenDelay = 0.9f;
-        /// <summary>
-        /// Share of the predicted flight (by length, up to the first contact) that the aim arc shows. Long Sight
-        /// shows all of it plus the impact marker, which only a full arc shows.
-        /// </summary>
-        private const float StandardPreview = 0.6f;
-        private const float LongSightPreview = 1f;
 
         private readonly HashSet<string> _armed = new HashSet<string>();
         private bool _usedBoosterThisAttempt;
@@ -40,6 +34,7 @@ namespace DominoSmash.App
         private void GoHome()
         {
             _ui.Router.Show<HomeScreen>();
+            ShowSaveNotices();
             if (!_dailyRewardOffered && _meta.Daily.CanClaim)
             {
                 _dailyRewardOffered = true;
@@ -61,6 +56,7 @@ namespace DominoSmash.App
 
             if (id == null) return;
             _inBackdrop = true;
+            _play.AwaitingStart = false;
             _session.HoldIntro = true;
             _session.AimLocked = true;
             _time.SetPaused(false);
@@ -216,7 +212,8 @@ namespace DominoSmash.App
             {
                 PlayIntro = true,
                 ShowTrajectory = settings.showAimArc,
-                PreviewMultiplier = StandardPreview,
+                // Everyone sees the whole predicted path up to the first impact, with the impact marker.
+                PreviewMultiplier = 1f,
                 HighDetail = _quality.Tier != QualityTier.Low,
                 Seed = 1
             };
@@ -256,8 +253,12 @@ namespace DominoSmash.App
             _play.LastBonusCoins = 0;
             _play.LastEndlessGain = 0;
             _play.LastReward = default;
-            _session.HoldIntro = false;
-            _session.AimLocked = false;
+            // A fresh campaign or daily level waits behind the level-start card (goals and boosters) until PLAY.
+            // Endless runs keep their pace, and editor/QA launches (Custom) start straight away.
+            bool card = _play.Mode == PlayModes.Campaign || _play.Mode == PlayModes.Daily;
+            _play.AwaitingStart = card;
+            _session.HoldIntro = card;
+            _session.AimLocked = card;
             _session.Load(level, BuildSessionOptions());
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
             PlayMusic(Mathf.Max(1, level.world));
@@ -276,6 +277,7 @@ namespace DominoSmash.App
             _usedBoosterThisAttempt = false;
             _play.Attempt++;
             _play.FailNote = null;
+            _play.AwaitingStart = false;
             _session.HoldIntro = false;
             _session.AimLocked = false;
             _session.Restart(BuildSessionOptions());
@@ -291,7 +293,28 @@ namespace DominoSmash.App
 
         public void Fire()
         {
-            if (_session != null && !_inBackdrop) _session.Fire();
+            if (_session != null && !_inBackdrop && !_play.AwaitingStart) _session.Fire();
+        }
+
+        /// <summary>PLAY on the level-start card: the intro finishes and aiming unlocks. Boosters chosen there stay armed.</summary>
+        public void ConfirmLevelStart()
+        {
+            if (!_play.AwaitingStart || _inBackdrop) return;
+            _play.AwaitingStart = false;
+            _session.HoldIntro = false;
+            _session.AimLocked = false;
+            _ui.Router.Close(_ui.Router.Get<LevelStartModal>());
+            _ui.Router.Get<HudScreen>()?.Refresh();
+        }
+
+        /// <summary>One-off messages about changes made to the save (such as the Long Sight refund), shown once.</summary>
+        private void ShowSaveNotices()
+        {
+            List<string> notices = _meta.Data.notices;
+            if (notices == null || notices.Count == 0) return;
+            for (int i = 0; i < notices.Count; i++) _ui.Router.Toast(IconKind.Coin, notices[i]);
+            notices.Clear();
+            _meta.SaveSystem.MarkDirty();
         }
 
         // ------------------------------------------------------------------ boosters
@@ -304,7 +327,7 @@ namespace DominoSmash.App
         public bool ToggleBooster(string boosterId)
         {
             if (_inBackdrop || _session.Level == null || _play.Mode == PlayModes.Daily) return false;
-            bool canChange = _session.State == SessionState.Aiming && _session.ShotsUsed == 0;
+            bool canChange = (_play.AwaitingStart || _session.State == SessionState.Aiming) && _session.ShotsUsed == 0;
             if (_armed.Contains(boosterId))
             {
                 if (!canChange) return true;
@@ -326,12 +349,6 @@ namespace DominoSmash.App
             {
                 case BoosterIds.HeavyBall:
                     options.ProjectileOverride = on ? "heavy" : BuildSessionOptions().ProjectileOverride;
-                    break;
-                case BoosterIds.LongSight:
-                    options.PreviewMultiplier = on ? LongSightPreview : StandardPreview;
-                    // Long Sight also reveals the arc for players who turned it off in settings.
-                    options.ShowTrajectory = on || BuildSessionOptions().ShowTrajectory;
-                    _trajectory.SetVisible(options.ShowTrajectory && _session.State == SessionState.Aiming);
                     break;
                 case BoosterIds.SecondShot:
                     _session.AddShots(on ? 1 : -1);

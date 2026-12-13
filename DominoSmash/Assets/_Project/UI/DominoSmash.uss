@@ -1,128 +1,767 @@
-/* Domino Smash UI theme: chunky toy buttons, cream panels, bold rounded type. */
-.ds-root { flex-grow: 1; color: #2B2D42; -unity-font-style: bold; font-size: 40px; }
-.ds-layer { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
-.ds-safe { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+/*
+ * DOMINO SMASH - runtime stylesheet.
+ * Tokens and rules: Docs/DesignSystem.md. Reference layout 1080 x 1920 (PanelSettings: scale with screen size,
+ * match mode Expand, so the panel is never smaller than the reference in either direction).
+ * Sprites are painted from C# (Skin.cs); this file owns layout, typography and colour.
+ */
 
-.screen { position: absolute; left: 0; top: 0; right: 0; bottom: 0; opacity: 1; translate: 0 0;
-  transition-property: opacity, translate; transition-duration: 0.24s, 0.24s; transition-timing-function: ease-out-cubic, ease-out-cubic; }
-.screen--hidden { opacity: 0; translate: 0 48px; }
-.screen--backdrop { background-color: rgba(30, 24, 48, 0.55); }
-.screen--menu-bg { background-color: rgba(255, 246, 233, 0.0); }
+/* ------------------------------------------------------------------ root and text */
 
-.center { align-items: center; justify-content: center; }
+.ds-root {
+    flex-grow: 1;
+    -unity-font-definition: url("Fonts/Fredoka-SemiBold-SDF.asset");
+    font-size: 38px;
+    color: rgb(43, 31, 79);
+}
+
+.ds-root Label {
+    margin: 0;
+    padding: 0;
+}
+
+.t-display {
+    -unity-font-definition: url("Fonts/LilitaOne-SDF.asset");
+    color: rgb(255, 255, 255);
+    -unity-text-outline-width: 3px;
+    -unity-text-outline-color: rgb(22, 15, 56);
+    text-shadow: 0px 5px 0px rgba(22, 15, 56, 0.55);
+    -unity-text-align: middle-center;
+}
+
+.t-banner { font-size: 92px; -unity-text-outline-width: 5px; text-shadow: 0px 7px 0px rgba(22, 15, 56, 0.55); }
+.t-title { font-size: 80px; -unity-text-outline-width: 4px; }
+.t-big { font-size: 64px; -unity-text-outline-width: 4px; }
+
+.t-num {
+    -unity-font-definition: url("Fonts/LilitaOne-SDF.asset");
+    font-size: 46px;
+    color: rgb(255, 255, 255);
+    -unity-text-outline-width: 3px;
+    -unity-text-outline-color: rgb(22, 15, 56);
+    -unity-text-align: middle-center;
+}
+
+.t-heading {
+    -unity-font-definition: url("Fonts/Fredoka-Bold-SDF.asset");
+    font-size: 50px;
+    color: rgb(43, 31, 79);
+}
+
+.t-body {
+    font-size: 38px;
+    color: rgb(43, 31, 79);
+    white-space: normal;
+}
+
+.t-caption {
+    font-size: 30px;
+    color: rgba(43, 31, 79, 0.66);
+    white-space: normal;
+}
+
+.t-strong { -unity-font-definition: url("Fonts/Fredoka-Bold-SDF.asset"); }
+.t-light { color: rgb(255, 255, 255); }
+.t-center { -unity-text-align: middle-center; }
+
+/* White Fredoka text on the 3D scene or a dark plate. */
+.t-hud {
+    -unity-font-definition: url("Fonts/Fredoka-Bold-SDF.asset");
+    font-size: 34px;
+    color: rgb(255, 255, 255);
+    -unity-text-outline-width: 2.5px;
+    -unity-text-outline-color: rgb(22, 15, 56);
+    text-shadow: 0px 3px 0px rgba(22, 15, 56, 0.45);
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+.large-text .t-body { font-size: 46px; }
+.large-text .t-caption { font-size: 36px; }
+.large-text .t-hud { font-size: 40px; }
+.large-text .ds-setting__label { font-size: 44px; }
+.large-text .goal__line { font-size: 40px; }
+
+/* ------------------------------------------------------------------ layout helpers */
+
 .row { flex-direction: row; align-items: center; }
 .col { flex-direction: column; }
-.grow { flex-grow: 1; }
-.spacer { flex-grow: 1; }
+.center { align-items: center; justify-content: center; }
+.grow { flex-grow: 1; flex-shrink: 1; }
 .wrap { flex-wrap: wrap; }
 
-.panel { background-color: #FFF6E9; border-radius: 44px; padding: 36px; border-bottom-width: 12px; border-color: rgba(43, 45, 66, 0.18);
-  margin: 24px; }
-.panel--dark { background-color: rgba(43, 45, 66, 0.86); color: #FFFFFF; }
-.card { background-color: #FFFFFF; border-radius: 32px; padding: 24px; margin: 12px; border-bottom-width: 8px; border-color: rgba(43, 45, 66, 0.16); }
-.card--locked { opacity: 0.55; }
+.ds-layer, .screen, .screen__safe, .scrim, .bg, .bg__pattern, .bg__vignette {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
 
-.title { font-size: 92px; -unity-text-align: middle-center; color: #FFFFFF; letter-spacing: 2px;
-  text-shadow: 0 6px 0 rgba(43, 45, 66, 0.45); }
-.title--ink { color: #2B2D42; text-shadow: 0 0 0 rgba(0,0,0,0); }
-.subtitle { font-size: 44px; -unity-text-align: middle-center; color: #FFFFFF; text-shadow: 0 3px 0 rgba(43, 45, 66, 0.35); }
-.heading { font-size: 56px; -unity-text-align: middle-center; margin-bottom: 18px; }
-.body { font-size: 36px; -unity-font-style: normal; white-space: normal; -unity-text-align: upper-left; }
-.small { font-size: 30px; -unity-font-style: normal; white-space: normal; }
-.muted { color: rgba(43, 45, 66, 0.6); }
-.light { color: #FFFFFF; }
+.screen__safe { flex-direction: column; }
+.scrim { background-color: rgba(18, 12, 42, 0.62); }
+.screen--modal .screen__safe { align-items: center; justify-content: center; }
 
-.btn { height: 132px; min-width: 132px; border-radius: 40px; margin: 12px; padding: 0 36px; border-width: 0;
-  border-bottom-width: 14px; border-color: rgba(0, 0, 0, 0.22); background-color: #FFC93C; color: #2B2D42;
-  font-size: 46px; -unity-font-style: bold; -unity-text-align: middle-center; flex-direction: row; align-items: center; justify-content: center;
-  transition-property: scale, translate; transition-duration: 0.08s, 0.08s; }
-.btn:hover { scale: 1.02 1.02; }
-.btn:active { scale: 0.94 0.94; translate: 0 6px; border-bottom-width: 8px; }
-.btn:disabled { opacity: 0.45; }
-.btn--primary { background-color: #1FB5A8; color: #FFFFFF; }
-.btn--accent { background-color: #FF6B5B; color: #FFFFFF; }
-.btn--sky { background-color: #5BC0EB; color: #FFFFFF; }
-.btn--lilac { background-color: #A78BFA; color: #FFFFFF; }
-.btn--mint { background-color: #7DDBA3; color: #2B2D42; }
-.btn--ghost { background-color: rgba(255, 255, 255, 0.92); color: #2B2D42; }
-.btn--big { height: 176px; font-size: 64px; border-radius: 56px; padding: 0 64px; }
-.btn--icon { width: 132px; padding: 0; }
-.btn--round { width: 132px; height: 132px; border-radius: 66px; padding: 0; }
-.btn--fire { width: 260px; height: 260px; border-radius: 130px; padding: 0; background-color: #FF6B5B; color: #FFFFFF; font-size: 56px;
-  border-bottom-width: 18px; }
-.btn--small { height: 96px; font-size: 34px; border-radius: 30px; padding: 0 26px; border-bottom-width: 10px; }
+.ds-column {
+    flex-grow: 1;
+    width: 100%;
+    max-width: 1240px;
+    align-self: center;
+}
 
-.topbar { flex-direction: row; align-items: center; justify-content: space-between; padding: 24px 28px 0 28px; }
-.pill { flex-direction: row; align-items: center; background-color: rgba(255, 255, 255, 0.94); border-radius: 48px; padding: 10px 28px 10px 14px;
-  margin: 8px; border-bottom-width: 8px; border-color: rgba(43, 45, 66, 0.16); font-size: 42px; }
-.pill--dark { background-color: rgba(43, 45, 66, 0.78); color: #FFFFFF; border-color: rgba(0,0,0,0.25); }
-.badge { position: absolute; top: -8px; right: -8px; min-width: 48px; height: 48px; border-radius: 24px; background-color: #FF4F9A;
-  color: #FFFFFF; font-size: 28px; -unity-text-align: middle-center; padding: 0 10px; }
+.shade { position: absolute; left: 0; right: 0; }
+.shade--top { top: 0; }
+.shade--bottom { bottom: 0; }
 
-.icon { width: 64px; height: 64px; flex-shrink: 0; }
-.icon--small { width: 44px; height: 44px; }
-.icon--big { width: 120px; height: 120px; }
-.icon--huge { width: 180px; height: 180px; }
+/* ------------------------------------------------------------------ sprites */
 
-.star { width: 130px; height: 130px; margin: 0 10px; scale: 0 0; rotate: -30deg;
-  transition-property: scale, rotate; transition-duration: 0.35s, 0.35s; transition-timing-function: ease-out-back, ease-out-back; }
-.star--shown { scale: 1 1; rotate: 0deg; }
-.star--mid { width: 170px; height: 170px; translate: 0 -24px; }
+.ds-skin { position: absolute; }
+.ds-icon { flex-shrink: 0; -unity-background-scale-mode: scale-to-fit; }
+.ds-fx { position: absolute; left: 0; top: 0; -unity-background-scale-mode: scale-to-fit; }
 
-.progress { height: 30px; border-radius: 15px; background-color: rgba(43, 45, 66, 0.14); overflow: hidden; flex-grow: 1; }
-.progress__fill { height: 100%; width: 0; border-radius: 15px; background-color: #1FB5A8; transition-property: width; transition-duration: 0.5s; }
+/* ------------------------------------------------------------------ buttons */
 
-.level-cell { width: 180px; height: 200px; margin: 14px; border-radius: 36px; background-color: #FFFFFF; align-items: center; justify-content: center;
-  border-bottom-width: 12px; border-color: rgba(43, 45, 66, 0.18); font-size: 60px; padding: 0; }
-.level-cell--done { background-color: #FFF1C4; }
-.level-cell--locked { background-color: rgba(255, 255, 255, 0.45); color: rgba(43, 45, 66, 0.45); }
-.level-cell--next { background-color: #1FB5A8; color: #FFFFFF; }
-.mini-stars { flex-direction: row; margin-top: 4px; }
+.ds-btn {
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: center;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    height: 120px;
+    min-width: 120px;
+    overflow: visible;
+}
 
-.world-card { height: 250px; flex-direction: row; align-items: center; border-radius: 44px; margin: 14px 24px; padding: 20px 32px;
-  border-bottom-width: 14px; border-color: rgba(0, 0, 0, 0.2); color: #FFFFFF; }
-.world-card__number { font-size: 96px; width: 140px; -unity-text-align: middle-center; text-shadow: 0 4px 0 rgba(0,0,0,0.25); }
-.world-card__name { font-size: 54px; text-shadow: 0 3px 0 rgba(0,0,0,0.2); }
-.world-card__tag { font-size: 32px; -unity-font-style: normal; white-space: normal; }
+.ds-btn--s { height: 88px; min-width: 88px; }
+.ds-btn--l { height: 148px; }
+.ds-btn--xl { height: 184px; }
 
-.hud-top { flex-direction: row; justify-content: space-between; align-items: flex-start; padding: 20px 24px; }
-.hud-bottom { position: absolute; left: 0; right: 0; bottom: 0; flex-direction: row; align-items: flex-end; justify-content: space-between; padding: 24px 28px 36px 28px; }
-.hud-center { position: absolute; left: 0; right: 0; top: 260px; align-items: center; }
-.booster { width: 150px; height: 150px; border-radius: 40px; background-color: rgba(255, 255, 255, 0.94); margin: 8px; align-items: center; justify-content: center;
-  border-bottom-width: 10px; border-color: rgba(43, 45, 66, 0.2); padding: 0; }
-.booster--active { background-color: #FFC93C; }
-.booster__count { position: absolute; bottom: -6px; right: -6px; width: 56px; height: 56px; border-radius: 28px; background-color: #2B2D42;
-  color: #FFFFFF; font-size: 30px; -unity-text-align: middle-center; }
-.hint-bubble { background-color: rgba(43, 45, 66, 0.82); color: #FFFFFF; border-radius: 36px; padding: 20px 36px; font-size: 38px;
-  -unity-font-style: normal; white-space: normal; max-width: 860px; -unity-text-align: middle-center;
-  transition-property: opacity; transition-duration: 0.3s; }
-.hint-bubble--hidden { opacity: 0; }
+.ds-btn__content {
+    flex-grow: 1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 0 40px 14px 40px;
+}
 
-.toast { position: absolute; left: 60px; right: 60px; top: 160px; background-color: #2B2D42; color: #FFFFFF; border-radius: 36px; padding: 24px 32px;
-  flex-direction: row; align-items: center; font-size: 38px; translate: 0 -260px; opacity: 0;
-  transition-property: translate, opacity; transition-duration: 0.35s, 0.35s; transition-timing-function: ease-out-back, ease-out-cubic; }
-.toast--shown { translate: 0 0; opacity: 1; }
+.ds-btn--s .ds-btn__content { padding: 0 26px 11px 26px; }
+.ds-btn--xl .ds-btn__content { padding: 0 56px 16px 56px; }
 
-.setting-row { flex-direction: row; align-items: center; justify-content: space-between; min-height: 110px; padding: 4px 8px;
-  border-bottom-width: 2px; border-color: rgba(43, 45, 66, 0.08); }
-.setting-row > Label { font-size: 38px; }
-.ds-slider { width: 420px; }
-.ds-toggle { margin: 0; }
-.ds-toggle .unity-toggle__checkmark { width: 96px; height: 56px; border-radius: 28px; background-color: rgba(43,45,66,0.2); border-width: 0; }
-.ds-toggle:checked .unity-toggle__checkmark { background-color: #1FB5A8; }
-.ds-dropdown { width: 420px; font-size: 34px; }
+.ds-btn__text { align-items: center; justify-content: center; flex-shrink: 1; }
 
-.daily-grid { flex-direction: row; flex-wrap: wrap; justify-content: center; }
-.daily-cell { width: 210px; height: 250px; margin: 10px; border-radius: 30px; background-color: #FFFFFF; align-items: center; justify-content: center;
-  border-bottom-width: 8px; border-color: rgba(43, 45, 66, 0.15); }
-.daily-cell--claimed { background-color: #D7F5E3; }
-.daily-cell--today { background-color: #FFC93C; scale: 1.06 1.06; }
+.ds-btn__label {
+    -unity-font-definition: url("Fonts/LilitaOne-SDF.asset");
+    font-size: 46px;
+    color: rgb(255, 255, 255);
+    -unity-text-outline-width: 3px;
+    text-shadow: 0px 3px 0px rgba(0, 0, 0, 0.22);
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
 
-.ad-sim { background-color: #2B2D42; color: #FFFFFF; }
-.shop-item { flex-direction: row; align-items: center; justify-content: space-between; }
-.scroll { flex-grow: 1; }
-.big-number { font-size: 120px; -unity-text-align: middle-center; }
-.reason { font-size: 44px; color: #FF6B5B; -unity-text-align: middle-center; white-space: normal; }
-.high-contrast .hint-bubble { background-color: #000000; }
-.large-text .body { font-size: 44px; }
-.large-text .small { font-size: 38px; }
+.ds-btn--s .ds-btn__label { font-size: 34px; -unity-text-outline-width: 2.5px; }
+.ds-btn--l .ds-btn__label { font-size: 58px; -unity-text-outline-width: 3.5px; }
+.ds-btn--xl .ds-btn__label { font-size: 76px; -unity-text-outline-width: 4px; text-shadow: 0px 5px 0px rgba(0, 0, 0, 0.22); }
+
+.ds-btn__sub {
+    -unity-font-definition: url("Fonts/Fredoka-Bold-SDF.asset");
+    font-size: 30px;
+    color: rgba(255, 255, 255, 0.94);
+    -unity-text-outline-width: 2px;
+    margin-top: -4px;
+    -unity-text-align: middle-center;
+}
+
+.ds-btn--xl .ds-btn__sub { font-size: 34px; }
+
+.ds-btn__icon { width: 64px; height: 64px; margin-right: 12px; }
+.ds-btn--s .ds-btn__icon { width: 46px; height: 46px; margin-right: 8px; }
+.ds-btn--l .ds-btn__icon { width: 78px; height: 78px; margin-right: 14px; }
+.ds-btn--xl .ds-btn__icon { width: 96px; height: 96px; margin-right: 18px; }
+
+/* Round buttons keep the sprite's aspect (body 131 x 146). */
+.ds-btn--round { min-width: 0; }
+.ds-btn--round .ds-btn__content { padding: 0 0 13px 0; }
+.ds-btn--round .ds-btn__icon { margin-right: 0; }
+.ds-btn--round.ds-btn--s { width: 88px; height: 98px; }
+.ds-btn--round.ds-btn--s .ds-btn__icon { width: 54px; height: 54px; }
+.ds-btn--round.ds-btn--m { width: 116px; height: 129px; }
+.ds-btn--round.ds-btn--m .ds-btn__icon { width: 72px; height: 72px; }
+.ds-btn--round.ds-btn--l { width: 140px; height: 156px; }
+.ds-btn--round.ds-btn--l .ds-btn__icon { width: 88px; height: 88px; }
+.ds-btn--round.ds-btn--xl { width: 176px; height: 196px; }
+.ds-btn--round.ds-btn--xl .ds-btn__icon { width: 112px; height: 112px; }
+
+.ds-btn__badge { position: absolute; top: -18px; right: -18px; }
+
+/* ------------------------------------------------------------------ badges, pills, ribbons */
+
+.ds-badge {
+    width: 56px;
+    height: 56px;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 4px;
+}
+
+.ds-badge__label {
+    -unity-font-definition: url("Fonts/LilitaOne-SDF.asset");
+    font-size: 32px;
+    color: rgb(255, 255, 255);
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: rgb(110, 22, 28);
+}
+
+.ds-pill {
+    height: 84px;
+    min-width: 210px;
+    margin-left: 40px;
+    padding: 0 30px 8px 78px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.ds-pill--plus { padding-right: 76px; }
+
+.ds-pill__value {
+    flex-grow: 1;
+    font-size: 44px;
+    -unity-text-align: middle-center;
+}
+
+.ds-pill__icon {
+    position: absolute;
+    left: -38px;
+    top: -12px;
+    width: 104px;
+    height: 104px;
+}
+
+.ds-pill__plus { position: absolute; right: -22px; top: -6px; }
+
+.ds-ribbon {
+    height: 150px;
+    min-width: 600px;
+    padding: 0 120px 14px 120px;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ds-ribbon__label {
+    font-size: 66px;
+    -unity-text-outline-width: 4px;
+}
+
+/* ------------------------------------------------------------------ panels */
+
+.ds-slab { flex-shrink: 0; }
+.ds-paper { padding: 44px 48px 60px 48px; }
+.ds-night { padding: 28px 32px 40px 32px; }
+.ds-card { padding: 26px 30px 36px 30px; margin-bottom: 26px; }
+.ds-well { padding: 18px 26px 30px 26px; }
+
+.ds-section {
+    margin: 26px 0 14px 8px;
+}
+
+/* A modal: ribbon overlapping the top of a paper panel. */
+.ds-modal {
+    width: 92%;
+    max-width: 920px;
+    align-items: center;
+}
+
+/* Framed modal (Layout.ModalPanel): the ribbon straddles the panel's top edge, drawn over it. */
+.ds-modal--framed { padding-top: 94px; }
+.ds-modal__ribbon-row { position: absolute; left: 0; right: 0; top: 0; align-items: center; }
+
+.ds-modal__panel {
+    width: 100%;
+    padding-top: 84px;
+    align-items: stretch;
+}
+
+.ds-modal__close { position: absolute; right: -16px; top: 122px; }
+
+.ds-modal__buttons {
+    flex-direction: row;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.ds-modal__buttons > .ds-btn { flex-grow: 1; flex-basis: 0; margin: 0 10px; }
+
+/* ------------------------------------------------------------------ header and scroll */
+
+.ds-header {
+    flex-direction: row;
+    align-items: center;
+    height: 168px;
+    padding: 20px 28px 8px 28px;
+    flex-shrink: 0;
+}
+
+.ds-header__side { width: 300px; flex-direction: row; align-items: center; }
+.ds-header__side--right { justify-content: flex-end; }
+.ds-header__title { flex-grow: 1; font-size: 76px; -unity-text-outline-width: 4px; }
+
+.ds-scroll { flex-grow: 1; }
+.ds-scroll .unity-scroll-view__content-container { padding: 10px 40px 120px 40px; }
+
+/* ------------------------------------------------------------------ stars, progress */
+
+.ds-stars { flex-direction: row; justify-content: center; align-items: flex-end; }
+.ds-stars__slot { width: 46px; height: 46px; margin: 0 -2px; }
+.ds-stars--big .ds-stars__slot { width: 200px; height: 200px; margin: 0 -14px; }
+.ds-stars--big .ds-stars__slot--mid { width: 244px; height: 244px; margin-bottom: 36px; }
+.ds-stars__img { position: absolute; left: 0; top: 0; right: 0; bottom: 0; -unity-background-scale-mode: scale-to-fit; }
+
+.ds-progress { height: 38px; flex-grow: 1; }
+.ds-progress__fill { position: absolute; left: 0; top: 0; bottom: 0; min-width: 42px; }
+
+/* ------------------------------------------------------------------ toggle, slider, segmented */
+
+.ds-toggle { width: 136px; height: 72px; flex-shrink: 0; }
+.ds-toggle__on { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.ds-toggle__knob { position: absolute; left: 2px; top: -6px; width: 68px; height: 76px; }
+
+.ds-slider { height: 88px; flex-grow: 1; justify-content: center; min-width: 280px; }
+.ds-slider__track { height: 38px; margin: 0 32px; }
+.ds-slider__fill { position: absolute; left: 0; top: 0; bottom: 0; min-width: 42px; }
+.ds-slider__knob { position: absolute; top: 4px; left: 0; width: 64px; height: 71px; }
+
+.ds-segmented { flex-direction: row; flex-grow: 1; }
+.ds-segmented__item { flex-grow: 1; flex-basis: 0; margin: 0 5px; min-width: 0; }
+.ds-segmented__item .ds-btn__content { padding: 0 8px 11px 8px; }
+
+/* ------------------------------------------------------------------ toast, coach marks, wipe */
+
+.ds-toast-lane { align-items: center; padding-top: 0; }
+
+.ds-toast {
+    margin-top: 28px;
+    min-height: 104px;
+    max-width: 960px;
+    margin-left: 60px;
+    margin-right: 60px;
+    padding: 16px 44px 26px 120px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.ds-toast__icon { position: absolute; left: 22px; top: 10px; width: 84px; height: 84px; }
+
+.ds-toast__text {
+    -unity-font-definition: url("Fonts/Fredoka-Bold-SDF.asset");
+    font-size: 34px;
+    color: rgb(255, 255, 255);
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: rgb(22, 15, 56);
+    white-space: normal;
+    flex-shrink: 1;
+}
+
+.coach { position: absolute; left: 0; right: 0; align-items: center; }
+
+.coach__bubble {
+    max-width: 840px;
+    padding: 26px 44px 40px 44px;
+    margin: 0 60px;
+}
+
+.coach__text {
+    -unity-font-definition: url("Fonts/Fredoka-Bold-SDF.asset");
+    font-size: 38px;
+    color: rgb(255, 255, 255);
+    -unity-text-align: middle-center;
+    white-space: normal;
+}
+
+.coach__hand { width: 170px; height: 170px; margin-top: 18px; }
+
+.ds-wipe__col {
+    position: absolute;
+    top: -2%;
+    bottom: -2%;
+    padding: 0 5px;
+}
+
+.ds-wipe__face {
+    flex-grow: 1;
+    background-color: rgb(58, 44, 128);
+    border-width: 7px;
+    border-color: rgb(22, 15, 56);
+    border-radius: 44px;
+    padding: 70px 18px;
+}
+
+.ds-wipe__half { flex-grow: 1; justify-content: center; }
+.ds-wipe__bar { height: 10px; margin: 0 6px; border-radius: 5px; background-color: rgb(22, 15, 56); }
+.ds-wipe__row { flex-direction: row; justify-content: space-around; margin: 10px 0; }
+.ds-wipe__cell { width: 46px; height: 46px; align-items: center; justify-content: center; }
+.ds-wipe__pip { width: 40px; height: 40px; border-radius: 20px; background-color: rgb(255, 249, 236); }
+
+/* ------------------------------------------------------------------ kit states */
+
+.ds-btn--light .ds-btn__sub { color: rgba(43, 31, 79, 0.75); }
+.ds-btn--off .ds-btn__icon { opacity: 0.55; }
+.ds-badge--check .ds-badge__label { display: none; }
+
+.ds-slider--vertical { width: 88px; height: 420px; flex-grow: 0; min-width: 0; justify-content: flex-start; }
+.ds-slider--vertical .ds-slider__track { position: absolute; left: 25px; top: 32px; bottom: 32px; width: 38px; height: auto; margin: 0; }
+.ds-slider--vertical .ds-slider__fill { top: auto; left: 0; right: 0; bottom: 0; min-width: 0; min-height: 42px; }
+.ds-slider--vertical .ds-slider__knob { left: 12px; top: 0; }
+
+.ds-modal--wide { width: 94%; max-width: 1000px; }
+.ds-modal--narrow { max-width: 820px; }
+.modal__subtitle { font-size: 44px; margin-bottom: 18px; white-space: normal; }
+
+.high-contrast .t-hud { -unity-text-outline-width: 3.5px; }
+.high-contrast .goal__count { -unity-text-outline-width: 4px; }
+
+/* Setting rows (settings cards and the privacy card). */
+.ds-setting {
+    flex-direction: row;
+    align-items: center;
+    /* A switch row is one touch target (TouchArea.Row), so it is at least a full touch target tall. */
+    min-height: 120px;
+    padding: 12px 0;
+    border-bottom-width: 3px;
+    border-color: rgba(43, 31, 79, 0.1);
+}
+
+.ds-setting--last { border-bottom-width: 0; }
+.ds-setting--stacked { flex-direction: column; align-items: stretch; padding-bottom: 18px; }
+.ds-setting--stacked .ds-setting__head { margin: 0 0 12px 0; }
+.ds-setting__head { flex-direction: row; align-items: center; flex-grow: 1; flex-shrink: 1; margin-right: 20px; }
+.ds-setting__icon { width: 56px; height: 56px; margin-right: 18px; }
+.ds-setting__texts { flex-grow: 1; flex-shrink: 1; margin-right: 24px; }
+
+.ds-setting__label {
+    -unity-font-definition: url("Fonts/Fredoka-Bold-SDF.asset");
+    font-size: 38px;
+    color: rgb(43, 31, 79);
+    white-space: normal;
+    flex-shrink: 1;
+}
+
+.ds-setting__slider { flex-grow: 0; width: 430px; min-width: 0; }
+
+/* ------------------------------------------------------------------ splash */
+
+.splash__glow, .splash__rays { position: absolute; left: 50%; top: 40%; translate: -50% -50%; }
+.splash__glow { width: 1400px; height: 1400px; }
+.splash__rays { width: 1800px; height: 1800px; }
+.splash__center { flex-grow: 1; align-items: center; justify-content: center; padding-bottom: 100px; }
+.splash__logo { width: 940px; height: 527px; }
+.splash__tag { font-size: 46px; margin-top: 26px; }
+.splash__bottom { align-items: center; padding: 0 150px 150px 150px; }
+.splash__bar { flex-grow: 0; width: 100%; height: 44px; }
+.splash__status { font-size: 32px; margin-top: 22px; opacity: 0.9; }
+
+/* ------------------------------------------------------------------ privacy */
+
+.consent__center { flex-grow: 1; align-items: center; justify-content: center; }
+.consent__intro { flex-direction: row; align-items: center; margin-bottom: 26px; }
+.consent__intro > .ds-icon { margin-right: 26px; }
+.consent__text { flex-grow: 1; flex-shrink: 1; font-size: 34px; }
+
+/* ------------------------------------------------------------------ home */
+
+.home__top { flex-direction: row; justify-content: space-between; align-items: center; padding: 34px 36px 0 36px; }
+.home__settings { margin-left: 26px; }
+.home__logo { width: 820px; height: 459px; align-self: center; margin-top: 18px; }
+.home__middle { flex-grow: 1; flex-direction: row; justify-content: space-between; align-items: center; padding: 0 22px; }
+.home__rail { align-items: center; }
+.home__shortcut { align-items: center; margin: 16px 0; }
+.home__caption { font-size: 32px; margin-top: 2px; }
+.home__bottom { align-items: center; padding: 0 60px 70px 60px; }
+.home__modes { flex-direction: row; justify-content: center; width: 100%; max-width: 860px; margin-bottom: 30px; }
+.home__mode { flex-grow: 1; flex-basis: 0; margin: 0 12px; }
+.home__play-wrap { width: 100%; max-width: 760px; }
+
+/* ------------------------------------------------------------------ worlds */
+
+.world-card { flex-direction: row; align-items: center; min-height: 250px; padding: 22px 28px 34px 22px; margin-bottom: 30px; }
+.world-card__emblem { width: 200px; height: 200px; margin-right: 22px; }
+.world-card__texts { flex-grow: 1; flex-shrink: 1; }
+
+.world-card__kicker {
+    -unity-font-definition: url("Fonts/Fredoka-Bold-SDF.asset");
+    font-size: 28px;
+    letter-spacing: 3px;
+    color: rgba(255, 255, 255, 0.92);
+    -unity-text-outline-width: 1.5px;
+    -unity-text-outline-color: rgba(22, 15, 56, 0.5);
+}
+
+.world-card__name { font-size: 66px; -unity-text-align: middle-left; -unity-text-outline-width: 4px; }
+
+.world-card__tag {
+    -unity-font-definition: url("Fonts/Fredoka-Bold-SDF.asset");
+    font-size: 30px;
+    color: rgb(255, 255, 255);
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: rgba(22, 15, 56, 0.45);
+    white-space: normal;
+    margin-top: 2px;
+}
+
+.world-card__progress { flex-direction: row; align-items: center; margin-top: 14px; }
+.world-card__count { font-size: 38px; min-width: 110px; margin: 0 16px 0 8px; -unity-text-align: middle-left; }
+.world-card__side { width: 150px; align-items: center; justify-content: center; margin-left: 12px; }
+.world-card__go { width: 131px; height: 146px; align-items: center; justify-content: center; padding-bottom: 14px; }
+.world-card__play { width: 70px; height: 70px; }
+
+/* ------------------------------------------------------------------ level select */
+
+.level-select__tag { font-size: 34px; margin: -6px 60px 16px 60px; }
+.level-grid { flex-direction: row; flex-wrap: wrap; padding-top: 10px; }
+.level-tile { width: 25%; height: 318px; align-items: center; justify-content: center; }
+.level-tile__glow { position: absolute; left: 50%; top: 50%; width: 330px; height: 330px; translate: -50% -50%; }
+.level-tile__face { width: 184px; height: 258px; }
+.level-tile__top { height: 60%; align-items: center; justify-content: center; }
+.level-tile__stars { height: 40%; align-items: center; justify-content: center; padding-bottom: 8px; }
+.level-tile__stars .ds-stars__slot { width: 52px; height: 52px; }
+
+.level-tile__num {
+    -unity-font-definition: url("Fonts/LilitaOne-SDF.asset");
+    font-size: 96px;
+    color: rgb(43, 31, 79);
+    -unity-text-align: middle-center;
+}
+
+.level-tile__num--done { color: rgb(255, 255, 255); -unity-text-outline-width: 4px; -unity-text-outline-color: rgb(110, 74, 18); }
+
+.level-tile__num--current {
+    color: rgb(255, 255, 255);
+    -unity-text-outline-width: 4px;
+    -unity-text-outline-color: rgb(24, 86, 31);
+    text-shadow: 0px 5px 0px rgba(24, 86, 31, 0.6);
+}
+
+/* ------------------------------------------------------------------ gameplay HUD */
+
+#HudScreen > .screen__safe { justify-content: space-between; }
+
+.hud__top { align-items: center; padding: 20px 24px 0 24px; }
+.hud__bar { flex-direction: row; align-items: center; justify-content: space-between; width: 100%; }
+.hud__plate { flex-grow: 1; flex-shrink: 1; max-width: 660px; height: 128px; margin: 0 18px; padding: 4px 34px 14px 34px; align-items: center; justify-content: center; }
+.hud__level { font-size: 52px; }
+
+.hud__name {
+    -unity-font-definition: url("Fonts/Fredoka-Bold-SDF.asset");
+    font-size: 28px;
+    color: rgba(255, 255, 255, 0.82);
+    -unity-text-align: middle-center;
+    margin-top: -4px;
+}
+
+.hud__chips { flex-direction: row; flex-wrap: wrap; justify-content: center; margin-top: 20px; }
+
+.goal { flex-direction: row; align-items: center; height: 96px; min-width: 196px; padding: 0 30px 8px 92px; margin: 0 12px 12px 12px; }
+.goal__icon { position: absolute; left: -12px; top: -14px; width: 106px; height: 106px; }
+.goal__count { font-size: 44px; flex-grow: 1; }
+.goal__badge { position: absolute; right: -14px; top: -16px; width: 58px; height: 58px; }
+.goal--met .goal__count { color: rgb(156, 255, 122); }
+.goal--failed .goal__count { color: rgb(255, 138, 128); }
+.goal__line { font-size: 32px; margin: 2px 40px 0 40px; }
+
+.meter { flex-direction: row; align-items: center; width: 760px; margin-top: 12px; }
+.meter__track { flex-direction: row; flex-grow: 1; height: 38px; }
+.meter__star { position: absolute; top: -14px; width: 66px; height: 66px; translate: -50% 0; }
+.meter__value { width: 130px; font-size: 40px; margin-left: 14px; }
+
+.hud__coach { position: relative; left: auto; right: auto; margin-top: 22px; }
+
+.hud__bottom { flex-direction: row; align-items: flex-end; justify-content: space-between; padding: 0 24px 26px 24px; }
+.hud__boosters { flex-direction: row; align-items: flex-end; }
+.hud__booster { align-items: center; margin-right: 14px; }
+.hud__caption { font-size: 28px; margin-top: 2px; }
+.hud__centre { flex-grow: 1; align-items: center; justify-content: flex-end; padding-bottom: 18px; }
+.hud__status { height: 96px; padding: 0 46px 10px 46px; margin-bottom: 12px; align-items: center; justify-content: center; }
+
+.hud__status-text {
+    -unity-font-definition: url("Fonts/Fredoka-Bold-SDF.asset");
+    font-size: 38px;
+    color: rgb(255, 255, 255);
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: rgb(22, 15, 56);
+}
+
+.hud__shots { flex-direction: row; }
+.hud__pip { width: 66px; height: 66px; margin: 0 4px; }
+.hud__right { align-items: flex-end; }
+.hud__power { align-items: center; margin-bottom: 16px; }
+.hud__fire, .hud__restart { margin-top: 12px; }
+
+.aim-cancel { position: absolute; left: 0; top: 0; align-items: center; justify-content: center; }
+.aim-cancel__x { width: 44%; height: 44%; }
+
+/* ------------------------------------------------------------------ goal list, level start, level info, pause */
+
+.goal-row { flex-direction: row; align-items: center; padding: 14px 6px; border-bottom-width: 3px; border-color: rgba(43, 31, 79, 0.1); }
+.goal-row--last { border-bottom-width: 0; }
+.goal-row > .ds-icon { margin-right: 22px; }
+.goal-row__text { flex-grow: 1; flex-shrink: 1; }
+
+.goal-row__count {
+    -unity-font-definition: url("Fonts/LilitaOne-SDF.asset");
+    font-size: 46px;
+    color: rgb(255, 255, 255);
+    -unity-text-outline-width: 3px;
+    -unity-text-outline-color: rgb(22, 15, 56);
+    margin-left: 16px;
+}
+
+.start__booster-row { flex-direction: row; justify-content: center; }
+.start__booster { align-items: center; margin: 0 30px; }
+.start__booster-name { font-size: 32px; margin-top: 6px; }
+.start__play { align-self: center; width: 80%; margin-top: 34px; }
+
+.info__mechanics { flex-direction: row; flex-wrap: wrap; }
+.mechanic { flex-direction: row; align-items: center; width: 50%; padding: 10px 8px; }
+.mechanic__badge { width: 104px; height: 104px; flex-shrink: 0; align-items: center; justify-content: center; margin-right: 16px; }
+.mechanic__texts { flex-grow: 1; flex-shrink: 1; }
+.mechanic__title { font-size: 34px; }
+.mechanic .t-caption { font-size: 26px; }
+.info__tip { flex-direction: row; align-items: center; margin-top: 22px; padding: 18px 22px; border-radius: 28px; background-color: rgba(255, 200, 61, 0.24); }
+.info__tip > .ds-icon { margin-right: 18px; }
+.info__tip-text { flex-grow: 1; flex-shrink: 1; font-size: 34px; }
+.info__controls { flex-direction: row; align-items: center; margin-top: 18px; padding: 0 8px; }
+.info__controls > .ds-icon { margin-right: 16px; }
+.info__controls-text { flex-grow: 1; flex-shrink: 1; }
+
+.pause__quick { flex-direction: row; justify-content: center; margin: 26px 0 8px 0; }
+.pause__quick > .ds-btn { margin: 0 16px; }
+.pause__resume { align-self: center; width: 80%; margin-top: 24px; }
+.pause__home { align-self: center; width: 50%; margin-top: 22px; }
+
+/* ------------------------------------------------------------------ results */
+
+.result__glow, .result__rays { position: absolute; left: 50%; top: 30%; translate: -50% -50%; }
+.result__glow { width: 1300px; height: 1300px; }
+.result__rays { width: 1900px; height: 1900px; }
+.result__top { flex-direction: row; height: 130px; padding: 34px 36px 0 36px; }
+.result__column { flex-grow: 1; align-items: center; justify-content: center; padding: 0 44px 40px 44px; }
+.result__title { height: 190px; }
+.result__stars { margin: 10px 0 18px 0; }
+.result__panel { width: 100%; max-width: 900px; }
+.result__row { flex-direction: row; align-items: center; }
+.result__label { font-size: 36px; margin-right: 22px; }
+
+.result__value {
+    -unity-font-definition: url("Fonts/LilitaOne-SDF.asset");
+    width: 130px;
+    font-size: 46px;
+    color: rgb(255, 255, 255);
+    -unity-text-outline-width: 3px;
+    -unity-text-outline-color: rgb(22, 15, 56);
+    -unity-text-align: middle-right;
+    margin-left: 14px;
+}
+
+.result__reward { flex-direction: row; align-items: center; justify-content: center; margin-top: 26px; }
+.result__coins { font-size: 84px; margin-left: 14px; color: rgb(255, 214, 92); -unity-text-outline-width: 4px; -unity-text-outline-color: rgb(110, 74, 18); }
+.result__notes { flex-direction: row; flex-wrap: wrap; justify-content: center; margin-top: 20px; }
+.result__note { height: 84px; padding: 0 30px 12px 30px; margin: 6px 8px; align-items: center; justify-content: center; }
+.result__note-text { -unity-font-definition: url("Fonts/LilitaOne-SDF.asset"); font-size: 34px; -unity-text-outline-width: 2.5px; }
+.result__buttons { flex-direction: row; align-items: center; justify-content: center; width: 100%; max-width: 900px; margin-top: 40px; }
+.result__buttons > .ds-btn { margin: 0 12px; }
+.result__next { flex-grow: 1; }
+
+.fail__reason { flex-direction: row; align-items: center; }
+.fail__reason > .ds-icon { margin-right: 24px; }
+.fail__texts { flex-grow: 1; flex-shrink: 1; }
+.fail__reason-text { font-size: 44px; white-space: normal; }
+.fail__endless { font-size: 36px; margin-top: 18px; }
+.fail__buttons { align-items: center; width: 100%; max-width: 900px; margin-top: 40px; }
+.fail__buttons > .ds-btn { width: 86%; margin-bottom: 18px; }
+.fail__buttons > .fail__home { width: 116px; margin-top: 6px; }
+
+.endless__panel { align-items: center; }
+.endless__depth { font-size: 120px; margin: 4px 0 10px 0; }
+.endless__score-label { margin-top: 8px; }
+.endless__score { font-size: 96px; color: rgb(255, 214, 92); -unity-text-outline-color: rgb(110, 74, 18); }
+.endless__best-chip { margin: 14px 0; }
+
+/* ------------------------------------------------------------------ settings, shop, trophies, credits */
+
+.settings__card { padding: 26px 36px 38px 36px; }
+.settings__title { font-size: 46px; color: rgb(58, 44, 128); margin-bottom: 6px; }
+.settings__buttons { flex-direction: row; flex-wrap: wrap; justify-content: space-between; margin-top: 10px; }
+.settings__buttons > .ds-btn { width: 48.5%; margin-bottom: 18px; }
+.settings__buttons .ds-btn__label { font-size: 36px; -unity-text-outline-width: 2.5px; }
+.settings__version { font-size: 28px; margin-top: 20px; opacity: 0.8; }
+
+.shop__section { font-size: 56px; -unity-text-align: middle-left; margin: 26px 0 6px 10px; }
+.shop__caption { font-size: 30px; -unity-text-align: middle-left; margin: 0 0 18px 10px; }
+.shop-item { flex-direction: row; align-items: center; padding: 22px 26px 34px 22px; }
+.shop-item__icon, .shop-item__icon-box { width: 132px; height: 132px; align-items: center; justify-content: center; margin-right: 22px; }
+.shop-item__owned { position: absolute; right: -8px; top: -8px; }
+/* Product art (ShopScreen.ProductArt): overlapping icons inside the 132 box, which never shrinks for long text. */
+.shop-art { flex-shrink: 0; }
+.shop-art__back, .shop-art__front, .shop-art__coin { position: absolute; }
+/* "No ads": ADS under a red ring and bar, on a soft drop shadow. The bar is centred in the ring's 92 inner box. */
+.no-ads { width: 118px; height: 118px; }
+.no-ads__shadow { position: absolute; left: 0; top: 7px; width: 118px; height: 118px; border-radius: 59px; background-color: rgba(43, 31, 79, 0.28); }
+.no-ads__disc {
+    position: absolute; left: 0; top: 0; width: 118px; height: 118px;
+    border-radius: 59px; border-width: 13px; border-color: rgb(229, 57, 70); background-color: rgb(255, 251, 240);
+    align-items: center; justify-content: center;
+}
+.no-ads__text {
+    -unity-font-definition: url("Fonts/LilitaOne-SDF.asset");
+    font-size: 36px; color: rgb(43, 31, 79); -unity-text-align: middle-center; margin: 0; padding: 0;
+}
+.no-ads__bar { position: absolute; left: 39px; top: -4px; width: 14px; height: 100px; border-radius: 4px; background-color: rgb(229, 57, 70); rotate: -45deg; }
+.shop-art__back { left: 0; top: 6px; }
+.shop-art__front { right: 0; bottom: 6px; }
+.shop-art__coin--pair0 { left: 4px; top: 10px; }
+.shop-art__coin--pair1 { right: 4px; bottom: 10px; }
+.shop-art__coin--pile0 { left: 0; bottom: 6px; }
+.shop-art__coin--pile1 { right: 0; bottom: 6px; }
+.shop-art__coin--pile2 { left: 24px; top: 4px; }
+.shop-item__texts { flex-grow: 1; flex-shrink: 1; margin-right: 18px; }
+.shop-item__name { font-size: 42px; }
+.shop-item__buy { min-width: 210px; }
+
+.trophy { flex-direction: row; align-items: center; padding: 22px 26px 34px 22px; }
+.trophy__icon { margin-right: 22px; }
+.trophy__texts { flex-grow: 1; flex-shrink: 1; margin-right: 16px; }
+.trophy__name { font-size: 40px; }
+.trophy__progress { flex-direction: row; align-items: center; margin-top: 12px; }
+.trophy__count { -unity-font-definition: url("Fonts/LilitaOne-SDF.asset"); font-size: 32px; min-width: 100px; margin-left: 14px; }
+
+.credits__logo { width: 700px; height: 392px; align-self: center; margin: 10px 0 26px 0; }
+.credits__card { padding: 30px 36px 40px 36px; }
+.credits__text { font-size: 34px; margin-top: 10px; }
+
+/* ------------------------------------------------------------------ daily gifts, confirm, simulated ad */
+
+.daily__intro { margin-bottom: 18px; }
+.daily__grid { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+.daily__cell { width: 200px; height: 250px; margin: 8px; padding: 14px 10px 22px 10px; align-items: center; justify-content: space-between; }
+.daily__cell--big { width: 424px; }
+.daily__cell--claimed { opacity: 0.6; }
+.daily__day { font-size: 30px; }
+.daily__art { flex-direction: row; flex-grow: 1; align-items: center; justify-content: center; }
+.daily__booster { margin-left: -18px; }
+.daily__amount { font-size: 42px; color: rgb(255, 214, 92); -unity-text-outline-color: rgb(110, 74, 18); }
+.daily__check { position: absolute; right: -10px; top: -10px; }
+.daily__status { font-size: 34px; margin: 18px 0 4px 0; }
+.daily__claim { align-self: center; width: 80%; margin-top: 18px; }
+
+.confirm__body { font-size: 40px; margin: 10px 10px 6px 10px; }
+
+.ad__column { flex-grow: 1; align-items: center; justify-content: center; padding: 0 60px; }
+.ad__tag { height: 96px; padding: 0 44px 10px 44px; align-items: center; justify-content: center; }
+.ad__tag-text { font-size: 40px; }
+.ad__title { font-size: 84px; margin-top: 40px; }
+.ad__note { max-width: 800px; margin-top: 16px; }
+.ad__ring { width: 300px; height: 300px; margin: 60px 0; align-items: center; justify-content: center; }
+.ad__count { font-size: 120px; }
+.ad__done { position: absolute; left: 50%; top: 50%; width: 140px; height: 140px; translate: -50% -50%; }
