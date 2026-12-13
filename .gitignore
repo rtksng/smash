@@ -65,3 +65,9 @@ Desktop.ini
 
 # Raw screen-tour captures (before/after comparisons are kept, reduced, in Docs/Screenshots)
 /Screenshots/
+
+# Byproducts of desktop QA builds (Android and iOS content state is kept for content updates)
+/DominoSmash/Assets/AddressableAssetsData/Windows/
+/DominoSmash/Assets/AddressableAssetsData/Windows.meta
+/DominoSmash/Assets/AddressableAssetsData/link.xml
+/DominoSmash/Assets/AddressableAssetsData/link.xml.meta
