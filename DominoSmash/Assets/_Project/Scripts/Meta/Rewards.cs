@@ -41,11 +41,12 @@ namespace DominoSmash.Meta
         public static readonly RewardBundle[] Track =
         {
             new RewardBundle { Coins = 25 },
-            new RewardBundle { Coins = 30, BoosterId = BoosterIds.LongSight, BoosterCount = 1 },
+            // Days 2 and 6 gave a Long Sight before it was retired; they now give its shop price in coins.
+            new RewardBundle { Coins = 70 },
             new RewardBundle { Coins = 40 },
             new RewardBundle { Coins = 40, BoosterId = BoosterIds.HeavyBall, BoosterCount = 1 },
             new RewardBundle { Coins = 50 },
-            new RewardBundle { Coins = 60, BoosterId = BoosterIds.LongSight, BoosterCount = 1 },
+            new RewardBundle { Coins = 100 },
             new RewardBundle { Coins = 100, BoosterId = BoosterIds.SecondShot, BoosterCount = 1 }
         };
 

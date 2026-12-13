@@ -8,12 +8,18 @@ namespace DominoSmash.Meta
     {
         /// <summary>Heavier, larger cannonball for one attempt.</summary>
         public const string HeavyBall = "heavy_ball";
-        /// <summary>Shows the full aim arc for one attempt.</summary>
+        /// <summary>
+        /// Retired: the full aim path is now shown to everyone. Kept only so saves that still hold some can be
+        /// refunded (<see cref="MigrationV2ToV3"/>); nothing grants or sells it any more.
+        /// </summary>
         public const string LongSight = "long_sight";
         /// <summary>One extra shot in the same attempt.</summary>
         public const string SecondShot = "second_shot";
 
-        public static readonly string[] All = { HeavyBall, LongSight, SecondShot };
+        /// <summary>Coins refunded for each retired Long Sight (its last shop price).</summary>
+        public const int LongSightRefundCoins = 40;
+
+        public static readonly string[] All = { HeavyBall, SecondShot };
     }
 
     public sealed class BoosterDef
@@ -30,7 +36,6 @@ namespace DominoSmash.Meta
         public static readonly BoosterDef[] All =
         {
             new BoosterDef { Id = BoosterIds.HeavyBall, Name = "Heavy Ball", Description = "A bigger, heavier cannonball for this attempt.", CoinPrice = 60, StarterAmount = 2 },
-            new BoosterDef { Id = BoosterIds.LongSight, Name = "Long Sight", Description = "See the full flight path for this attempt.", CoinPrice = 40, StarterAmount = 2 },
             new BoosterDef { Id = BoosterIds.SecondShot, Name = "Second Shot", Description = "Fire one more ball before the level is judged.", CoinPrice = 80, StarterAmount = 1 }
         };
 
@@ -216,12 +221,12 @@ namespace DominoSmash.Meta
             },
             new ProductDef
             {
+                // Long Sight left the bundle when it was retired; its three were worth 120 coins at shop price.
                 Id = BoosterBundle, Kind = ProductKind.Consumable, Title = "Booster Bundle", FallbackPrice = "$1.99",
-                Description = "3 of each booster.",
+                Description = "3 of each booster and 120 coins.", Coins = 120,
                 Boosters = new List<KeyValuePair<string, int>>
                 {
                     new KeyValuePair<string, int>(BoosterIds.HeavyBall, 3),
-                    new KeyValuePair<string, int>(BoosterIds.LongSight, 3),
                     new KeyValuePair<string, int>(BoosterIds.SecondShot, 3)
                 }
             }

@@ -8,8 +8,9 @@ namespace DominoSmash.Meta
         /// <summary>
         /// v1: first format (coins and booster counts at the root).
         /// v2: wallet/inventory objects, settings split, consent record, ad pacing state.
+        /// v3: Long Sight retired (refunded as coins), notices for the player, aiming and tutorial fields.
         /// </summary>
-        public const int Current = 2;
+        public const int Current = 3;
     }
 
     /// <summary>
@@ -37,6 +38,8 @@ namespace DominoSmash.Meta
         public ChallengeState challenges = new ChallengeState();
         public AdPacingState ads = new AdPacingState();
         public TutorialState tutorial = new TutorialState();
+        /// <summary>One-off messages about changes made to this save (refunds and the like), shown once and cleared.</summary>
+        public List<string> notices = new List<string>();
 
         public LevelProgress FindLevel(string levelId)
         {
@@ -75,6 +78,8 @@ namespace DominoSmash.Meta
         public bool invertAim;
         public bool highContrastAim;
         public bool largeText;
+        /// <summary>False: hold the aim still and lift the finger to fire. True: aim, then tap the FIRE button.</summary>
+        public bool fireWithButton;
         public string language = "en";
     }
 
@@ -181,5 +186,11 @@ namespace DominoSmash.Meta
         public bool fireShown;
         public bool boostersShown;
         public bool protectShown;
+        /// <summary>The level info card has been opened at least once.</summary>
+        public bool infoShown;
+        /// <summary>The "drag back to cancel" lesson has been shown.</summary>
+        public bool cancelShown;
+        /// <summary>The player has fired by lifting their finger (players from before release-to-fire get a lesson).</summary>
+        public bool releaseShown;
     }
 }

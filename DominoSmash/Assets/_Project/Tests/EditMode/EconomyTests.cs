@@ -153,12 +153,12 @@ namespace DominoSmash.Tests.EditMode
         [Test]
         public void TryConsume_UsesOneBooster_AndFailsWhenNoneAreLeft()
         {
-            _inventory.Add(BoosterIds.LongSight, 1);
+            _inventory.Add(BoosterIds.HeavyBall, 1);
 
-            Assert.IsTrue(_inventory.TryConsume(BoosterIds.LongSight));
-            Assert.IsFalse(_inventory.TryConsume(BoosterIds.LongSight));
+            Assert.IsTrue(_inventory.TryConsume(BoosterIds.HeavyBall));
+            Assert.IsFalse(_inventory.TryConsume(BoosterIds.HeavyBall));
             Assert.IsFalse(_inventory.TryConsume(BoosterIds.SecondShot), "A booster never owned cannot be used");
-            Assert.AreEqual(0, _inventory.Count(BoosterIds.LongSight), "Counts never go negative");
+            Assert.AreEqual(0, _inventory.Count(BoosterIds.HeavyBall), "Counts never go negative");
             Assert.AreEqual(1, _data.stats.boostersUsed);
         }
 
@@ -200,11 +200,33 @@ namespace DominoSmash.Tests.EditMode
         public void TryBuyWithCoins_FullStackOrUnknownBooster_DoesNotCharge()
         {
             _wallet.Earn(1000, "seed");
-            _inventory.Add(BoosterIds.LongSight, InventoryService.MaxStack);
+            _inventory.Add(BoosterIds.HeavyBall, InventoryService.MaxStack);
 
-            Assert.IsFalse(_inventory.TryBuyWithCoins(BoosterIds.LongSight, _wallet));
+            Assert.IsFalse(_inventory.TryBuyWithCoins(BoosterIds.HeavyBall, _wallet));
             Assert.IsFalse(_inventory.TryBuyWithCoins("no_such_booster", _wallet));
+            Assert.IsFalse(_inventory.TryBuyWithCoins(BoosterIds.LongSight, _wallet), "Retired boosters are not sold");
             Assert.AreEqual(1000, _wallet.Coins);
+        }
+
+        [Test]
+        public void RetiredLongSight_IsNeitherSoldNorGiven()
+        {
+            Assert.IsNull(BoosterCatalog.Get(BoosterIds.LongSight));
+            CollectionAssert.DoesNotContain(BoosterIds.All, BoosterIds.LongSight);
+            foreach (ProductDef product in ProductCatalog.All)
+            {
+                foreach (KeyValuePair<string, int> booster in product.Boosters)
+                {
+                    Assert.AreNotEqual(BoosterIds.LongSight, booster.Key, product.Id);
+                    Assert.IsNotNull(BoosterCatalog.Get(booster.Key), product.Id + " grants an unknown booster");
+                }
+            }
+
+            foreach (RewardBundle reward in DailyRewards.Track)
+            {
+                Assert.AreNotEqual(BoosterIds.LongSight, reward.BoosterId);
+                if (!string.IsNullOrEmpty(reward.BoosterId)) Assert.IsNotNull(BoosterCatalog.Get(reward.BoosterId), reward.BoosterId);
+            }
         }
 
         // ------------------------------------------------------------------ purchases (transaction log)

@@ -208,9 +208,10 @@ namespace DominoSmash.Tests.EditMode
 
             Assert.AreEqual(SaveLoadSource.Primary, system.LoadedFrom, "Load error: " + system.LastError);
             Assert.AreEqual(SaveSchema.Current, data.version);
-            Assert.AreEqual(250, data.wallet.coins, "Root-level v1 coins move into the wallet");
+            Assert.AreEqual(250 + BoosterIds.LongSightRefundCoins, data.wallet.coins, "Root-level v1 coins move into the wallet; the retired Long Sight is refunded");
             Assert.AreEqual(2, CountOf(data, BoosterIds.HeavyBall));
-            Assert.AreEqual(1, CountOf(data, BoosterIds.LongSight));
+            Assert.AreEqual(0, CountOf(data, BoosterIds.LongSight));
+            Assert.AreEqual(1, data.notices.Count, "The refund is explained to the player");
             Assert.AreEqual(0, CountOf(data, BoosterIds.SecondShot));
             Assert.AreEqual(0f, data.settings.sfxVolume, "v1 sound=false mutes effects");
             Assert.AreEqual(0f, data.settings.musicVolume, "v1 sound=false mutes music");
@@ -234,8 +235,52 @@ namespace DominoSmash.Tests.EditMode
             SaveData data = second.Load();
 
             Assert.AreEqual(SaveLoadSource.Primary, second.LoadedFrom);
-            Assert.AreEqual(250, data.wallet.coins, "Legacy coins must be converted exactly once");
+            Assert.AreEqual(250 + BoosterIds.LongSightRefundCoins, data.wallet.coins, "Legacy coins must be converted exactly once");
             Assert.AreEqual(2, CountOf(data, BoosterIds.HeavyBall), "Legacy boosters must be converted exactly once");
+        }
+
+        [Test]
+        public void Load_Version2SaveWithLongSights_RefundsThemExactlyOnce()
+        {
+            var old = new SaveData { version = 2 };
+            old.wallet.coins = 100;
+            old.inventory.Add(new InventoryEntry { id = BoosterIds.LongSight, count = 3 });
+            old.inventory.Add(new InventoryEntry { id = BoosterIds.HeavyBall, count = 1 });
+            var storage = new MemorySaveStorage();
+            storage.Files[SaveSystem.PrimarySlot] = Envelope(2, JsonUtility.ToJson(old));
+
+            var first = new SaveSystem(storage, _clock);
+            SaveData data = first.Load();
+
+            Assert.AreEqual(SaveLoadSource.Primary, first.LoadedFrom, "Load error: " + first.LastError);
+            Assert.AreEqual(SaveSchema.Current, data.version);
+            Assert.AreEqual(100 + 3 * BoosterIds.LongSightRefundCoins, data.wallet.coins);
+            Assert.AreEqual(0, CountOf(data, BoosterIds.LongSight));
+            Assert.AreEqual(1, CountOf(data, BoosterIds.HeavyBall), "Other boosters are untouched");
+            Assert.AreEqual(1, data.notices.Count);
+            StringAssert.Contains((3 * BoosterIds.LongSightRefundCoins) + " coins", data.notices[0]);
+            Assert.IsFalse(data.settings.fireWithButton, "Existing players get release-to-fire, with a lesson");
+
+            data.notices.Clear();
+            Assert.IsTrue(first.Save());
+            SaveData reloaded = new SaveSystem(storage, _clock).Load();
+            Assert.AreEqual(100 + 3 * BoosterIds.LongSightRefundCoins, reloaded.wallet.coins, "The refund happens once");
+            Assert.AreEqual(0, reloaded.notices.Count);
+        }
+
+        [Test]
+        public void Load_Version2SaveWithoutLongSights_ChangesNothingAndAddsNoNotice()
+        {
+            var old = new SaveData { version = 2 };
+            old.wallet.coins = 75;
+            var storage = new MemorySaveStorage();
+            storage.Files[SaveSystem.PrimarySlot] = Envelope(2, JsonUtility.ToJson(old));
+
+            SaveData data = new SaveSystem(storage, _clock).Load();
+
+            Assert.AreEqual(SaveSchema.Current, data.version);
+            Assert.AreEqual(75, data.wallet.coins);
+            Assert.AreEqual(0, data.notices.Count);
         }
 
         [Test]

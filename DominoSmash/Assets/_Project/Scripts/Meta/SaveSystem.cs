@@ -214,6 +214,7 @@ namespace DominoSmash.Meta
             _storage = storage;
             _clock = clock ?? SystemClock.Instance;
             _migrations.Add(new MigrationV1ToV2());
+            _migrations.Add(new MigrationV2ToV3());
         }
 
         public SaveData Load()
@@ -362,6 +363,13 @@ namespace DominoSmash.Meta
             if (data.challenges == null) data.challenges = new ChallengeState();
             if (data.ads == null) data.ads = new AdPacingState();
             if (data.tutorial == null) data.tutorial = new TutorialState();
+            if (data.notices == null) data.notices = new List<string>();
+            for (int i = data.notices.Count - 1; i >= 0; i--)
+            {
+                if (string.IsNullOrEmpty(data.notices[i])) data.notices.RemoveAt(i);
+            }
+
+            if (data.notices.Count > 8) data.notices.RemoveRange(0, data.notices.Count - 8);
             GameSettings s = data.settings;
             s.musicVolume = Mathf.Clamp01(s.musicVolume);
             s.sfxVolume = Mathf.Clamp01(s.sfxVolume);
@@ -523,6 +531,37 @@ namespace DominoSmash.Meta
             if (count <= 0) return;
             if (data.inventory == null) data.inventory = new List<InventoryEntry>();
             data.inventory.Add(new InventoryEntry { id = id, count = count });
+        }
+    }
+
+    /// <summary>
+    /// v3 retired the Long Sight booster (everyone now sees the full aim path). Any the player still owns are
+    /// refunded at their last shop price, and a notice tells them why their coins went up.
+    /// </summary>
+    public sealed class MigrationV2ToV3 : ISaveMigration
+    {
+        public int FromVersion => 2;
+
+        public void Apply(SaveData data, string rawPayload)
+        {
+            if (data.inventory == null) return;
+            int owned = 0;
+            for (int i = data.inventory.Count - 1; i >= 0; i--)
+            {
+                InventoryEntry entry = data.inventory[i];
+                if (entry == null || entry.id != BoosterIds.LongSight) continue;
+                owned += Mathf.Max(0, entry.count);
+                data.inventory.RemoveAt(i);
+            }
+
+            if (owned <= 0) return;
+            int refund = owned * BoosterIds.LongSightRefundCoins;
+            if (data.wallet == null) data.wallet = new Wallet();
+            data.wallet.coins += refund;
+            data.wallet.lifetimeEarned += refund;
+            if (data.notices == null) data.notices = new List<string>();
+            data.notices.Add("Everyone now sees the full aim path, so Long Sight is retired. Your " + owned +
+                             (owned == 1 ? " Long Sight was" : " Long Sights were") + " exchanged for " + refund + " coins.");
         }
     }
 }
