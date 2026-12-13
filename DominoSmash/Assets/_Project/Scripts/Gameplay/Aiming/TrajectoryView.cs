@@ -33,6 +33,23 @@ namespace DominoSmash.Gameplay
         private const float FlowSpeed = 0.9f;
         private const float ReadyFlowSpeed = 1.7f;
 
+        /// <summary>
+        /// HDR gain on the dots' colour. The camera's Neutral tonemapper shows plain white (1.0) as light grey, about 208
+        /// of 255; with the gain the dots show at about 240 on the tier that renders in HDR. Where the colour buffer is
+        /// not HDR the gain clamps back to plain white, so the dots look as they would without it.
+        /// </summary>
+        private const float Glow = 2.2f;
+
+        /// <summary>
+        /// The impact marker's colours, in HDR for the same reason: on screen a warm gold (about 244, 218, 91) and the
+        /// "go" green (about 135, 239, 123) of the HUD's "Let go to fire!". Plain colours came out pale khaki and mint.
+        /// </summary>
+        private static readonly Color MarkerColor = new Color(2.6f, 1.25f, 0.1f, 0.95f);
+        private static readonly Color ReadyColor = new Color(0.25f, 2.2f, 0.2f, 1f);
+
+        /// <summary>The high-contrast arc's colour (times <see cref="Glow"/>): a saturated yellow on screen.</summary>
+        private static readonly Color HighContrastColor = new Color(1f, 0.72f, 0.02f, 1f);
+
         private Transform _dotsTransform;
         private MeshRenderer _dotsRenderer;
         private Mesh _dotsMesh;
@@ -61,9 +78,6 @@ namespace DominoSmash.Gameplay
         private static Texture2D _dot;
         private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
         private static readonly int ColorId = Shader.PropertyToID("_Color");
-        /// <summary>"Go" green, the same meaning as the HUD's "Let go to fire!".</summary>
-        private static readonly Color ReadyColor = new Color(0.5f, 1f, 0.38f, 1f);
-        private Color _markerBase = Color.white;
 
         /// <summary>Accessibility: bright yellow, larger dots that stand out on every theme.</summary>
         public bool HighContrast;
@@ -87,6 +101,7 @@ namespace DominoSmash.Gameplay
             if (lineTemplate != null)
             {
                 _dotMaterial = new Material(lineTemplate) { name = "AimDots (instance)", mainTexture = Dot };
+                SetTint(_dotMaterial, new Color(Glow, Glow, Glow, 1f));
                 _dotsRenderer.sharedMaterial = _dotMaterial;
             }
 
@@ -100,27 +115,44 @@ namespace DominoSmash.Gameplay
             if (markerTemplate != null)
             {
                 _markerMaterial = new Material(markerTemplate) { name = "AimMarker (instance)" };
+                SetTint(_markerMaterial, MarkerColor);
                 renderer.sharedMaterial = _markerMaterial;
-                if (_markerMaterial.HasProperty(BaseColorId)) _markerBase = _markerMaterial.GetColor(BaseColorId);
-                else if (_markerMaterial.HasProperty(ColorId)) _markerBase = _markerMaterial.GetColor(ColorId);
             }
 
             SetVisible(false);
         }
 
+        private static void SetTint(Material material, Color color)
+        {
+            if (material.HasProperty(BaseColorId)) material.SetColor(BaseColorId, color);
+            else if (material.HasProperty(ColorId)) material.SetColor(ColorId, color);
+        }
+
+        /// <summary>
+        /// A bright ring and centre dot, each on a wider dark shadow. The shadow keeps the marker readable on light
+        /// and same-coloured surfaces (a gold ring alone disappeared on a yellow block). The tint multiplies the
+        /// vertex colour, so the shadow stays dark in every state; it is built first, so the bright parts lie on top.
+        /// </summary>
         private static void BuildMarker(MeshBuilder mb)
         {
-            const int segments = 32;
-            const float inner = 0.32f;
-            const float outer = 0.42f;
+            var shade = new Color32(0, 0, 0, 125);
             var white = new Color32(255, 255, 255, 255);
+            AddRing(mb, 0.25f, 0.5f, shade);
+            AddDisc(mb, 0.155f, shade);
+            AddRing(mb, 0.31f, 0.44f, white);
+            AddDisc(mb, 0.1f, white);
+        }
+
+        private static void AddRing(MeshBuilder mb, float inner, float outer, Color32 color)
+        {
+            const int segments = 32;
             int start = mb.VertexCount;
             for (int i = 0; i <= segments; i++)
             {
                 float a = i / (float)segments * Mathf.PI * 2f;
                 var dir = new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a));
-                mb.AddVertex(dir * inner, Vector3.up, new Vector2(i / (float)segments, 0f), white);
-                mb.AddVertex(dir * outer, Vector3.up, new Vector2(i / (float)segments, 1f), white);
+                mb.AddVertex(dir * inner, Vector3.up, new Vector2(i / (float)segments, 0f), color);
+                mb.AddVertex(dir * outer, Vector3.up, new Vector2(i / (float)segments, 1f), color);
             }
 
             for (int i = 0; i < segments; i++)
@@ -128,17 +160,20 @@ namespace DominoSmash.Gameplay
                 int a = start + i * 2;
                 mb.AddQuadFacing(a, a + 1, a + 3, a + 2, Vector3.up);
             }
+        }
 
-            // Centre dot.
-            int center = mb.AddVertex(Vector3.zero, Vector3.up, new Vector2(0.5f, 0.5f), white);
+        private static void AddDisc(MeshBuilder mb, float radius, Color32 color)
+        {
+            const int segments = 16;
+            int center = mb.AddVertex(Vector3.zero, Vector3.up, new Vector2(0.5f, 0.5f), color);
             int ring = mb.VertexCount;
-            for (int i = 0; i <= 16; i++)
+            for (int i = 0; i <= segments; i++)
             {
-                float a = i / 16f * Mathf.PI * 2f;
-                mb.AddVertex(new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * 0.1f, Vector3.up, Vector2.zero, white);
+                float a = i / (float)segments * Mathf.PI * 2f;
+                mb.AddVertex(new Vector3(Mathf.Cos(a), 0f, Mathf.Sin(a)) * radius, Vector3.up, Vector2.zero, color);
             }
 
-            for (int i = 0; i < 16; i++) mb.AddTriangleFacing(center, ring + i, ring + i + 1, Vector3.up);
+            for (int i = 0; i < segments; i++) mb.AddTriangleFacing(center, ring + i, ring + i + 1, Vector3.up);
         }
 
         /// <summary>
@@ -207,7 +242,7 @@ namespace DominoSmash.Gameplay
                 _lengths.Add(length);
             }
 
-            if (HighContrast) color = new Color(1f, 0.86f, 0.1f, 1f);
+            if (HighContrast) color = HighContrastColor;
             _dotSize = HighContrast ? HighContrastDotSize : DotSize;
             _start = color;
             _end = new Color(color.r, color.g, color.b, color.a * (fraction >= 0.999f ? 0.85f : 0.1f));
@@ -239,10 +274,9 @@ namespace DominoSmash.Gameplay
                 _marker.localScale = new Vector3(s, 1f, s);
                 if (colorsChanged && _markerMaterial != null)
                 {
-                    Color c = Color.Lerp(_markerBase, ReadyColor, _readyBlend);
+                    Color c = Color.Lerp(MarkerColor, ReadyColor, _readyBlend);
                     c.a *= 1f - 0.6f * _dimBlend;
-                    if (_markerMaterial.HasProperty(BaseColorId)) _markerMaterial.SetColor(BaseColorId, c);
-                    else if (_markerMaterial.HasProperty(ColorId)) _markerMaterial.SetColor(ColorId, c);
+                    SetTint(_markerMaterial, c);
                 }
             }
         }
