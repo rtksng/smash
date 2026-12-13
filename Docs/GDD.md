@@ -64,12 +64,22 @@ with no loading screen.
 ## 4. Controls
 
 - **Relative-drag aiming.** Dragging anywhere outside the UI turns the cannon: horizontal drag sets yaw, vertical
-  drag sets pitch. The finger never covers the cannon or the target. Keyboard and gamepad also work, for desktop
-  QA and accessibility.
-- **Aim arc.** A predicted arc shows the first 60% of the ball's flight (by length, up to the first contact). It
-  can be turned off in Settings, and a high-contrast option draws it wider in bright yellow. The *Long Sight*
-  booster shows the whole flight path and an impact marker where the ball will first touch something.
-- **Fire** button. **Aim sensitivity** and **invert aim** are in Settings.
+  drag sets pitch. Slow drags are scaled down for fine adjustment. The finger never covers the cannon or the
+  target. Keyboard and gamepad also work, for desktop QA and accessibility.
+- **Release to fire.** Lifting the finger fires, but only once the aim has held still for 0.12 s (within 0.3°) after
+  a drag of at least 3.5% of the screen height. The shot uses the aim from 0.05 s before lift-off, so the wobble of
+  lifting a finger never moves it. A tap, a short drag or a flick never fires; lifting while the aim is still moving
+  shows "Hold still a moment, then let go". While letting go would fire, the impact marker turns green and beats
+  faster, and the guide's dots flow faster.
+- **Cancel.** Dragging back into the circle where the drag started (radius 4.5% of the screen height, marked with
+  a ✕) and letting go cancels the shot. A one-time lesson shows this to every player.
+- **Fire with the button instead.** Settings › Controls › *Fire with* switches to a FIRE button, for players who
+  prefer to aim in several strokes.
+- **Aim guide.** The guide shows the ball's whole predicted flight to its first contact, with an impact marker there,
+  for every player (the *Long Sight* booster that used to unlock this was retired; see §7). The prediction uses the
+  same gravity, force fields and 1/60 s steps as the physics, and a PlayMode test checks it against real shots. It
+  can be turned off in Settings, and a high-contrast option draws larger dots in bright yellow.
+- **Aim sensitivity** and **invert aim** are in Settings.
 - **Hint.** It sets the aim inside the recorded solution's tolerance window, within 35% of it, so firing straight
   away usually wins. It is free after 3 failed attempts on a level; before that it costs one rewarded video. This
   is deliberate, opt-in solution help, separate from the always-on aim arc.
@@ -127,10 +137,13 @@ delayed and timing-based chain reactions. Links count as *chain links* for the 3
 | Booster | Effect | Coin price |
 |---|---|---|
 | Heavy Ball | A bigger, heavier ball for this attempt | 60 |
-| Long Sight | Full flight path and impact marker for this attempt, also when the arc is switched off | 40 |
 | Second Shot | One more ball before the level is judged | 80 |
 
 Boosters are optional. No level needs one.
+
+**Long Sight (retired in save version 3).** It showed the full flight path and impact marker for one attempt. That
+guide is now always on, so the booster is gone: saves that still hold some are refunded 40 coins each (its last shop
+price) on first load, with a one-time notice; the daily track and the starter bundle give coins in its place.
 
 **Not built:** the brief's magnetic, penetrating, shockwave and precision balls.
 
@@ -195,8 +208,9 @@ covered somewhere, but there is no dedicated "Chaos City" world; the combined-me
 - **Coins.** Earned: 20 for a first clear, 10 per new star, 3 for a replay win, plus daily rewards, achievements and
   the (simulated) shop. Spent: boosters. The balance and every transaction are clamped and validated; local saves
   are treated as editable.
-- **Daily reward track.** 7 steps, one claim per UTC day: 25 → 30 + Long Sight → 40 → 40 + Heavy Ball → 50 →
-  60 + Long Sight → 100 + Second Shot. Missing a day never resets progress.
+- **Daily reward track.** 7 steps, one claim per UTC day: 25 → 70 → 40 → 40 + Heavy Ball → 50 → 100 →
+  100 + Second Shot. Missing a day never resets progress. (Days 2 and 6 gave a Long Sight before it was retired;
+  they now add its 40-coin price.)
 - **Achievements.** 11 milestones, each with a coin reward:
 
   | Achievement | Goal |
@@ -262,23 +276,33 @@ All of it sits behind `IAdsService` and `IStoreService`. The build uses **simula
 
 ## 14. Screens and flow
 
-Splash → (first run) Consent → Home → World map → Level select → Gameplay HUD → Victory or Failure → next level
-or home.
+Splash → (first run) Consent → Home → World map → Level select → Level card → Gameplay HUD → Victory or Failure →
+next level or home.
 
-- **Overlays:** Pause, Settings, Shop, Achievements, Daily reward, Credits, Confirm dialogs and the Endless summary.
-- **Booster selection** is part of the gameplay HUD.
-- **Not built:** a separate loading screen (levels load from local Addressables without one) and a guided
-  interactive onboarding. The first world's handcrafted levels and their hints teach the game instead.
+- **Level card** (campaign and daily levels): the level's goals, its boosters and a PLAY button. The level is built
+  and framed behind it, so play starts the moment the card closes. Endless runs skip it.
+- **Gameplay HUD:** the goals, with live counts, stay on screen for the whole attempt. The **?** button opens the
+  level info (goals, what is new in this level, its tip and the controls) and pauses the game while it is open.
+- **Overlays:** Pause, Level info, Settings, Shop, Achievements, Daily reward, Credits, Confirm dialogs, the
+  simulated ad and the Endless summary.
+- **Booster selection** is on the level card and in the gameplay HUD.
+- **Onboarding:** a coach mark teaches drag-to-aim and release-to-fire until the first shot fired that way, and
+  comes back after any drag that ends without a shot. The drag-back-to-cancel lesson follows once, on the next
+  drag. Levels with vases get a one-time "keep the vases safe" note, and each level's hint shows on its first
+  attempt. The first world's handcrafted levels teach the rest.
+- **Not built:** a separate loading screen (levels load from local Addressables without one).
 
 ## 15. Settings and accessibility
 
 Settings include:
-- Music, SFX, Vibration, Aim sensitivity, Invert aim, Show aim arc, Slow-motion and Screen shake.
+- Music, SFX, Vibration, Fire with (release or FIRE button), Aim sensitivity, Invert aim, Show aim guide,
+  Slow-motion and Screen shake.
 - Reduce motion, High-contrast hints and Larger text.
 - Quality (Auto/Low/Medium/High) and Frame rate.
 - Privacy choices, Restore purchases, Credits and Reset progress.
 
-The UI is English only (no localisation) and uses the engine's default font.
+The UI is English only (no localisation). It uses two open-licence fonts, Lilita One for display text and Fredoka
+for reading text ([AssetLicences.md](AssetLicences.md)).
 
 ## 16. Analytics (privacy-conscious)
 

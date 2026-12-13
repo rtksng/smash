@@ -25,7 +25,7 @@
 
 | Concern | What the game does | Where |
 |---|---|---|
-| Screen sizes and densities | UI Toolkit panel scaled to the screen from a 1080 × 1920 reference (matched on width); safe-area padding re-applied whenever the safe area changes; a Larger text setting | `UI/UiController.cs`, `UI/PanelSettings.asset` |
+| Screen sizes and densities | UI Toolkit panel scaled to the screen from a 1080 × 1920 reference in Expand mode: the layout always has at least 1080 × 1920 units, so taller phones get more height and tablets more width. Safe-area padding is re-applied whenever the safe area changes. Every control takes taps across at least 120 × 120 units (about 44 pt). A Larger text setting. Checked at four simulated shapes by the layout test, not on devices | `UI/UiController.cs`, `UI/PanelSettings.asset`, `UI/Kit/Controls.cs` |
 | 60/90/120 Hz displays | Caps at 60 FPS (or 30). There is no 90/120 FPS option: higher rates were not validated, and the fixed 60 Hz physics step would gain nothing. | `App/QualityManager.cs` |
 | Low-end hardware | Starts at a quality tier guessed from device capabilities, then steps down when the measured frame rate stays under target. Physics is identical on every tier. | `App/QualityManager.cs` |
 | Android back | Closes the top dialog first. In play it opens the pause dialog; on result screens it returns home; on the home screen it asks "Quit game?" first. | `UI/UiController.cs` → `Router.HandleBack` (`UI/UiFoundation.cs`), `OnBack` overrides in `UI/Screens` |
@@ -55,7 +55,8 @@ available.
 
 ## Builds produced
 
-Built on 2026-12-13; how they were checked is in [TestReport.md](TestReport.md#builds).
+Built on 2026-12-13 from commit `2cb0678` (branch `feature/premium-ui-gameplay-overhaul`); how they were checked
+is in [TestReport.md](TestReport.md#builds).
 
 | | Android APK | Android App Bundle | iOS |
 |---|---|---|---|
@@ -65,7 +66,7 @@ Built on 2026-12-13; how they were checked is in [TestReport.md](TestReport.md#b
 | OS levels | Minimum API 26, target and compile API 36 | Same as the APK | Minimum iOS 16.0 |
 | CPU | arm64-v8a only | arm64-v8a only | arm64 |
 | Signing | Android debug certificate (APK Signature Scheme v2) | Debug key, which Google Play refuses | Automatic signing, no team set |
-| Size | 39.3 MB | 38.8 MB; about 37.8 MB to download | 1,230 MB of project files |
+| Size | 42.2 MB | 41.8 MB; about 40.7 MB to download | 1,248 MB of project files |
 | Run on a device | No | No | No. Not compiled: that needs a Mac. |
 
 Both Android builds request these permissions: `INTERNET`, `VIBRATE`, `com.android.vending.BILLING`,

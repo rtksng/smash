@@ -4,7 +4,8 @@ This page traces the brief section by section to what this repository contains. 
 the quality benchmark, using only that game's public store listing.
 
 The traceability rows come from a read-only sweep of the code and content on 2026-12-13. Later changes are noted
-where they matter. "Not built" means there is no implementation; "Stand-in" means an interface with a local
+where they matter. The premium UI and gameplay overhaul (branch `feature/premium-ui-gameplay-overhaul`) updated the
+rows for §8, §11, §15, §16 and §18. "Not built" means there is no implementation; "Stand-in" means an interface with a local
 simulation in place of a real SDK.
 
 Legend: **Done** · **Partial** · **Stand-in** · **Not built** · **Unverified** (needs devices or players).
@@ -20,11 +21,11 @@ Legend: **Done** · **Partial** · **Stand-in** · **Not built** · **Unverified
 | 8 | Cannon and projectiles | Partial | 2 of 7 projectile types in play (standard, heavy); no power drag; the hint reveals the solution |
 | 9 | Destruction and game feel | Done in code | No replay or highlight camera; feel unverified |
 | 10 | Graphics and art direction | Partial | Procedural primitives, no art pass; soft shadows off on mobile; "Test store" labels |
-| 11 | Camera | Done | Snaps on level load |
+| 11 | Camera | Done | Snaps on level load. The aim view is laid out around the HUD |
 | 12 | Levels and progression | Partial | World themes differ from the brief; worlds 7–8 mostly easy; most levels generated |
 | 13 | Level editor and pipeline | Done, with gaps | No grid snapping or palette drag; parameters edited as raw values; validation records simulation cost but does not gate on it |
 | 14 | Game modes | Partial | Classic, Daily and Endless built; Perfect Reaction only as a daily modifier; Precision folded into Classic; no Expert; Endless is not "relaxed" |
-| 15 | UI and screens | Mostly done | No cosmetic inventory, onboarding flow, support link or font asset |
+| 15 | UI and screens | Mostly done | No cosmetic inventory, separate onboarding flow or support link; reviewed on desktop screenshots only |
 | 16 | Audio and haptics | Mostly done | No aiming or rolling sounds; haptic strength not user-adjustable |
 | 17 | Performance | **Unverified** | No device measurements; see [PerformanceReport.md](PerformanceReport.md) |
 | 18 | Android and iOS | Partial | Debug-signed Android builds; iOS exported only (no Mac) |
@@ -98,7 +99,11 @@ final state, also after other levels ([TestReport.md](TestReport.md#recorded-sho
 ### §8 Cannon and projectiles
 
 **Done:**
-- Aiming: smooth touch aiming, accurate trajectory prediction including force fields, responsive release.
+- Aiming: drag anywhere to aim; lifting the finger fires once the aim has held still; a cancel circle where the drag
+  began; a FIRE-button option.
+- Aim guide: every player sees the full arc to the first contact, with an impact marker. The arc includes force
+  fields. *Long Sight* was retired, and owners got 40 coins for each one.
+- Measured accuracy: `TrajectoryAccuracyTests` fires real shots ([TestReport.md](TestReport.md)).
 - Feedback: recoil, muzzle flash, camera impulse, trails, material-specific impacts.
 - Projectiles: standard and heavy balls. The standard ball solves every level, and no projectile is sold.
 
@@ -190,25 +195,34 @@ and import, a data-driven format, and batch replay that rejects impossible and u
 ### §15 UI and screens
 
 **Done:**
-- Screens: splash, home, world map, level select, gameplay HUD, pause, victory, failure, shop, settings.
-- Behaviour: large touch targets, transitions, button animations, safe areas, icons.
+- Screens, all redesigned in one design system ([DesignSystem.md](DesignSystem.md)):
+  - splash, privacy consent, home, world map and level select;
+  - the gameplay HUD with the level-start card and the level-info sheet;
+  - pause, victory, failure and endless summary;
+  - shop, settings, achievements, credits, daily gifts, confirm and simulated ad.
+- HUD: the goal chips and the objective line stay on screen during play. The info (?) button pauses and explains
+  the level.
+- Behaviour:
+  - touch areas of at least 120 units (about 44 pt), checked by an automated layout test at four screen shapes;
+  - transitions, button animations, safe areas and icons.
 
 **Partial or not built:**
 
 | Item | Status | Notes |
 |---|---|---|
 | Loading screen | Partial | Content loads behind the splash at start-up; nothing loads between levels |
-| Onboarding | Partial | Contextual hints in World 1; no separate flow |
+| Onboarding | Partial | HUD coach marks teach aiming, firing, cancelling and protecting; level hints in World 1; no separate flow |
 | Daily challenge screen | Partial | Starts from a Home button; there is no dedicated screen |
-| Booster selection | Partial | In-HUD booster bar |
+| Booster selection | Done | Picked on the level-start card; also in the HUD |
 | Rewards screen | Partial | Daily-reward modal and achievements screen |
 | Cosmetic inventory | Not built | |
 | Privacy and support | Partial | Privacy choices in Settings; no support contact or privacy-policy link |
 | Restore purchases | Stand-in | |
-| Premium typography | Partial | Engine default font |
+| Premium typography | Done | Lilita One and Fredoka (OFL); display text outlined and shadowed |
 | Accessible contrast | Partial | High-contrast mode covers the aim arc and hints |
 
-**Unverified:** spacing, hierarchy, a minimal HUD and one-handed use need a design review on devices.
+**Unverified:** spacing, hierarchy, a minimal HUD and one-handed use were reviewed only on desktop screenshots at
+four window shapes. They need a design review on devices.
 
 ### §16 Audio and haptics
 
@@ -244,7 +258,7 @@ Android lifecycle and back button, iPhone + iPad, interruptions (save on pause).
 | Xcode archive, TestFlight | Not built | Needs a Mac and signing credentials |
 | iOS minimum version | Fixed | The setup script now sets 16.0, matching the project |
 | 90/120 Hz | Not built | 30 or 60 FPS only |
-| Tablets | Unverified | The layout scales with screen width but is untested on tablets |
+| Tablets | Unverified | The layout test and the screen tour check a 4:3 tablet shape on desktop; untested on a real tablet |
 | Device behaviour | Unverified | [DeviceCompatibility.md](DeviceCompatibility.md) |
 
 ### §19 Progression and rewards
@@ -337,7 +351,7 @@ See [TestReport.md](TestReport.md).
 | Gameplay, application UI | Done |
 | At least 100 validated levels | Done: 136 |
 | Custom level editor | Done |
-| Android APK, Android App Bundle | Done: 39.3 MB APK and 38.8 MB AAB, both debug-signed and not yet installed on a device ([TestReport.md](TestReport.md#builds)) |
+| Android APK, Android App Bundle | Done: 42.2 MB APK and 41.8 MB AAB, both debug-signed and not yet installed on a device ([TestReport.md](TestReport.md#builds)) |
 | iOS Xcode project | Done: exported on Windows; not compiled, which needs a Mac |
 | iOS archive | Not done: no Mac or signing credentials |
 | Automated tests | Done |

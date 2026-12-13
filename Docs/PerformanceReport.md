@@ -30,9 +30,9 @@
 | Object pooling | Debris fragments (`DebrisSystem` with `ComponentPool`) and audio voices. Effects are emitted from shared particle systems with per-burst parameters, so nothing is instantiated per effect. |
 | GPU instancing | Enabled on the generated prop materials |
 | SRP Batcher | On in both URP assets |
-| Efficient mesh rendering | Meshes are generated once per shape, size and material, and shared through `MeshCache` |
-| Texture atlasing | Not done: 12 small procedural detail textures |
-| Texture compression | Compressed import with the platform default format |
+| Efficient mesh rendering | Meshes are generated once per shape, size and material, and shared through `MeshCache`. The aim arc's dots are one dynamic mesh, one draw call, rebuilt each frame while aiming (at most 160 quads) |
+| Texture atlasing | Not done. The 3D scene uses 12 small procedural detail textures. The interface uses 139 separate images and three font atlases (1024 × 1024 SDF, one per font, pre-filled with every character the game uses). Draw calls per screen were not measured. |
+| Texture compression | 3D detail textures: the platform default format. Interface images: ASTC 4×4 on Android and iOS, no mipmaps, at most 2048 px. Together they are 12.2 megapixels, about 12 MB of texture memory once all are loaded (ASTC 4×4 stores one byte per pixel) |
 | Level-of-detail systems | None. Props have one mesh each; the Low tier uses one bevel segment on box-shaped props instead of two. |
 | Frustum and occlusion culling | Unity's frustum culling only; no occlusion culling (levels are built at runtime) |
 | Adaptive particle budgets | Particle density 0.5× on the Low tier, 0.8× on Medium and 1× on High |
@@ -107,21 +107,22 @@ Sizes in MB of 1,048,576 bytes.
 
 | Build | Size |
 |---|---|
-| Android APK | 39.3 MB |
-| Android App Bundle | 38.8 MB. bundletool estimates a 37.8 MB download from Google Play for an ARM64 phone. |
-| iOS Xcode project | 1,230 MB on disk: 961 MB of IL2CPP C++ source, 248 MB of prebuilt Unity frameworks and 18.9 MB of game data. The App Store size is unknown until the project is built on a Mac. |
+| Android APK | 42.2 MB |
+| Android App Bundle | 41.8 MB. bundletool estimates a 40.7 MB download from Google Play for an ARM64 phone. |
+| iOS Xcode project | 1,248 MB on disk: 964 MB of IL2CPP C++ source, 248 MB of prebuilt Unity frameworks and 33.8 MB of game data. The App Store size is unknown until the project is built on a Mac. |
 
 What makes up the APK:
 
 | Part | In the APK | Uncompressed |
 |---|---|---|
-| `libil2cpp.so`: the game's and the packages' C# compiled to native ARM64 code | 17.2 MB | 64.9 MB |
+| `libil2cpp.so`: the game's and the packages' C# compiled to native ARM64 code | 17.3 MB | 65.2 MB |
 | `libunity.so`: the engine | 10.9 MB | 25.0 MB |
-| `assets/bin/Data`: scenes, meshes, textures, audio, shaders | 6.7 MB | 21.7 MB |
+| `assets/bin/Data`: scenes, meshes, textures (including the interface art and fonts), audio, shaders | 9.5 MB | 36.6 MB |
 | `classes.dex`: Java code (Unity's activity, AndroidX, Play Billing) | 3.0 MB | 8.4 MB |
 | Levels (the Addressables bundle and catalog) | 0.1 MB | 0.1 MB |
 
-Most of the size is engine and compiled code, not content. Managed code stripping is set to *Low* and engine code
+Most of the size is engine and compiled code, not content. The redesigned interface added 2.8 MB to the APK (its
+art and fonts; 14.9 MB once unpacked). Managed code stripping is set to *Low* and engine code
 stripping is on. Removing the unused packages listed in [KnownLimitations.md](KnownLimitations.md#tooling-and-project)
 and raising the stripping level would shrink it; neither was tried.
 

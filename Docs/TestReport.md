@@ -3,23 +3,26 @@
 All results below come from automated runs in Unity 6000.7.0f1 on a Windows 11 x64 laptop (Intel Core i5-11300H): a batch-mode editor
 driven by the Unity CLI, on 2026-12-13. **No test ran on a phone.** See [What is not tested](#what-is-not-tested).
 
-The EditMode run reports 175 tests: these 174 plus a stub test that the Addressables package ships.
+The EditMode run reports 178 tests: these 177 plus a stub test that the Addressables package ships. The results are
+from the branch `feature/premium-ui-gameplay-overhaul`, with the redesigned interface, aiming and camera.
 
 ## Summary
 
 | Suite | Tests | Result | Notes |
 |---|---|---|---|
-| EditMode (`Tests/EditMode`) | 174 | **All passed** | Save system, economy, progression, rewards, daily/endless, ad pacing, serializer, level rules, RNG, event bus, meta wiring, shipped content, Boot scene, level editor |
+| EditMode (`Tests/EditMode`) | 177 | **All passed** | Save system (including the Long Sight refund), economy, progression, rewards, daily/endless, ad pacing, serializer, level rules, RNG, event bus, meta wiring, shipped content, Boot scene, level editor |
 | PlayMode smoke (`Category=Smoke`) | 1 | **Passed** | Boots the real game scene, plays level 1 with its recorded shot and wins |
 | PlayMode content (`Category=Content`) | 3 | **All passed** | Every shipped level stands still, and its recorded shot wins and replays bit-identically. The real game session plays every recorded shot, after other levels, to a win in exactly the validator's final state ([details](#recorded-shots-in-the-real-game)) |
+| PlayMode trajectory (`Category=Trajectory`) | 1 | **Passed** | 51 shots on 17 levels in the real game: the aim arc matched the ball's flight to within 0.5 mm on every step, and the marker showed the ball's first touch with 0 mm error for all 46 shots that hit something ([details](#aim-arc-accuracy)) |
+| PlayMode layout (`Category=Layout`) | 1 | **Passed** | 78 screen states on 4 screen shapes: every control inside the safe area, takes taps across a full touch area and covers no other control; all text fits ([details](#layout)) |
 | Content validation (`Category=ContentValidation`, explicit) | 351 candidates | 217 passed, 134 rejected | The validator 1.4 run that produced the 136 shipped levels |
 
 ## EditMode suites
 
 | Fixture | Tests | Covers |
 |---|---|---|
-| SaveSystemTests | 17 | Round trip; atomic file writes with a backup; tampered, truncated or unreadable primary → backup or fresh start; checksum and foreign-format rejection; newer-version rejection; v1 → current migration (once); sanitising hand-edited values; reset leaves no backup; storage failure reported |
-| EconomyTests | 20 | Earning and spending, the balance never goes negative, max-balance cap, booster stacks capped at 99, starter pack only once, events |
+| SaveSystemTests | 19 | Round trip; atomic file writes with a backup; tampered, truncated or unreadable primary → backup or fresh start; checksum and foreign-format rejection; newer-version rejection; v1 → current migration (once); retired Long Sights refunded at 40 coins each, exactly once, and a save without any is left alone; sanitising hand-edited values; reset leaves no backup; storage failure reported |
+| EconomyTests | 21 | Earning and spending, the balance never goes negative, max-balance cap, booster stacks capped at 99, starter pack only once, events, the retired Long Sight is neither sold nor given |
 | ProgressionTests | 17 | Unlock order and world unlocks, star upgrades paid once, first-clear bonus, losses change nothing, records, side modes leave the campaign alone, totals, whole campaign reachable with one star per level |
 | LevelSerializerTests | 14 | Level and catalog JSON round trips, deep clone, malformed and empty input, minimal JSON defaults, newer schema rejected |
 | LevelValidationTests | 19 | Structural rules: ids and names, unknown types and materials, sizes, gravity range, kill height, links and delays, cannon settings, targets required (except Endless) |
@@ -53,7 +56,7 @@ The EditMode run reports 175 tests: these 174 plus a stub test that the Addressa
 | 14 | New EditMode test | Bridges had no Scene-view handle in the level editor | The editor maps the bridge container |
 | 15 | Review | The `Handheld.Vibrate` reference that makes Unity add Android's VIBRATE permission sat in an uncalled method that stripping could remove | Called from the haptics constructor (never vibrates) |
 | 16 | Review | The iOS haptics plugin relied on implicit import settings | Explicitly iOS-only |
-| 17 | Requirements sweep | Every level shows the whole aim arc (`previewFraction` 1.0), so the *Long Sight* booster (40 coins) changed nothing while the arc was switched on | The standard arc shows the first 60% of the flight; Long Sight shows all of it, also when the arc is switched off |
+| 17 | Requirements sweep | Every level shows the whole aim arc (`previewFraction` 1.0), so the *Long Sight* booster (40 coins) changed nothing while the arc was switched on | The standard arc shows the first 60% of the flight; Long Sight shows all of it, also when the arc is switched off. *Superseded by the overhaul: every player now sees the whole path to the first impact, and Long Sight was retired and refunded.* |
 | 18 | Requirements sweep | World 3's description promised seesaws, which no level uses | Now reads "Pendulums, pressure plates and gears" |
 | 19 | Requirements sweep | The project setup script set the iOS minimum to 15.0 while the project uses 16.0, so re-running setup would have lowered it | The script sets 16.0 |
 | 20 | PlayMode content (scene-history test) | The game played every attempt in Unity's default physics scene, which carried history from earlier levels, so 7 of 272 stored shots lost after earlier play | Every attempt runs in its own physics scene with a fresh debris pool, stepped exactly as the validator steps it. The test now drives the real `LevelSession` and compares final states |
@@ -63,6 +66,55 @@ The EditMode run reports 175 tests: these 174 plus a stub test that the Addressa
 | 24 | Review while fixing #23 | The spring pad's wobble after a launch scaled the pad's collider between physics steps, which the validator never does | The pad's mesh is a child without a collider, and only the mesh wobbles |
 | 25 | PlayMode content (game-session test) | Cutting a rope destroyed its freed joint at the end of the frame: in the game a few steps after the cut, in a validator replay (which runs inside one frame) never. Removing the joint changes the order in which PhysX solves constraints, so the motion drifted. 9 of the 15 rope levels ended in a different state from validation | The freed joint stays until the level is torn down |
 | 26 | PlayMode content (game-session test) | The game shared one mesh cache across levels. Keys round sizes to the millimetre, so a level could get fracture pieces that an earlier level had made for a slightly different block. In w5-g37, four blocks broke into other pieces than in validation | Each level is built from its own mesh cache, as in a validator replay. Restarts reuse it |
+| 27 | Before-screenshots (screen tour of a Windows build) | The old interface drew **no text at all** in a built player: no font was included in the build, so every label and button caption was blank. It only showed text in the editor. The Android and iOS builds made before the overhaul were never run, so this went unseen; they would have had the same problem | The new stylesheet names a font for every text style, and those font assets are in the build, pre-filled with every character the game uses |
+| 28 | Screen tour's layout audit, first run on the redesign | 188 controls across the four screen shapes were smaller than the 120-unit (about 44 pt) minimum touch area: round icon buttons, small text buttons and toggles | Buttons and toggles take taps across at least 120 × 120 units around them without looking any larger, and a setting's whole row flips its toggle |
+| 29 | Screen tour | Some screens came out blank or washed out, and their buttons ignored taps: backdrops added while a screen was built were drawn over its content and took the taps. This came from the redesign itself and never reached a commit | A screen's content layer is brought to the front once the screen is built, full-screen overlays are drawn above it, and backgrounds always go to the back |
+| 30 | Layout audit | On the Daily Gifts modal the Day 4 card covered part of the close button's touch area, and modal title ribbons were partly hidden by their own panel | One shared modal frame draws the ribbon and the close button after the panel, so both are on top |
+| 31 | Trajectory accuracy test | The arc swept a ball 2% narrower than the real one, so where the real ball only clipped an edge on the way past (w5-g33, w7-g13), the marker showed a later contact | The arc sweeps the ball's full radius |
+| 32 | Content test timeout | The smoke test left the game running and capped at 60 fps, so the next test in the same run was throttled and passed its 30-minute limit | Tests that boot the game shut it down and lift the frame cap afterwards, and the content tests start outside any running game |
+| 33 | Windows build for the screenshots | A batch build started on another platform switched targets inside the run; the scripts were not recompiled for the new target, and the Addressables build failed with "Unable to build with the current configuration" | Batch builds no longer switch: they stop and say to start Unity with `-buildTarget` |
+| 34 | Screenshot review (notched phone) | The aim lesson's coach mark ("Drag anywhere to aim…") showed through the gap between the level-start card and the goals on tall phones, and stuck out above the level-info sheet when that opened mid-aim | Coach marks step aside while any card covers the HUD, and a lesson in progress comes back when the card closes |
+| 35 | Screenshot review (aim gallery) | The camera's Neutral tonemapper showed the white aim dots as light grey (about 208 of 255) and the gold impact marker as pale khaki; on a yellow block the marker all but disappeared | The dots and the marker are tinted in HDR, so they show white and gold where the camera renders in HDR, and the marker's ring and centre dot sit on a dark shadow |
+
+## Aim arc accuracy
+
+`AimArc_MatchesTheBallsFlightAndFirstImpact` boots the real game and plays every eighth shipped level (17 levels).
+On each it fires three shots: the recorded solution and two seeded aims a few degrees away. For each shot it
+compares the arc the player sees with what the cannonball then does, step by step:
+
+* **Path.** On every free-flight step the real ball's centre must be within 10 mm of the arc. Worst error: 0.5 mm.
+* **First touch.** After every physics step the test sweeps the real ball, with its own collider and collision
+  layers, along the move its real position and velocity give for the next step, against the scene as it stands
+  then. That finds where the ball really first touches something, without using the predictor. The marker must be
+  within 30 mm of that point, and both that touch and the engine's first contact report must come within one step
+  of the arc's prediction. All 46 shots that hit something touched exactly where the marker showed (0 mm). The
+  other 5 flew clear, and the arc showed no marker for them.
+* **Engine contacts.** The physics engine's own contact reports confirm what was touched and when. Their contact
+  points are only listed (up to 154 mm from the marker), because for a glancing hit the engine generates the
+  contact up to a contact offset early and projects it onto the surface, so it is not the point of touch.
+* **Moving scenery.** A shot whose first contact is with scenery that moved after the shot (a swinging or sliding
+  part) would be reported but not failed, because the arc is drawn against the level as it stands at the shot.
+  None of the 51 shots did.
+
+Every shot is written to the test output as a table row (level, aim, steps, errors, verdict).
+
+## Layout
+
+`EveryScreen_FitsPhonesAndTablets` walks every screen and modal, the same walk as the screen tour, on four shapes:
+phone 16:9 (1080 × 1920), phone 20:9 (1080 × 2400), notched phone 19.5:9 (1179 × 2556, 177 units of notch and 102
+of home indicator) and tablet 4:3 (1536 × 2048). The panel renders into a texture of each shape, so the result does
+not depend on the editor window. On each of the 78 screen states, the layout audit checks the top layer:
+
+* every tappable control is inside the safe area;
+* it takes taps across its whole touch area, at least 120 × 120 units centred on it. The audit asks the panel what
+  it picks at the area's corners and edge midpoints, and each answer must be the control, accepting a press that
+  ends there, or the row that operates it. A control in a scroll view that is not fully in view is checked by size;
+* no tappable control covers another;
+* every text fits its box.
+
+The screen tour runs the same audit in a built Windows player at four window shapes. Its last run, on commit
+`2cb0678`, reported no problems on 108 screenshots: 21 screen states per shape and the aim view of 24 levels
+([before and after comparisons](Screenshots/README.md)).
 
 ## Content validation
 
@@ -128,14 +180,15 @@ This shows the game reproduces the validated simulation on this PC (x86-64). It 
 
 ## Builds
 
-All three builds were made on 2026-12-13 by `BuildScripts`, in a batch-mode editor on the Windows PC. **None has
-been installed or run on a device.**
+All three builds were made on 2026-12-13 from commit `2cb0678` by `BuildScripts`, in a batch-mode editor on the
+Windows PC. **None has been installed or run on a device.** The builds made before the overhaul contained no font,
+so they would have shown no text at all (defect 27); all three font assets are in these.
 
 | Build | Result | What was checked |
 |---|---|---|
-| Android APK, `Builds/Android/DominoSmash-0.1.0-1.apk` | Built, 39.3 MB | `aapt`: package `com.dominosmash.game`, version 0.1.0 (code 1), minimum API 26, target API 36, ARM64 only, and the permissions listed in [DeviceCompatibility.md](DeviceCompatibility.md#builds-produced). `apksigner`: the signature verifies; the signer is the Android debug certificate. |
-| Android App Bundle, `Builds/Android/DominoSmash-0.1.0-1.aab` | Built, 38.8 MB | `bundletool validate` passes and the manifest matches the APK's. It is debug-signed, so Google Play would refuse it. |
-| iOS Xcode project, `Builds/iOS/Xcode/` | Exported, 1,230 MB | Deployment target 16.0, ARM64, iPhone and iPad, bundle ID `com.dominosmash.game`, automatic signing with no team set, the haptics plugin, and Unity's privacy manifests. **Not compiled:** that needs a Mac with Xcode. |
+| Android APK, `Builds/Android/DominoSmash-0.1.0-1.apk` | Built, 42.2 MB | `aapt`: package `com.dominosmash.game`, version 0.1.0 (code 1), minimum API 26, target API 36, ARM64 only, and the permissions listed in [DeviceCompatibility.md](DeviceCompatibility.md#builds-produced). `apksigner`: the signature verifies; the signer is the Android debug certificate. The game data contains the three font assets (`LilitaOne-SDF`, `Fredoka-SemiBold-SDF`, `Fredoka-Bold-SDF`); the APK built before the overhaul had none. |
+| Android App Bundle, `Builds/Android/DominoSmash-0.1.0-1.aab` | Built, 41.8 MB | `bundletool validate` passes and the manifest matches the APK's. It is debug-signed, so Google Play would refuse it. |
+| iOS Xcode project, `Builds/iOS/Xcode/` | Exported, 1,248 MB | Deployment target 16.0, ARM64, iPhone and iPad, bundle ID `com.dominosmash.game`, automatic signing with no team set, the haptics plugin, and Unity's privacy manifests. **Not compiled:** that needs a Mac with Xcode. |
 
 The first two Android attempts failed in Gradle with `java.io.IOException: Unable to establish loopback connection`.
 Java 17 creates its internal pipe sockets as files in the temp folder, and the environment these builds ran in
@@ -145,23 +198,29 @@ the first successful build.
 
 ## Running the tests
 
+The results above came from the Unity editor in batch mode:
+
 ```powershell
-unity command test run --project-path D:\smash\DominoSmash -- --mode editmode
-unity command test run --project-path D:\smash\DominoSmash -- --mode playmode --filter Smoke --filter-type Category --async-tests true
-unity command test run --project-path D:\smash\DominoSmash -- --mode playmode --filter Content --filter-type Category --async-tests true
+& "D:\Unity\6000.7.0f1\Editor\Unity.exe" -batchmode -projectPath D:\smash\DominoSmash -runTests -testPlatform EditMode -testResults editmode.xml -logFile editmode.log
 ```
 
-Or use **Window › General › Test Runner** in the editor. Category filters take one category per run. The
-ContentValidation category is `[Explicit]`: it re-validates the queue written by
-**Domino Smash › Content › 1. Write Candidates**.
+```powershell
+& "D:\Unity\6000.7.0f1\Editor\Unity.exe" -batchmode -projectPath D:\smash\DominoSmash -runTests -testPlatform PlayMode -testCategory "^Smoke$;^Content$;^Trajectory$;^Layout$" -testResults playmode.xml -logFile playmode.log
+```
+
+Or use **Window › General › Test Runner** in the editor. Unity reads each category as a pattern, so anchor it:
+`Content` alone also selects `ContentValidation`. That category is `[Explicit]`: it re-validates the queue written
+by **Domino Smash › Content › 1. Write Candidates** and takes about 20 minutes.
 
 ## What is not tested
 
 - **Devices.** No Android phone, iPhone or tablet: no frame rate, memory, battery, thermal, touch, haptics,
   lifecycle or interruption testing. The device matrix is in [DeviceCompatibility.md](DeviceCompatibility.md).
 - **ARM64 physics.** Solutions were validated on x86-64. PhysX does not promise identical results on ARM.
-- **UI.** No automated UI tests. Screens were checked only through the smoke boot and desktop play, with no
-  per-screen visual inspection at multiple resolutions.
+- **UI on devices.** The layout test and the screen tour check every screen at four shapes, and every screen was
+  inspected in screenshots of a Windows build. Nothing was checked on a touch screen, at a phone's real pixel
+  density, or by a player: legibility, tap comfort and the feel of the aim gesture are unmeasured.
+- **Frame rate.** No measurement on any phone or tablet, so the 60 FPS target is not shown to be met.
 - **Store, ads and analytics SDKs.** These are simulated, so there are no purchase-interruption, receipt or
   ad-network tests.
 - **Players.** No playtests; difficulty and fun are unmeasured.

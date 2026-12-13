@@ -256,8 +256,8 @@ plus a random offset of up to 35% of max(0.3°, recorded tolerance).
   0.3)).
 - `RequireAllChainLinks`, set by the PerfectChain daily, turns a win with an incomplete chain into a failure.
 
-**Flow rules** (`AppRoot.Flow`). Boosters (Heavy Ball: `heavy` projectile; Long Sight: longer arc; Second Shot: an
-extra shot) can be armed only while aiming before the first shot, never in Daily, and are consumed when the first
+**Flow rules** (`AppRoot.Flow`). Boosters (Heavy Ball: `heavy` projectile; Second Shot: an
+extra shot; Long Sight was retired in save v3, when the full aim path became standard) can be armed only while aiming before the first shot, never in Daily, and are consumed when the first
 shot fires. Hints are not offered in Endless; they are free after three consecutive fails and otherwise cost a
 rewarded ad. Daily modifiers: HeavyBall overrides the projectile, NoArc hides the arc, PerfectChain sets
 `RequireAllChainLinks`.
@@ -265,13 +265,20 @@ rewarded ad. Daily modifiers: HeavyBall overrides the projectile, NoArc hides th
 **Aiming** (`Scripts/Gameplay/Aiming/`). `AimState` clamps yaw, pitch and power to the cannon limits. `AimInput` reads
 relative drags from `Pointer.current` and reads the keyboard and gamepad directly; no input actions asset is used.
 `TrajectoryPredictor` integrates like PhysX (semi-implicit Euler at the fixed step), adds `IForceField` forces and
-sphere-casts each segment against `AimMask`. `TrajectoryView` draws the arc and the landing marker.
+sphere-casts each segment against `AimMask` with the ball's full radius, so the arc ends where the ball first
+touches anything. `TrajectoryView` draws the arc as camera-facing dots, rebuilt into one dynamic mesh after the
+camera moves each frame, and the impact marker. The marker turns green and pulses faster when a release would fire;
+the arc dims while the finger is in the cancel circle. `TrajectoryAccuracyTests` (section 10) checks the arc and the
+marker against real shots.
 
 **Cannon, projectiles and camera.** Projectile types are `standard`, `heavy` and `bouncy`
 (`Scripts/Gameplay/Projectiles/`). `CannonRig` is visual only; its static `MuzzlePosition` and `LaunchVelocity` serve
 the session and the solver. `ProjectileFactory.Spawn` creates a new GameObject per shot (no pooling). `CameraDirector`
 (`Scripts/Gameplay/CameraRig/CameraDirector.cs`) has the modes Overview, Aim, Action, Victory and Failure; it frames
 the level bounds, widens the field of view on portrait screens, and adds trauma shake unless reduced motion is on.
+Aim mode (`AimFraming`) is laid out around the HUD. The cannon's pivot always appears low and centred, at 21% of the
+screen height, from a fixed distance. The camera's height is solved, by bisection, so the targets land mid-screen.
+The camera backs away while the targets would cross the sides or reach the goal chips.
 
 **Feedback** (`Scripts/Gameplay/Feedback/`):
 
@@ -380,12 +387,12 @@ the starter pack to a fresh save and reports `NeedsConsent` until the first-run 
 
 | Concern | Implementation |
 |---|---|
-| Format and version | JSON envelope `{format "DSMASH-SAVE", version, checksum, payload}`; `SaveSchema.Current = 2`; a newer save is refused |
+| Format and version | JSON envelope `{format "DSMASH-SAVE", version, checksum, payload}`; `SaveSchema.Current = 3`; a newer save is refused |
 | Checksum | salted SHA-256 of the payload; detects corruption and casual edits, not tampering |
 | Atomic write | `FileSaveStorage.WriteAtomic` writes `<slot>.json.tmp` with write-through and flush, then `File.Replace` (falling back to delete and move) |
 | Backup and quarantine | Before each write, the current primary is copied to `save_backup` if it decodes. An unreadable primary is copied to `save_unreadable` before it is replaced. |
 | Load order | primary, then backup (and re-save), then a fresh save; `LoadedFrom` records which |
-| Migration | ordered `ISaveMigration` steps; `MigrationV1ToV2` moves root coins and booster counts into wallet and inventory, maps the old sound and vibration flags and resets consent |
+| Migration | ordered `ISaveMigration` steps; `MigrationV1ToV2` moves root coins and booster counts into wallet and inventory, maps the old sound and vibration flags and resets consent; `MigrationV2ToV3` refunds retired Long Sight boosters at 40 coins each and queues a one-time notice (`SaveData.notices`, shown on the home screen, at most 8 kept) |
 | Sanitizing | Fills null sections and clamps volumes, quality tier, frame rate (30 or 60), sensitivity, coins, stars, destruction, stacks and the daily track. Trims the transaction log to 500 entries. |
 | Timing and reset | `MarkDirty` plus `Tick` writes after 0.75 s; `Flush` on pause and quit; purchases and consent save immediately. `ResetAll` deletes all three slots and saves fresh. |
 
@@ -393,7 +400,7 @@ the starter pack to a fresh save and reports `NeedsConsent` until the first-run 
 
 | System | Rules |
 |---|---|
-| Wallet and inventory (`Economy.cs`) | Coins are capped at 9,999,999 and booster stacks at 99. The starter pack is granted once. Coin prices: Heavy Ball 60, Long Sight 40, Second Shot 80. |
+| Wallet and inventory (`Economy.cs`) | Coins are capped at 9,999,999 and booster stacks at 99. The starter pack is granted once. Coin prices: Heavy Ball 60, Second Shot 80. Long Sight is retired: `BoosterIds.LongSight` remains only so old saves can be refunded. |
 | Products (`ProductCatalog`) | Remove Ads, two coin packs and a booster bundle; `FallbackPrice` feeds the simulated store |
 | Purchases (`PurchaseProcessor`) | grants once per transaction id, and non-consumables only once; restore re-adds owned non-consumables |
 | Progression (`Progression.cs`) | Linear unlock. A first clear pays 20 coins, each new star 10, and a replay win 3. Best destruction and time are kept; side modes only update statistics. |
@@ -432,23 +439,62 @@ Ads and the store are simulated, and analytics and crash data stay on the device
 
 ## 8. UI
 
-UI Toolkit without UXML: each screen builds its visual tree in C#. `UI/PanelSettings.asset` scales with the screen
-from a 1080×1920 reference (match mode Shrink); its theme, `UI/DominoSmashTheme.tss`, only imports Unity's default
-runtime theme. All project styles are in `UI/DominoSmash.uss` (128 lines), which `AppConfig.Style` references.
+UI Toolkit without UXML: each screen builds its visual tree in C#. The visual language is in
+[DesignSystem.md](DesignSystem.md).
 
-`UiController` (`Scripts/UI/UiController.cs`) registers the 17 screens and the stylesheet, applies `Screen.safeArea`
-(again when it or the resolution changes), maps Escape to `Router.HandleBack`, shows toasts for achievements and
-purchases, and toggles the `high-contrast` and `large-text` classes from settings. The same file declares `PlayModes`
-(campaign, daily, endless, custom), `PlayContext` and `IAppFlow`. `UiFoundation.cs` holds `Palette`, the `UiKit`
-builders, `IconElement` (icons drawn with `Painter2D`, no textures), `StarsView`, `ProgressBarElement`, the
-`UiScreen` base and `UiRouter` (registry, `Show<T>`, modal stack, toasts). Screens act through `IAppFlow` and keep
-their bus subscriptions in a `SubscriptionBag`.
+The UI stays on UI Toolkit, without uGUI or TextMeshPro, because it reaches the design system's look on its own:
+- SDF text with outlines and drop shadows;
+- 9-sliced, tinted art;
+- per-element transforms for motion;
+- a pooled UI particle layer.
+
+The art and fonts are original or open-licence ([AssetLicences.md](AssetLicences.md)). Both sit on one panel, so
+there is no second UI system to keep in step.
+
+- **Panel.** `UI/PanelSettings.asset` scales with the screen from a 1080×1920 reference, in match mode Expand. Its
+  theme, `UI/DominoSmashTheme.tss`, only imports Unity's default runtime theme. All project styles are in
+  `UI/DominoSmash.uss`, which `AppConfig.Style` references.
+- **Fonts.** Every text style names its font: `UI/Fonts/LilitaOne-SDF`, `Fredoka-SemiBold-SDF` or
+  `Fredoka-Bold-SDF`. `Editor/Setup/UiAssets.cs` builds these dynamic SDF assets, fills them with the game's
+  characters, and keeps them filled in builds.
+- **Art.** UI art is individual PNGs in `Resources/UI/Art`, made by `Tools/ui-art`. `Skin` loads each one once;
+  `SkinTable` lists their 9-slice borders.
+
+`UiController` (`Scripts/UI/UiController.cs`) does the following:
+- registers the 19 screens and modals and the stylesheet;
+- applies `Screen.safeArea`, again whenever it or the resolution changes;
+- maps Escape to `Router.HandleBack`;
+- shows toasts for achievements and purchases;
+- toggles the `high-contrast` and `large-text` classes from settings.
+
+The same file declares `PlayModes` (campaign, daily, endless, custom), `PlayContext` and `IAppFlow`.
+
+`UiFoundation.cs` holds the `UiScreen` base and `UiRouter` (registry, `Show<T>`, modal stack, wipes, toasts).
+- A screen's `Root` is full-bleed and its `Safe` child is inset by the safe area.
+- Whatever `Build` adds to `Root` (backgrounds, shades, scrims, glows) is kept behind `Safe`; only an `Overlay` goes
+  above it.
+- Screens act through `IAppFlow` and keep their bus subscriptions in a `SubscriptionBag`.
+
+| Kit file (`Scripts/UI/Kit/`) | Contents |
+|---|---|
+| `Theme.cs` | `Palette`, `Tone` and `Tones` (the slab colour sets), `IconKind` and `Icons` |
+| `Skin.cs`, `SkinTable.cs` | Art loading, 9-slicing and tinting; `SkinLayer` |
+| `Controls.cs` | `UiKit` builders; the controls `DsButton`, `DsToggle`, `DsSlider`, `Segmented`, `Slab`, `Ribbon`, `Badge`, `CurrencyPill`, `StarsView`, `ProgressBar` and `IconView`; `TouchArea`, which grows small controls to a 120-unit touch area and lets a whole settings row operate its switch |
+| `Layout.cs` | Backgrounds, shades, headers, scroll views, cards, the modal frame (`ModalPanel`), `CoachMark` |
+| `Motion.cs` | Tweens with easing (pop, slide, fade, shake, breathe, count-up); honours Reduce Motion |
+| `UiFx.cs` | Pooled UI particles (bursts, confetti, coins flying to a counter), at most 96 live |
+| `LayoutAudit.cs` | The layout check used by the layout test and the screen tour (section 10) |
 
 | File (`Scripts/UI/Screens/`) | Screens |
 |---|---|
 | `MenuScreens.cs` | SplashScreen, ConsentScreen, HomeScreen, WorldMapScreen, LevelSelectScreen |
-| `GameScreens.cs` | HudScreen, PauseModal, VictoryScreen, FailureScreen, EndlessSummaryScreen |
+| `GameScreens.cs` | HudScreen, LevelStartModal, LevelInfoModal |
+| `ResultScreens.cs` | PauseModal, VictoryScreen, FailureScreen, EndlessSummaryScreen |
 | `MetaScreens.cs` | SettingsScreen, ShopScreen, AchievementsScreen, CreditsScreen, DailyRewardModal, ConfirmModal, SimulatedAdModal |
+
+`App/Dev/ScreenTour.cs` is compiled into development builds and into builds made with `-screenTour` only. It walks
+every screen on a throwaway save, saves a screenshot of each and runs the layout audit on it; `-ds-tour-aim` adds the
+aim view of three levels per world.
 
 ## 9. Editor tooling and build (`Editor/`)
 
@@ -477,7 +523,7 @@ Counts are test methods / test cases; each `[TestCase]` row counts as one case.
 | `BootSceneTests` | 1 / 1 | `BootSceneProblem()` returns null |
 | `DailyChallengeTests` | 10 / 10 | daily choice and pool, payouts, streaks; `EndlessRun` determinism and no repeats |
 | `DeterministicRandomTests` | 13 / 22 | sequences, ranges, FNV-1a reference values |
-| `EconomyTests` | 19 / 20 | wallet, inventory, coin purchases, purchase idempotency |
+| `EconomyTests` | 20 / 21 | wallet, inventory, coin purchases, purchase idempotency, the retired Long Sight is neither sold nor given |
 | `EventBusTests` | 13 / 13 | ordering, re-entrancy, throwing handlers, `SubscriptionBag` |
 | `LevelEditorWindowTests` | 3 / 3 | preview of every shipped level, undo, cleanup (through reflection) |
 | `LevelSerializerTests` | 10 / 14 | round trips, clone, malformed JSON, newer schema, catalog lookups |
@@ -485,19 +531,24 @@ Counts are test methods / test cases; each `[TestCase]` row counts as one case.
 | `MetaGameTests` | 7 / 7 | starter pack, consent, campaign and side results, endless records |
 | `ProgressionTests` | 15 / 17 | unlocks, stars, coins, worlds, totals, records |
 | `RewardsTests` | 10 / 10 | daily track and clock rules, achievements |
-| `SaveSystemTests` | 15 / 17 | round trip, backup, recovery, checksum, v1→v2 migration, sanitizing, write failure, reset |
+| `SaveSystemTests` | 17 / 19 | round trip, backup, recovery, checksum, v1→v2 and v2→v3 migrations (Long Sight refunded once), sanitizing, write failure, reset |
 | `ShippedContentTests` `[Category("ShippedContent")]` | 9 / 9 | on-disk catalog and levels: parsing, ids, daily pool, structure, complete and current records |
-| **Total** (shared builders live in `TestData.cs`) | 152 / 174 | |
+| **Total** (shared builders live in `TestData.cs`) | 155 / 177 | |
 
 | Play-mode test (`Tests/PlayMode`) | Attributes | Covers |
 |---|---|---|
 | `SessionSmokeTests` (1) | `[Category("Smoke")]`, `[Timeout(300000)]` | Boots `Boot` with a temporary data folder and plays level 1 with its recorded solution. Checks the victory screen, stars, unlock, save file, next level and Home. |
 | `ShippedLevelTests` (3) | `[Category("Content")]`, `[Timeout(900000)]` (the game-session test 1800000) | Every shipped level stands still. Recorded solutions are current, win and replay bit-identically from a cold start. The real `LevelSession` plays each one, after other levels in campaign and reverse order, to a win in the validator's exact final state. Editor only. |
+| `TrajectoryAccuracyTests` (1) | `[Category("Trajectory")]` | Fires real shots in 17 shipped levels (every 8th in campaign order, so every world is covered): the recorded solution and two nearby aims each. The aim arc must follow the real ball within 1 cm. The impact marker must be within 3 cm of where the real ball first touches, measured by sweeping the ball along its recorded flight. That touch must be on the predicted object, in the predicted physics step (±1), and the engine must report the contact there. Prints a per-shot table. |
+| `LayoutTests` (1) | `[Category("Layout")]` | Walks every screen and modal (the screen tour's walk) at four simulated shapes: 16:9 and 20:9 phones, a notched phone with a simulated safe area, and a 4:3 tablet. `LayoutAudit` checks each one. Tappable controls must be inside the safe area. Each must take taps across its whole touch area, at least 120 units: the audit asks the panel what it picks at eight points around the area. Text must fit its box. Controls must not overlap. |
 | `ContentValidationRunner.ValidateQueue` | `[Explicit]`, `[Category("ContentValidation")]`, `[Timeout(int.MaxValue)]` | a pipeline step, not a regression test |
 
-`AnalyticsService`, `CrashReporter`, the simulated store and ads, `QualityManager`, the screens and the physics
-classes have no tests of their own; UI and physics are exercised only through the smoke, shipped-level and
-level-editor tests. Results are in [TestReport.md](TestReport.md).
+PlayMode tests that boot the game close it again in their teardown (`TestIsolation.CloseGame`), so a later test does
+not run under the game's frame-rate cap.
+
+`AnalyticsService`, `CrashReporter`, the simulated store and ads, `QualityManager` and the physics classes have no
+tests of their own; physics is exercised through the smoke, shipped-level, trajectory and level-editor tests. Results
+are in [TestReport.md](TestReport.md).
 
 ## 11. How to extend
 
