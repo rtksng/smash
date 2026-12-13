@@ -74,6 +74,13 @@ namespace DominoSmash.EditorTools.Build
                 else Fail("Level content is not validated: " + stale + "\nRun Domino Smash > Content > Validate, then Merge (or pass -allowStaleContent).");
             }
 
+            if (EditorUserBuildSettings.activeBuildTarget != target && Application.isBatchMode)
+            {
+                // A switch inside a batch run leaves the scripts uncompiled for the new target, and the Addressables
+                // build then fails with "Unable to build with the current configuration".
+                Fail("Start Unity on the target platform: add -buildTarget " + CommandLineName(target) + " to the command line");
+            }
+
             if (EditorUserBuildSettings.activeBuildTarget != target)
             {
                 Debug.Log("[Build] Switching active build target to " + target);
@@ -230,6 +237,17 @@ namespace DominoSmash.EditorTools.Build
             PlayerSettings.defaultScreenWidth = 540;
             PlayerSettings.defaultScreenHeight = 960;
             PlayerSettings.resizableWindow = true;
+        }
+
+        private static string CommandLineName(BuildTarget target)
+        {
+            switch (target)
+            {
+                case BuildTarget.Android: return "Android";
+                case BuildTarget.iOS: return "iOS";
+                case BuildTarget.StandaloneWindows64: return "Win64";
+                default: return target.ToString();
+            }
         }
 
         private static void ApplyVersion(BuildTarget target)
