@@ -1,0 +1,177 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1631f8e0555cf3941a3b15315fa8a19c, type: 3}
+  m_Name: VisualLibrary
+  m_EditorClassIdentifier: DominoSmash.Gameplay::DominoSmash.Gameplay.VisualLibrary
+  PropOpaque: {fileID: 2100000, guid: c7fbb6b7de14ee94caa31b86cfcaf481, type: 2}
+  PropTransparent: {fileID: 2100000, guid: b77da7a13a7d29a4cbb6ae845b7ae19e, type: 2}
+  PropMaterials:
+  - Id: wood
+    Material: {fileID: 2100000, guid: 6439fb62f5bcaf44da7bd45e06ab7797, type: 2}
+  - Id: glass
+    Material: {fileID: 2100000, guid: 6d0dcb328a597ae4293808bbe1a8d2d3, type: 2}
+  - Id: ceramic
+    Material: {fileID: 2100000, guid: 5edf49943b8cc0d4da681f917e26868b, type: 2}
+  - Id: porcelain
+    Material: {fileID: 2100000, guid: 2b39516b7a4105b4f8883ba32cd87989, type: 2}
+  - Id: stone
+    Material: {fileID: 2100000, guid: 6b6864807304a0f4ea92e26a66d269e7, type: 2}
+  - Id: concrete
+    Material: {fileID: 2100000, guid: d2fb5b6c96442d04cbcd02b60dd0eb09, type: 2}
+  - Id: metal
+    Material: {fileID: 2100000, guid: 4211dac2c5c0ccf4ca2b69065c43213b, type: 2}
+  - Id: crystal
+    Material: {fileID: 2100000, guid: 2997f34f6d5987348a9b56d4c764fab9, type: 2}
+  - Id: ice
+    Material: {fileID: 2100000, guid: ec65efaf3c6954b488f4bd79358957a6, type: 2}
+  - Id: rubber
+    Material: {fileID: 2100000, guid: 3c89f7ae5049da8479a44447a97b6b53, type: 2}
+  Arena: {fileID: 2100000, guid: e9e36eeafa639ca4dbd177f0bbf19ec0, type: 2}
+  Mechanism: {fileID: 2100000, guid: ac3b29ddc1b153a458981d58d0f5f4e0, type: 2}
+  Rope: {fileID: 2100000, guid: c80869b2b30bf3c42aa4a70252be8e11, type: 2}
+  Belt: {fileID: 2100000, guid: 962b4f53e214dc4449a57fc0e8cc622c, type: 2}
+  Field: {fileID: 2100000, guid: fbbc58c494567ae4794dddf81a7dc957, type: 2}
+  Glow: {fileID: 2100000, guid: 542f4015bc12bc548885b8b04011ddd9, type: 2}
+  Sky: {fileID: 2100000, guid: 8049d5a3e600c4d43a49711d7a1b20c8, type: 2}
+  Trail: {fileID: 2100000, guid: ccc3031fa5729be429a7a6a6110008ee, type: 2}
+  Particle: {fileID: 2100000, guid: 9e357fbac08a9404eb9914d2fd0287b8, type: 2}
+  AimLine: {fileID: 2100000, guid: e4b1c6f2850f7ac4f87728528ed5507a, type: 2}
+  AimMarker: {fileID: 2100000, guid: 594a8b0cef176734db378706397077f6, type: 2}
+  Themes:
+  - Id: workshop
+    DisplayName: Toy Workshop
+    SkyTop: {r: 0.5568628, g: 0.77254903, b: 1, a: 1}
+    SkyHorizon: {r: 1, g: 0.9098039, b: 0.8, a: 1}
+    SkyBottom: {r: 0.96862745, g: 0.78431374, b: 0.627451, a: 1}
+    ArenaTop: {r: 0.9098039, g: 0.78431374, b: 0.6039216, a: 1}
+    ArenaSide: {r: 0.6901961, g: 0.47843137, b: 0.32156864, a: 1}
+    Accent: {r: 1, g: 0.41960785, b: 0.35686275, a: 1}
+    Ambient: {r: 0.6039216, g: 0.6039216, b: 0.6901961, a: 1}
+    LightColor: {r: 1, g: 0.95686275, b: 0.8784314, a: 1}
+    LightIntensity: 1.15
+    LightEuler: {x: 48, y: -35, z: 0}
+    Fog: {r: 1, g: 0.9098039, b: 0.8392157, a: 1}
+    FogStart: 45
+    FogEnd: 120
+    Decor: {r: 1, g: 1, b: 1, a: 1}
+  - Id: glacier
+    DisplayName: Frost Peaks
+    SkyTop: {r: 0.43529412, g: 0.7137255, b: 1, a: 1}
+    SkyHorizon: {r: 0.9019608, g: 0.9647059, b: 1, a: 1}
+    SkyBottom: {r: 0.8117647, g: 0.9098039, b: 0.96862745, a: 1}
+    ArenaTop: {r: 0.91764706, g: 0.9647059, b: 1, a: 1}
+    ArenaSide: {r: 0.6117647, g: 0.78431374, b: 0.9019608, a: 1}
+    Accent: {r: 0.35686275, g: 0.7529412, b: 0.92156863, a: 1}
+    Ambient: {r: 0.6509804, g: 0.72156864, b: 0.8156863, a: 1}
+    LightColor: {r: 0.9490196, g: 0.972549, b: 1, a: 1}
+    LightIntensity: 1.2
+    LightEuler: {x: 55, y: -20, z: 0}
+    Fog: {r: 0.8666667, g: 0.9372549, b: 0.9882353, a: 1}
+    FogStart: 45
+    FogEnd: 120
+    Decor: {r: 1, g: 1, b: 1, a: 1}
+  - Id: garden
+    DisplayName: Clockwork Garden
+    SkyTop: {r: 0.49803922, g: 0.81960785, b: 0.78039217, a: 1}
+    SkyHorizon: {r: 0.9490196, g: 1, b: 0.9019608, a: 1}
+    SkyBottom: {r: 0.7882353, g: 0.9098039, b: 0.6901961, a: 1}
+    ArenaTop: {r: 0.56078434, g: 0.79607844, b: 0.41960785, a: 1}
+    ArenaSide: {r: 0.41960785, g: 0.5568628, b: 0.30588236, a: 1}
+    Accent: {r: 0.12156863, g: 0.70980394, b: 0.65882355, a: 1}
+    Ambient: {r: 0.5764706, g: 0.65882355, b: 0.5803922, a: 1}
+    LightColor: {r: 1, g: 0.9647059, b: 0.8627451, a: 1}
+    LightIntensity: 1.1
+    LightEuler: {x: 50, y: -40, z: 0}
+    Fog: {r: 0.9098039, g: 0.96862745, b: 0.84705883, a: 1}
+    FogStart: 45
+    FogEnd: 120
+    Decor: {r: 1, g: 1, b: 1, a: 1}
+  - Id: canyon
+    DisplayName: Sunset Canyon
+    SkyTop: {r: 1, g: 0.6039216, b: 0.4627451, a: 1}
+    SkyHorizon: {r: 1, g: 0.8392157, b: 0.64705884, a: 1}
+    SkyBottom: {r: 0.9098039, g: 0.63529414, b: 0.4862745, a: 1}
+    ArenaTop: {r: 0.8901961, g: 0.6392157, b: 0.41960785, a: 1}
+    ArenaSide: {r: 0.7019608, g: 0.41568628, b: 0.27058825, a: 1}
+    Accent: {r: 1, g: 0.62352943, b: 0.27058825, a: 1}
+    Ambient: {r: 0.6901961, g: 0.5411765, b: 0.5019608, a: 1}
+    LightColor: {r: 1, g: 0.8509804, b: 0.6901961, a: 1}
+    LightIntensity: 1.25
+    LightEuler: {x: 28, y: -60, z: 0}
+    Fog: {r: 1, g: 0.827451, b: 0.6901961, a: 1}
+    FogStart: 45
+    FogEnd: 120
+    Decor: {r: 1, g: 1, b: 1, a: 1}
+  - Id: harbor
+    DisplayName: Rope Harbor
+    SkyTop: {r: 0.3647059, g: 0.6627451, b: 0.9137255, a: 1}
+    SkyHorizon: {r: 0.8901961, g: 0.9490196, b: 0.99215686, a: 1}
+    SkyBottom: {r: 0.65882355, g: 0.84705883, b: 0.91764706, a: 1}
+    ArenaTop: {r: 0.7882353, g: 0.6392157, b: 0.47843137, a: 1}
+    ArenaSide: {r: 0.47843137, g: 0.3529412, b: 0.24313726, a: 1}
+    Accent: {r: 0.23921569, g: 0.43529412, b: 0.84705883, a: 1}
+    Ambient: {r: 0.56078434, g: 0.6392157, b: 0.72156864, a: 1}
+    LightColor: {r: 1, g: 0.972549, b: 0.9254902, a: 1}
+    LightIntensity: 1.1
+    LightEuler: {x: 45, y: -30, z: 0}
+    Fog: {r: 0.8509804, g: 0.9254902, b: 0.96862745, a: 1}
+    FogStart: 45
+    FogEnd: 120
+    Decor: {r: 1, g: 1, b: 1, a: 1}
+  - Id: factory
+    DisplayName: Spring Factory
+    SkyTop: {r: 0.627451, g: 0.654902, b: 0.7529412, a: 1}
+    SkyHorizon: {r: 0.9411765, g: 0.9019608, b: 0.84705883, a: 1}
+    SkyBottom: {r: 0.78039217, g: 0.7607843, b: 0.72156864, a: 1}
+    ArenaTop: {r: 0.72156864, g: 0.7372549, b: 0.7764706, a: 1}
+    ArenaSide: {r: 0.43529412, g: 0.4627451, b: 0.52156866, a: 1}
+    Accent: {r: 1, g: 0.7882353, b: 0.23529412, a: 1}
+    Ambient: {r: 0.5647059, g: 0.58431375, b: 0.64705884, a: 1}
+    LightColor: {r: 1, g: 0.94509804, b: 0.8392157, a: 1}
+    LightIntensity: 1.15
+    LightEuler: {x: 52, y: -25, z: 0}
+    Fog: {r: 0.9019608, g: 0.8784314, b: 0.8392157, a: 1}
+    FogStart: 45
+    FogEnd: 120
+    Decor: {r: 1, g: 1, b: 1, a: 1}
+  - Id: lab
+    DisplayName: Magnet Lab
+    SkyTop: {r: 0.48235294, g: 0.42352942, b: 0.9647059, a: 1}
+    SkyHorizon: {r: 0.9137255, g: 0.89411765, b: 1, a: 1}
+    SkyBottom: {r: 0.7764706, g: 0.74509805, b: 0.9607843, a: 1}
+    ArenaTop: {r: 0.9019608, g: 0.9137255, b: 0.9490196, a: 1}
+    ArenaSide: {r: 0.5568628, g: 0.58431375, b: 0.70980394, a: 1}
+    Accent: {r: 0.654902, g: 0.54509807, b: 0.98039216, a: 1}
+    Ambient: {r: 0.6117647, g: 0.59607846, b: 0.7529412, a: 1}
+    LightColor: {r: 0.95686275, g: 0.9490196, b: 1, a: 1}
+    LightIntensity: 1.1
+    LightEuler: {x: 50, y: -45, z: 0}
+    Fog: {r: 0.89411765, g: 0.8784314, b: 0.98039216, a: 1}
+    FogStart: 45
+    FogEnd: 120
+    Decor: {r: 1, g: 1, b: 1, a: 1}
+  - Id: festival
+    DisplayName: Pop Festival
+    SkyTop: {r: 1, g: 0.49411765, b: 0.7019608, a: 1}
+    SkyHorizon: {r: 1, g: 0.8901961, b: 0.94509804, a: 1}
+    SkyBottom: {r: 1, g: 0.75686276, b: 0.85490197, a: 1}
+    ArenaTop: {r: 1, g: 0.84313726, b: 0.65882355, a: 1}
+    ArenaSide: {r: 0.8980392, g: 0.5411765, b: 0.41960785, a: 1}
+    Accent: {r: 1, g: 0.30980393, b: 0.6039216, a: 1}
+    Ambient: {r: 0.7058824, g: 0.6039216, b: 0.6901961, a: 1}
+    LightColor: {r: 1, g: 0.9411765, b: 0.9607843, a: 1}
+    LightIntensity: 1.15
+    LightEuler: {x: 46, y: -38, z: 0}
+    Fog: {r: 1, g: 0.8784314, b: 0.93333334, a: 1}
+    FogStart: 45
+    FogEnd: 120
+    Decor: {r: 1, g: 1, b: 1, a: 1}

@@ -1,0 +1,496 @@
+{
+    "schemaVersion": 1,
+    "id": "w7-g23",
+    "name": "Curious Pole",
+    "world": 7,
+    "index": 14,
+    "mode": "classic",
+    "difficulty": 2,
+    "theme": "lab",
+    "hint": "Knock out the base and let the top fall.",
+    "teaches": "Magnets and gravity fields",
+    "gravity": -15.0,
+    "cannon": {
+        "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -13.0
+        },
+        "baseYaw": 0.0,
+        "startYaw": 0.0,
+        "startPitch": 6.0,
+        "minYaw": -22.0,
+        "maxYaw": 22.0,
+        "minPitch": -4.0,
+        "maxPitch": 32.0,
+        "speed": 26.0,
+        "allowPower": false,
+        "minPower": 0.550000011920929,
+        "projectile": "standard",
+        "previewFraction": 1.0
+    },
+    "camera": {
+        "autoFrame": true,
+        "focus": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+        },
+        "distanceScale": 1.0,
+        "pitch": 20.0,
+        "fieldOfView": 50.0
+    },
+    "arena": {
+        "style": "tabletop",
+        "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+        },
+        "size": {
+            "x": 16.0,
+            "y": 1.0,
+            "z": 12.0
+        },
+        "killY": -8.0,
+        "cannonDeck": true
+    },
+    "objectives": {
+        "clearAllTargets": true,
+        "protectAll": true,
+        "requireAllMechanisms": false,
+        "minDestruction": 0.0,
+        "twoStarDestruction": 0.34192198514938354,
+        "maxSimulationTime": 22.0,
+        "settleSeconds": 1.100000023841858
+    },
+    "objects": [
+        {
+            "id": "b1",
+            "type": "block",
+            "material": "wood",
+            "role": "auto",
+            "position": {
+                "x": 1.3869999647140503,
+                "y": 0.35100001096725464,
+                "z": 1.2580000162124634
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 4.925193786621094,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.6973372101783752,
+                "y": 0.6973372101783752,
+                "z": 0.6973372101783752
+            },
+            "isStatic": false,
+            "chainLink": false,
+            "colorVariant": 1,
+            "parameters": []
+        },
+        {
+            "id": "b2",
+            "type": "block",
+            "material": "wood",
+            "role": "auto",
+            "position": {
+                "x": 2.0920000076293945,
+                "y": 0.35100001096725464,
+                "z": 1.1970000267028809
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 4.925193786621094,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.6973372101783752,
+                "y": 0.6973372101783752,
+                "z": 0.6973372101783752
+            },
+            "isStatic": false,
+            "chainLink": false,
+            "colorVariant": 2,
+            "parameters": []
+        },
+        {
+            "id": "b3",
+            "type": "block",
+            "material": "wood",
+            "role": "auto",
+            "position": {
+                "x": 2.7960000038146973,
+                "y": 0.35100001096725464,
+                "z": 1.1369999647140503
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 4.925193786621094,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.6973372101783752,
+                "y": 0.6973372101783752,
+                "z": 0.6973372101783752
+            },
+            "isStatic": false,
+            "chainLink": false,
+            "colorVariant": 3,
+            "parameters": []
+        },
+        {
+            "id": "b4",
+            "type": "block",
+            "material": "wood",
+            "role": "auto",
+            "position": {
+                "x": 3.500999927520752,
+                "y": 0.35100001096725464,
+                "z": 1.0759999752044678
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 4.925193786621094,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.6973372101783752,
+                "y": 0.6973372101783752,
+                "z": 0.6973372101783752
+            },
+            "isStatic": false,
+            "chainLink": false,
+            "colorVariant": 4,
+            "parameters": []
+        },
+        {
+            "id": "t1",
+            "type": "target",
+            "material": "crystal",
+            "role": "auto",
+            "position": {
+                "x": 1.7389999628067017,
+                "y": 1.0329999923706055,
+                "z": 1.2280000448226929
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.441646933555603,
+                "y": 0.6624703407287598,
+                "z": 0.441646933555603
+            },
+            "isStatic": false,
+            "chainLink": false,
+            "colorVariant": 0,
+            "parameters": []
+        },
+        {
+            "id": "b5",
+            "type": "block",
+            "material": "wood",
+            "role": "auto",
+            "position": {
+                "x": 2.444000005722046,
+                "y": 1.0499999523162842,
+                "z": 1.1670000553131104
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 4.925193786621094,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.6973372101783752,
+                "y": 0.6973372101783752,
+                "z": 0.6973372101783752
+            },
+            "isStatic": false,
+            "chainLink": false,
+            "colorVariant": 5,
+            "parameters": []
+        },
+        {
+            "id": "b6",
+            "type": "block",
+            "material": "wood",
+            "role": "auto",
+            "position": {
+                "x": 3.1489999294281006,
+                "y": 1.0499999523162842,
+                "z": 1.1059999465942383
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 4.925193786621094,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.6973372101783752,
+                "y": 0.6973372101783752,
+                "z": 0.6973372101783752
+            },
+            "isStatic": false,
+            "chainLink": false,
+            "colorVariant": 6,
+            "parameters": []
+        },
+        {
+            "id": "b7",
+            "type": "block",
+            "material": "wood",
+            "role": "auto",
+            "position": {
+                "x": 2.0920000076293945,
+                "y": 1.7489999532699585,
+                "z": 1.1970000267028809
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 4.925193786621094,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.6973372101783752,
+                "y": 0.6973372101783752,
+                "z": 0.6973372101783752
+            },
+            "isStatic": false,
+            "chainLink": false,
+            "colorVariant": 7,
+            "parameters": []
+        },
+        {
+            "id": "b8",
+            "type": "block",
+            "material": "wood",
+            "role": "auto",
+            "position": {
+                "x": 2.7960000038146973,
+                "y": 1.7489999532699585,
+                "z": 1.1369999647140503
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 4.925193786621094,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.6973372101783752,
+                "y": 0.6973372101783752,
+                "z": 0.6973372101783752
+            },
+            "isStatic": false,
+            "chainLink": false,
+            "colorVariant": 8,
+            "parameters": []
+        },
+        {
+            "id": "b9",
+            "type": "block",
+            "material": "wood",
+            "role": "auto",
+            "position": {
+                "x": 2.444000005722046,
+                "y": 2.4489998817443848,
+                "z": 1.1670000553131104
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 4.925193786621094,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.6973372101783752,
+                "y": 0.6973372101783752,
+                "z": 0.6973372101783752
+            },
+            "isStatic": false,
+            "chainLink": false,
+            "colorVariant": 2,
+            "parameters": []
+        },
+        {
+            "id": "t2",
+            "type": "target",
+            "material": "crystal",
+            "role": "auto",
+            "position": {
+                "x": 2.444000005722046,
+                "y": 3.2039999961853027,
+                "z": 1.1670000553131104
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.5400000214576721,
+                "y": 0.809999942779541,
+                "z": 0.5400000214576721
+            },
+            "isStatic": false,
+            "chainLink": false,
+            "colorVariant": 0,
+            "parameters": []
+        },
+        {
+            "id": "b10",
+            "type": "block",
+            "material": "wood",
+            "role": "auto",
+            "position": {
+                "x": 0.5189999938011169,
+                "y": 0.29100000858306885,
+                "z": -0.5040000081062317
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 22.335416793823242,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.5785504579544067,
+                "y": 0.5785504579544067,
+                "z": 0.5785504579544067
+            },
+            "isStatic": false,
+            "chainLink": false,
+            "colorVariant": 8,
+            "parameters": []
+        },
+        {
+            "id": "b11",
+            "type": "block",
+            "material": "wood",
+            "role": "auto",
+            "position": {
+                "x": 0.5189999938011169,
+                "y": 0.871999979019165,
+                "z": -0.5040000081062317
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 22.335416793823242,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.5785504579544067,
+                "y": 0.5785504579544067,
+                "z": 0.5785504579544067
+            },
+            "isStatic": false,
+            "chainLink": false,
+            "colorVariant": 1,
+            "parameters": []
+        },
+        {
+            "id": "b12",
+            "type": "block",
+            "material": "wood",
+            "role": "auto",
+            "position": {
+                "x": 0.5189999938011169,
+                "y": 1.4520000219345093,
+                "z": -0.5040000081062317
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 22.335416793823242,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.5785504579544067,
+                "y": 0.5785504579544067,
+                "z": 0.5785504579544067
+            },
+            "isStatic": false,
+            "chainLink": false,
+            "colorVariant": 2,
+            "parameters": []
+        },
+        {
+            "id": "v1",
+            "type": "protected",
+            "material": "porcelain",
+            "role": "auto",
+            "position": {
+                "x": -4.511000156402588,
+                "y": 0.5270000100135803,
+                "z": 2.515000104904175
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.6200000047683716,
+                "y": 1.0499999523162842,
+                "z": 0.6200000047683716
+            },
+            "isStatic": false,
+            "chainLink": false,
+            "colorVariant": 0,
+            "parameters": []
+        },
+        {
+            "id": "v2",
+            "type": "protected",
+            "material": "porcelain",
+            "role": "auto",
+            "position": {
+                "x": -2.434999942779541,
+                "y": 0.5270000100135803,
+                "z": 1.4149999618530273
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.6200000047683716,
+                "y": 1.0499999523162842,
+                "z": 0.6200000047683716
+            },
+            "isStatic": false,
+            "chainLink": false,
+            "colorVariant": 1,
+            "parameters": []
+        }
+    ],
+    "links": [],
+    "solution": {
+        "hasSolution": true,
+        "yaw": 9.98799991607666,
+        "pitch": 8.11400032043457,
+        "power": 1.0,
+        "toleranceDegrees": 0.5,
+        "recordedBy": "LevelValidator 1.4",
+        "recordedAtUtc": "2026-12-13T08:38:58Z"
+    },
+    "validation": {
+        "validated": true,
+        "stable": true,
+        "solvable": true,
+        "deterministicReplay": true,
+        "successRatio": 0.8370000123977661,
+        "samples": 49,
+        "wins": 41,
+        "meanSettleSeconds": 7.166999816894531,
+        "bodyCount": 16,
+        "peakActiveBodies": 30,
+        "peakStepMs": 2.5889999866485596,
+        "notes": "stars 3, destruction 0.64, tolerance ±0.50°",
+        "validatorVersion": "1.4",
+        "contentHash": "9a6f294528f25bbd",
+        "validatedAtUtc": "2026-12-13T08:38:58Z"
+    }
+}

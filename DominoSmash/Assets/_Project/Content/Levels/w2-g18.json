@@ -1,0 +1,302 @@
+{
+    "schemaVersion": 1,
+    "id": "w2-g18",
+    "name": "Brittle Lantern",
+    "world": 2,
+    "index": 6,
+    "mode": "classic",
+    "difficulty": 1,
+    "theme": "glacier",
+    "hint": "Slide the ice block down its lane.",
+    "teaches": "Ice slides and glass panes",
+    "gravity": -15.0,
+    "cannon": {
+        "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -13.0
+        },
+        "baseYaw": 0.0,
+        "startYaw": 0.0,
+        "startPitch": 6.0,
+        "minYaw": -22.0,
+        "maxYaw": 22.0,
+        "minPitch": -4.0,
+        "maxPitch": 32.0,
+        "speed": 26.0,
+        "allowPower": false,
+        "minPower": 0.550000011920929,
+        "projectile": "standard",
+        "previewFraction": 1.0
+    },
+    "camera": {
+        "autoFrame": true,
+        "focus": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+        },
+        "distanceScale": 1.0,
+        "pitch": 20.0,
+        "fieldOfView": 50.0
+    },
+    "arena": {
+        "style": "tabletop",
+        "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+        },
+        "size": {
+            "x": 16.0,
+            "y": 1.0,
+            "z": 12.0
+        },
+        "killY": -8.0,
+        "cannonDeck": true
+    },
+    "objectives": {
+        "clearAllTargets": true,
+        "protectAll": true,
+        "requireAllMechanisms": false,
+        "minDestruction": 0.0,
+        "twoStarDestruction": 0.3549269139766693,
+        "maxSimulationTime": 22.0,
+        "settleSeconds": 1.100000023841858
+    },
+    "objects": [
+        {
+            "id": "s1",
+            "type": "block",
+            "material": "ice",
+            "role": "auto",
+            "position": {
+                "x": 1.0199999809265137,
+                "y": 0.10000000149011612,
+                "z": 0.2160000056028366
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "size": {
+                "x": 1.9563145637512207,
+                "y": 0.20000000298023224,
+                "z": 5.654547214508057
+            },
+            "isStatic": true,
+            "chainLink": false,
+            "colorVariant": 0,
+            "parameters": [
+                {
+                    "key": "unbreakable",
+                    "value": 1.0,
+                    "text": ""
+                }
+            ]
+        },
+        {
+            "id": "b1",
+            "type": "block",
+            "material": "ice",
+            "role": "auto",
+            "position": {
+                "x": 1.0199999809265137,
+                "y": 0.6769999861717224,
+                "z": -1.5369999408721924
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.9497423768043518,
+                "y": 0.9497423768043518,
+                "z": 0.9497423768043518
+            },
+            "isStatic": false,
+            "chainLink": true,
+            "colorVariant": 0,
+            "parameters": []
+        },
+        {
+            "id": "t1",
+            "type": "target",
+            "material": "crystal",
+            "role": "auto",
+            "position": {
+                "x": 1.0199999809265137,
+                "y": 0.6520000100135803,
+                "z": 2.493000030517578
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.6000000238418579,
+                "y": 0.8999999761581421,
+                "z": 0.6000000238418579
+            },
+            "isStatic": false,
+            "chainLink": false,
+            "colorVariant": 0,
+            "parameters": []
+        },
+        {
+            "id": "b2",
+            "type": "block",
+            "material": "wood",
+            "role": "auto",
+            "position": {
+                "x": 0.07900000363588333,
+                "y": 0.25200000405311584,
+                "z": 4.011000156402588
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 25.94454002380371,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.5008606314659119,
+                "y": 0.5008606314659119,
+                "z": 0.5008606314659119
+            },
+            "isStatic": false,
+            "chainLink": false,
+            "colorVariant": 4,
+            "parameters": []
+        },
+        {
+            "id": "b3",
+            "type": "block",
+            "material": "wood",
+            "role": "auto",
+            "position": {
+                "x": -1.1829999685287476,
+                "y": 0.3160000145435333,
+                "z": 3.553999900817871
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 17.708744049072266,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.627497673034668,
+                "y": 0.627497673034668,
+                "z": 0.627497673034668
+            },
+            "isStatic": false,
+            "chainLink": false,
+            "colorVariant": 6,
+            "parameters": []
+        },
+        {
+            "id": "b4",
+            "type": "block",
+            "material": "wood",
+            "role": "auto",
+            "position": {
+                "x": -1.1829999685287476,
+                "y": 0.9449999928474426,
+                "z": 3.553999900817871
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 17.708744049072266,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.627497673034668,
+                "y": 0.627497673034668,
+                "z": 0.627497673034668
+            },
+            "isStatic": false,
+            "chainLink": false,
+            "colorVariant": 7,
+            "parameters": []
+        },
+        {
+            "id": "v1",
+            "type": "protected",
+            "material": "porcelain",
+            "role": "auto",
+            "position": {
+                "x": -5.2789998054504395,
+                "y": 0.5270000100135803,
+                "z": 4.38700008392334
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.6200000047683716,
+                "y": 1.0499999523162842,
+                "z": 0.6200000047683716
+            },
+            "isStatic": false,
+            "chainLink": false,
+            "colorVariant": 0,
+            "parameters": []
+        },
+        {
+            "id": "v2",
+            "type": "protected",
+            "material": "porcelain",
+            "role": "auto",
+            "position": {
+                "x": -4.206999778747559,
+                "y": 0.5270000100135803,
+                "z": 1.680999994277954
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.6200000047683716,
+                "y": 1.0499999523162842,
+                "z": 0.6200000047683716
+            },
+            "isStatic": false,
+            "chainLink": false,
+            "colorVariant": 1,
+            "parameters": []
+        }
+    ],
+    "links": [],
+    "solution": {
+        "hasSolution": true,
+        "yaw": 5.085000038146973,
+        "pitch": 4.296999931335449,
+        "power": 1.0,
+        "toleranceDegrees": 0.699999988079071,
+        "recordedBy": "LevelValidator 1.4",
+        "recordedAtUtc": "2026-12-13T08:25:47Z"
+    },
+    "validation": {
+        "validated": true,
+        "stable": true,
+        "solvable": true,
+        "deterministicReplay": true,
+        "successRatio": 1.0,
+        "samples": 49,
+        "wins": 49,
+        "meanSettleSeconds": 6.333000183105469,
+        "bodyCount": 8,
+        "peakActiveBodies": 18,
+        "peakStepMs": 1.1119999885559082,
+        "notes": "stars 3, destruction 0.60, tolerance ±0.70°",
+        "validatorVersion": "1.4",
+        "contentHash": "c75f86887ae2e908",
+        "validatedAtUtc": "2026-12-13T08:25:47Z"
+    }
+}

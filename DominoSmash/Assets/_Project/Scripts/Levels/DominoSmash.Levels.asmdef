@@ -1,0 +1,16 @@
+{
+    "name": "DominoSmash.Levels",
+    "rootNamespace": "DominoSmash.Levels",
+    "references": [
+        "DominoSmash.Core"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

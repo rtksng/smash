@@ -1,0 +1,27 @@
+{
+    "name": "DominoSmash.App",
+    "rootNamespace": "DominoSmash.App",
+    "references": [
+        "DominoSmash.Core",
+        "DominoSmash.Levels",
+        "DominoSmash.Physics",
+        "DominoSmash.Gameplay",
+        "DominoSmash.Meta",
+        "DominoSmash.UI",
+        "Unity.InputSystem",
+        "Unity.Addressables",
+        "Unity.ResourceManager",
+        "UnityEngine.UI",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.RenderPipelines.Universal.Runtime"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

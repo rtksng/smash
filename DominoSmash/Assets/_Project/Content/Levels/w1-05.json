@@ -1,0 +1,552 @@
+{
+    "schemaVersion": 1,
+    "id": "w1-05",
+    "name": "Fork in the Road",
+    "world": 1,
+    "index": 5,
+    "mode": "classic",
+    "difficulty": 2,
+    "theme": "workshop",
+    "hint": "Start the stem; the stone shields the vase behind it.",
+    "teaches": "One push can split into two chains",
+    "gravity": -15.0,
+    "cannon": {
+        "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -13.0
+        },
+        "baseYaw": 0.0,
+        "startYaw": 0.0,
+        "startPitch": 6.0,
+        "minYaw": -22.0,
+        "maxYaw": 22.0,
+        "minPitch": -4.0,
+        "maxPitch": 32.0,
+        "speed": 26.0,
+        "allowPower": false,
+        "minPower": 0.550000011920929,
+        "projectile": "standard",
+        "previewFraction": 1.0
+    },
+    "camera": {
+        "autoFrame": true,
+        "focus": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+        },
+        "distanceScale": 1.0,
+        "pitch": 20.0,
+        "fieldOfView": 50.0
+    },
+    "arena": {
+        "style": "tabletop",
+        "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+        },
+        "size": {
+            "x": 16.0,
+            "y": 1.0,
+            "z": 12.0
+        },
+        "killY": -8.0,
+        "cannonDeck": true
+    },
+    "objectives": {
+        "clearAllTargets": true,
+        "protectAll": true,
+        "requireAllMechanisms": false,
+        "minDestruction": 0.0,
+        "twoStarDestruction": 0.5,
+        "maxSimulationTime": 22.0,
+        "settleSeconds": 1.100000023841858
+    },
+    "objects": [
+        {
+            "id": "d1",
+            "type": "domino",
+            "material": "wood",
+            "role": "auto",
+            "position": {
+                "x": 0.0,
+                "y": 0.7020000219345093,
+                "z": -3.0
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.699999988079071,
+                "y": 1.399999976158142,
+                "z": 0.23999999463558197
+            },
+            "isStatic": false,
+            "chainLink": true,
+            "colorVariant": 1,
+            "parameters": []
+        },
+        {
+            "id": "d2",
+            "type": "domino",
+            "material": "wood",
+            "role": "auto",
+            "position": {
+                "x": 0.0,
+                "y": 0.7020000219345093,
+                "z": -2.0999999046325684
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.699999988079071,
+                "y": 1.399999976158142,
+                "z": 0.23999999463558197
+            },
+            "isStatic": false,
+            "chainLink": true,
+            "colorVariant": 2,
+            "parameters": []
+        },
+        {
+            "id": "d3",
+            "type": "domino",
+            "material": "wood",
+            "role": "auto",
+            "position": {
+                "x": 0.0,
+                "y": 0.7020000219345093,
+                "z": -1.2000000476837158
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.699999988079071,
+                "y": 1.399999976158142,
+                "z": 0.23999999463558197
+            },
+            "isStatic": false,
+            "chainLink": true,
+            "colorVariant": 3,
+            "parameters": []
+        },
+        {
+            "id": "d4",
+            "type": "domino",
+            "material": "wood",
+            "role": "auto",
+            "position": {
+                "x": 0.0,
+                "y": 0.7020000219345093,
+                "z": -0.30000001192092896
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.699999988079071,
+                "y": 1.399999976158142,
+                "z": 0.23999999463558197
+            },
+            "isStatic": false,
+            "chainLink": true,
+            "colorVariant": 4,
+            "parameters": []
+        },
+        {
+            "id": "d5",
+            "type": "domino",
+            "material": "wood",
+            "role": "auto",
+            "position": {
+                "x": -0.44999998807907104,
+                "y": 0.7020000219345093,
+                "z": 0.550000011920929
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": -31.55138397216797,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.699999988079071,
+                "y": 1.399999976158142,
+                "z": 0.23999999463558197
+            },
+            "isStatic": false,
+            "chainLink": true,
+            "colorVariant": 3,
+            "parameters": []
+        },
+        {
+            "id": "d6",
+            "type": "domino",
+            "material": "wood",
+            "role": "auto",
+            "position": {
+                "x": -0.8880000114440918,
+                "y": 0.7020000219345093,
+                "z": 1.2619999647140503
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": -31.55138397216797,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.699999988079071,
+                "y": 1.399999976158142,
+                "z": 0.23999999463558197
+            },
+            "isStatic": false,
+            "chainLink": true,
+            "colorVariant": 4,
+            "parameters": []
+        },
+        {
+            "id": "d7",
+            "type": "domino",
+            "material": "wood",
+            "role": "auto",
+            "position": {
+                "x": -1.3250000476837158,
+                "y": 0.7020000219345093,
+                "z": 1.975000023841858
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": -31.55138397216797,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.699999988079071,
+                "y": 1.399999976158142,
+                "z": 0.23999999463558197
+            },
+            "isStatic": false,
+            "chainLink": true,
+            "colorVariant": 5,
+            "parameters": []
+        },
+        {
+            "id": "d8",
+            "type": "domino",
+            "material": "wood",
+            "role": "auto",
+            "position": {
+                "x": -1.7619999647140503,
+                "y": 0.7020000219345093,
+                "z": 2.687999963760376
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": -31.55138397216797,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.699999988079071,
+                "y": 1.399999976158142,
+                "z": 0.23999999463558197
+            },
+            "isStatic": false,
+            "chainLink": true,
+            "colorVariant": 6,
+            "parameters": []
+        },
+        {
+            "id": "d9",
+            "type": "domino",
+            "material": "wood",
+            "role": "auto",
+            "position": {
+                "x": -2.200000047683716,
+                "y": 0.7020000219345093,
+                "z": 3.4000000953674316
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": -31.55138397216797,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.699999988079071,
+                "y": 1.399999976158142,
+                "z": 0.23999999463558197
+            },
+            "isStatic": false,
+            "chainLink": true,
+            "colorVariant": 7,
+            "parameters": []
+        },
+        {
+            "id": "d10",
+            "type": "domino",
+            "material": "wood",
+            "role": "auto",
+            "position": {
+                "x": 0.44999998807907104,
+                "y": 0.7020000219345093,
+                "z": 0.550000011920929
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 31.55138397216797,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.699999988079071,
+                "y": 1.399999976158142,
+                "z": 0.23999999463558197
+            },
+            "isStatic": false,
+            "chainLink": true,
+            "colorVariant": 5,
+            "parameters": []
+        },
+        {
+            "id": "d11",
+            "type": "domino",
+            "material": "wood",
+            "role": "auto",
+            "position": {
+                "x": 0.8880000114440918,
+                "y": 0.7020000219345093,
+                "z": 1.2619999647140503
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 31.55138397216797,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.699999988079071,
+                "y": 1.399999976158142,
+                "z": 0.23999999463558197
+            },
+            "isStatic": false,
+            "chainLink": true,
+            "colorVariant": 6,
+            "parameters": []
+        },
+        {
+            "id": "d12",
+            "type": "domino",
+            "material": "wood",
+            "role": "auto",
+            "position": {
+                "x": 1.3250000476837158,
+                "y": 0.7020000219345093,
+                "z": 1.975000023841858
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 31.55138397216797,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.699999988079071,
+                "y": 1.399999976158142,
+                "z": 0.23999999463558197
+            },
+            "isStatic": false,
+            "chainLink": true,
+            "colorVariant": 7,
+            "parameters": []
+        },
+        {
+            "id": "d13",
+            "type": "domino",
+            "material": "wood",
+            "role": "auto",
+            "position": {
+                "x": 1.7619999647140503,
+                "y": 0.7020000219345093,
+                "z": 2.687999963760376
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 31.55138397216797,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.699999988079071,
+                "y": 1.399999976158142,
+                "z": 0.23999999463558197
+            },
+            "isStatic": false,
+            "chainLink": true,
+            "colorVariant": 8,
+            "parameters": []
+        },
+        {
+            "id": "d14",
+            "type": "domino",
+            "material": "wood",
+            "role": "auto",
+            "position": {
+                "x": 2.200000047683716,
+                "y": 0.7020000219345093,
+                "z": 3.4000000953674316
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 31.55138397216797,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.699999988079071,
+                "y": 1.399999976158142,
+                "z": 0.23999999463558197
+            },
+            "isStatic": false,
+            "chainLink": true,
+            "colorVariant": 1,
+            "parameters": []
+        },
+        {
+            "id": "t1",
+            "type": "target",
+            "material": "crystal",
+            "role": "auto",
+            "position": {
+                "x": -2.680000066757202,
+                "y": 0.4519999921321869,
+                "z": 4.199999809265137
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.6000000238418579,
+                "y": 0.8999999761581421,
+                "z": 0.6000000238418579
+            },
+            "isStatic": false,
+            "chainLink": false,
+            "colorVariant": 0,
+            "parameters": []
+        },
+        {
+            "id": "t2",
+            "type": "target",
+            "material": "crystal",
+            "role": "auto",
+            "position": {
+                "x": 2.680000066757202,
+                "y": 0.4519999921321869,
+                "z": 4.199999809265137
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.6000000238418579,
+                "y": 0.8999999761581421,
+                "z": 0.6000000238418579
+            },
+            "isStatic": false,
+            "chainLink": false,
+            "colorVariant": 0,
+            "parameters": []
+        },
+        {
+            "id": "s1",
+            "type": "block",
+            "material": "stone",
+            "role": "auto",
+            "position": {
+                "x": 0.0,
+                "y": 0.8999999761581421,
+                "z": 1.75
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.699999988079071,
+                "y": 1.7999999523162842,
+                "z": 0.5
+            },
+            "isStatic": true,
+            "chainLink": false,
+            "colorVariant": 0,
+            "parameters": [
+                {
+                    "key": "unbreakable",
+                    "value": 1.0,
+                    "text": ""
+                }
+            ]
+        },
+        {
+            "id": "v1",
+            "type": "protected",
+            "material": "porcelain",
+            "role": "auto",
+            "position": {
+                "x": 0.0,
+                "y": 0.5270000100135803,
+                "z": 3.299999952316284
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.6200000047683716,
+                "y": 1.0499999523162842,
+                "z": 0.6200000047683716
+            },
+            "isStatic": false,
+            "chainLink": false,
+            "colorVariant": 0,
+            "parameters": []
+        }
+    ],
+    "links": [],
+    "solution": {
+        "hasSolution": true,
+        "yaw": 0.20000000298023224,
+        "pitch": 3.6530001163482666,
+        "power": 1.0,
+        "toleranceDegrees": 0.30000001192092896,
+        "recordedBy": "LevelValidator 1.4",
+        "recordedAtUtc": "2026-12-13T08:20:32Z"
+    },
+    "validation": {
+        "validated": true,
+        "stable": true,
+        "solvable": true,
+        "deterministicReplay": true,
+        "successRatio": 0.8159999847412109,
+        "samples": 49,
+        "wins": 40,
+        "meanSettleSeconds": 6.150000095367432,
+        "bodyCount": 18,
+        "peakActiveBodies": 27,
+        "peakStepMs": 4.35699987411499,
+        "notes": "stars 3, destruction 1.00, tolerance ±0.30°",
+        "validatorVersion": "1.4",
+        "contentHash": "b4cdfb180ed717ad",
+        "validatedAtUtc": "2026-12-13T08:20:32Z"
+    }
+}

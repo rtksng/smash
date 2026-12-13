@@ -1,0 +1,296 @@
+{
+    "schemaVersion": 1,
+    "id": "w2-g22",
+    "name": "Chilly Hollow",
+    "world": 2,
+    "index": 13,
+    "mode": "classic",
+    "difficulty": 2,
+    "theme": "glacier",
+    "hint": "Glass barely slows the ball down.",
+    "teaches": "Ice slides and glass panes",
+    "gravity": -15.0,
+    "cannon": {
+        "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -13.0
+        },
+        "baseYaw": 0.0,
+        "startYaw": 0.0,
+        "startPitch": 6.0,
+        "minYaw": -22.0,
+        "maxYaw": 22.0,
+        "minPitch": -4.0,
+        "maxPitch": 32.0,
+        "speed": 26.0,
+        "allowPower": false,
+        "minPower": 0.550000011920929,
+        "projectile": "standard",
+        "previewFraction": 1.0
+    },
+    "camera": {
+        "autoFrame": true,
+        "focus": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+        },
+        "distanceScale": 1.0,
+        "pitch": 20.0,
+        "fieldOfView": 50.0
+    },
+    "arena": {
+        "style": "tabletop",
+        "center": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+        },
+        "size": {
+            "x": 16.0,
+            "y": 1.0,
+            "z": 12.0
+        },
+        "killY": -8.0,
+        "cannonDeck": true
+    },
+    "objectives": {
+        "clearAllTargets": true,
+        "protectAll": true,
+        "requireAllMechanisms": false,
+        "minDestruction": 0.0,
+        "twoStarDestruction": 0.4477919936180115,
+        "maxSimulationTime": 22.0,
+        "settleSeconds": 1.100000023841858
+    },
+    "objects": [
+        {
+            "id": "b1",
+            "type": "block",
+            "material": "glass",
+            "role": "auto",
+            "position": {
+                "x": -1.5989999771118164,
+                "y": 0.8619999885559082,
+                "z": 0.19900000095367432
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "size": {
+                "x": 2.4218227863311768,
+                "y": 1.7197343111038208,
+                "z": 0.11999999731779099
+            },
+            "isStatic": false,
+            "chainLink": false,
+            "colorVariant": 0,
+            "parameters": []
+        },
+        {
+            "id": "b2",
+            "type": "block",
+            "material": "glass",
+            "role": "auto",
+            "position": {
+                "x": -1.5989999771118164,
+                "y": 0.8619999885559082,
+                "z": 1.937000036239624
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "size": {
+                "x": 2.4218227863311768,
+                "y": 1.7197343111038208,
+                "z": 0.11999999731779099
+            },
+            "isStatic": false,
+            "chainLink": false,
+            "colorVariant": 0,
+            "parameters": []
+        },
+        {
+            "id": "b3",
+            "type": "block",
+            "material": "glass",
+            "role": "auto",
+            "position": {
+                "x": -2.75,
+                "y": 0.8619999885559082,
+                "z": 1.0679999589920044
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.11999999731779099,
+                "y": 1.7197343111038208,
+                "z": 1.6182479858398438
+            },
+            "isStatic": false,
+            "chainLink": false,
+            "colorVariant": 0,
+            "parameters": []
+        },
+        {
+            "id": "b4",
+            "type": "block",
+            "material": "glass",
+            "role": "auto",
+            "position": {
+                "x": -0.4480000138282776,
+                "y": 0.8619999885559082,
+                "z": 1.0679999589920044
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.11999999731779099,
+                "y": 1.7197343111038208,
+                "z": 1.6182479858398438
+            },
+            "isStatic": false,
+            "chainLink": false,
+            "colorVariant": 0,
+            "parameters": []
+        },
+        {
+            "id": "t1",
+            "type": "target",
+            "material": "crystal",
+            "role": "auto",
+            "position": {
+                "x": -1.5989999771118164,
+                "y": 0.3840000033378601,
+                "z": 0.6340000033378601
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.5100000500679016,
+                "y": 0.7649999856948853,
+                "z": 0.5100000500679016
+            },
+            "isStatic": false,
+            "chainLink": false,
+            "colorVariant": 0,
+            "parameters": []
+        },
+        {
+            "id": "t2",
+            "type": "target",
+            "material": "crystal",
+            "role": "auto",
+            "position": {
+                "x": -1.5989999771118164,
+                "y": 0.3840000033378601,
+                "z": 1.503000020980835
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.5100000500679016,
+                "y": 0.7649999856948853,
+                "z": 0.5100000500679016
+            },
+            "isStatic": false,
+            "chainLink": false,
+            "colorVariant": 0,
+            "parameters": []
+        },
+        {
+            "id": "b5",
+            "type": "block",
+            "material": "wood",
+            "role": "auto",
+            "position": {
+                "x": 0.3540000021457672,
+                "y": 0.2980000078678131,
+                "z": -0.09000000357627869
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 9.087226867675781,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.5910159945487976,
+                "y": 0.5910159945487976,
+                "z": 0.5910159945487976
+            },
+            "isStatic": false,
+            "chainLink": false,
+            "colorVariant": 4,
+            "parameters": []
+        },
+        {
+            "id": "v1",
+            "type": "protected",
+            "material": "porcelain",
+            "role": "auto",
+            "position": {
+                "x": -4.821000099182129,
+                "y": 0.5270000100135803,
+                "z": -0.8379999995231628
+            },
+            "rotation": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "size": {
+                "x": 0.6200000047683716,
+                "y": 1.0499999523162842,
+                "z": 0.6200000047683716
+            },
+            "isStatic": false,
+            "chainLink": false,
+            "colorVariant": 0,
+            "parameters": []
+        }
+    ],
+    "links": [],
+    "solution": {
+        "hasSolution": true,
+        "yaw": -6.706999778747559,
+        "pitch": 6.35099983215332,
+        "power": 1.0,
+        "toleranceDegrees": 0.34700000286102295,
+        "recordedBy": "LevelValidator 1.4",
+        "recordedAtUtc": "2026-12-13T08:25:59Z"
+    },
+    "validation": {
+        "validated": true,
+        "stable": true,
+        "solvable": true,
+        "deterministicReplay": true,
+        "successRatio": 0.9390000104904175,
+        "samples": 49,
+        "wins": 46,
+        "meanSettleSeconds": 5.7170000076293945,
+        "bodyCount": 8,
+        "peakActiveBodies": 34,
+        "peakStepMs": 1.343000054359436,
+        "notes": "stars 3, destruction 0.86, tolerance ±0.35°",
+        "validatorVersion": "1.4",
+        "contentHash": "1ffac5980e10bda6",
+        "validatedAtUtc": "2026-12-13T08:25:59Z"
+    }
+}

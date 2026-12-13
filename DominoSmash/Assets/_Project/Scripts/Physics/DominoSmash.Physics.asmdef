@@ -1,0 +1,17 @@
+{
+    "name": "DominoSmash.Physics",
+    "rootNamespace": "DominoSmash.Physics",
+    "references": [
+        "DominoSmash.Core",
+        "DominoSmash.Levels"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

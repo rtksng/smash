@@ -1,0 +1,30 @@
+{
+    "name": "DominoSmash.Tests.EditMode",
+    "rootNamespace": "DominoSmash.Tests",
+    "references": [
+        "DominoSmash.Core",
+        "DominoSmash.Levels",
+        "DominoSmash.Physics",
+        "DominoSmash.Gameplay",
+        "DominoSmash.Meta",
+        "DominoSmash.App",
+        "DominoSmash.Editor",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

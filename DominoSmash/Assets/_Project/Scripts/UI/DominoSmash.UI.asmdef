@@ -1,0 +1,21 @@
+{
+    "name": "DominoSmash.UI",
+    "rootNamespace": "DominoSmash.UI",
+    "references": [
+        "DominoSmash.Core",
+        "DominoSmash.Levels",
+        "DominoSmash.Physics",
+        "DominoSmash.Gameplay",
+        "DominoSmash.Meta",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
