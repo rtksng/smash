@@ -52,10 +52,13 @@ def main():
     if os.path.exists(del_path):
         deleted = {l.strip().replace('\\', '/') for l in open(del_path, encoding='utf-8') if l.strip()}
     rsp_dir = glob.glob(os.path.join(project, 'Library', 'Bee', 'artifacts', '*.dag'))
-    rsp_dir = [d for d in rsp_dir if os.path.exists(os.path.join(d, 'DominoSmash.UI.rsp'))]
+    rsp_dir = [d for d in rsp_dir if os.path.exists(os.path.join(d, 'DominoSmash.UI.rsp'))
+               and os.path.exists(os.path.join(d, 'DominoSmash.Editor.rsp'))]
     if not rsp_dir:
         sys.exit('No Unity compile response files found; open the project in Unity once.')
-    rsp_dir = rsp_dir[0]
+    # Editor and player configurations each leave a folder of response files, and older ones stay behind: use the
+    # folder of Unity's latest editor compile (only editor folders have the Editor assembly).
+    rsp_dir = max(rsp_dir, key=lambda d: os.path.getmtime(os.path.join(d, 'DominoSmash.UI.rsp')))
     rebuilt = {}
     failed = False
     for asm in assemblies:
