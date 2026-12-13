@@ -284,6 +284,8 @@ namespace DominoSmash.App
 
         private IEnumerator Start()
         {
+            // Keep touring when the window loses focus (someone clicks elsewhere), and stay silent.
+            Application.runInBackground = true;
             AudioListener.volume = 0f;
             Log("Window " + Screen.width + "x" + Screen.height + ", safe area " + Screen.safeArea);
             ApplySafeAreaOverride();
