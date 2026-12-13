@@ -62,3 +62,6 @@ GoogleService-Info.plist
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Raw screen-tour captures (before/after comparisons are kept, reduced, in Docs/Screenshots)
+/Screenshots/

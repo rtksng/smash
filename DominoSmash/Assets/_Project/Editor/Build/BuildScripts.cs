@@ -21,7 +21,8 @@ namespace DominoSmash.EditorTools.Build
     /// validation record), builds Addressables content for the target, builds the player into ../Builds/&lt;target&gt;/ and
     /// writes a build report next to it. Signing secrets are read from environment variables only, never stored in
     /// the project (see Docs/Deployment.md).
-    /// Command-line switches: -development (development build with profiler connection), -allowStaleContent.
+    /// Command-line switches: -development (development build with profiler connection), -allowStaleContent,
+    /// -screenTour (adds the screen tour, see App/Dev/ScreenTour.cs, to a release-style player for screenshots).
     /// </summary>
     public static class BuildScripts
     {
@@ -88,7 +89,7 @@ namespace DominoSmash.EditorTools.Build
             {
                 if (target == BuildTarget.Android) ConfigureAndroid(aab, restore);
                 if (target == BuildTarget.iOS) ConfigureIos();
-                if (target == BuildTarget.StandaloneWindows64) ConfigureDesktop();
+                if (target == BuildTarget.StandaloneWindows64) ConfigureDesktop(restore);
 
                 BuildContent();
 
@@ -102,6 +103,8 @@ namespace DominoSmash.EditorTools.Build
                     targetGroup = group,
                     options = development ? BuildOptions.Development | BuildOptions.ConnectWithProfiler : BuildOptions.None
                 };
+                // Screenshot builds: a release player (no development watermark) that includes the screen tour.
+                if (HasArg("-screenTour")) options.extraScriptingDefines = new[] { "DS_SCREEN_TOUR" };
 
                 Debug.Log("[Build] Building " + target + (aab ? " (AAB)" : "") + (development ? " development" : " release") + " → " + output);
                 BuildReport report = BuildPipeline.BuildPlayer(options);
@@ -208,9 +211,21 @@ namespace DominoSmash.EditorTools.Build
             }
         }
 
-        private static void ConfigureDesktop()
+        private static void ConfigureDesktop(List<Action> restore)
         {
-            // The game is portrait: a phone-shaped resizable window for desktop QA.
+            // The game is portrait: a phone-shaped resizable window for desktop QA. Put back afterwards, so a desktop
+            // build leaves the project settings as they were.
+            FullScreenMode previousMode = PlayerSettings.fullScreenMode;
+            int previousWidth = PlayerSettings.defaultScreenWidth;
+            int previousHeight = PlayerSettings.defaultScreenHeight;
+            bool previousResizable = PlayerSettings.resizableWindow;
+            restore.Add(() =>
+            {
+                PlayerSettings.fullScreenMode = previousMode;
+                PlayerSettings.defaultScreenWidth = previousWidth;
+                PlayerSettings.defaultScreenHeight = previousHeight;
+                PlayerSettings.resizableWindow = previousResizable;
+            });
             PlayerSettings.fullScreenMode = FullScreenMode.Windowed;
             PlayerSettings.defaultScreenWidth = 540;
             PlayerSettings.defaultScreenHeight = 960;

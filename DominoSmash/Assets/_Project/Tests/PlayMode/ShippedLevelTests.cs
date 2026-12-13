@@ -49,6 +49,14 @@ namespace DominoSmash.Tests
             PhysicsSetup.ConfigureLayerMatrix();
         }
 
+        [UnitySetUp]
+        public IEnumerator StartOutsideTheGame()
+        {
+            // These tests drive game time frame by frame: they must not run inside, or at the frame cap of, a game an
+            // earlier test in the run booted.
+            yield return TestIsolation.CloseGame();
+        }
+
         [UnityTest]
         [Category("Content")]
         [Timeout(900000)]

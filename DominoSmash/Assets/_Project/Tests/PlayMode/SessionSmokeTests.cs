@@ -30,21 +30,13 @@ namespace DominoSmash.Tests
             AppRoot.DataRootOverride = _dataRoot;
         }
 
-        [TearDown]
-        public void TearDown()
+        [UnityTearDown]
+        public IEnumerator TearDown()
         {
+            // Close the game this test booted before its data folder goes, and so that later tests do not run inside it.
+            yield return TestIsolation.CloseGame();
             AppRoot.DataRootOverride = null;
-            Time.timeScale = 1f;
-            try
-            {
-                Directory.Delete(_dataRoot, true);
-            }
-            catch (IOException)
-            {
-            }
-            catch (UnauthorizedAccessException)
-            {
-            }
+            TestIsolation.DeleteFolder(_dataRoot);
         }
 
         [UnityTest]
