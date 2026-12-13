@@ -92,10 +92,15 @@ namespace DominoSmash.Gameplay
             rig.Barrel = barrel.transform;
             AddMesh(barrel, meshes.GetOrCreate("cannon-barrel", mb =>
             {
+                // Each colour band starts and ends on a pair of rings 1 cm apart, so its edges stay crisp instead of
+                // fading across a whole face of the barrel.
                 var profile = new List<Vector2>
                 {
-                    new Vector2(0f, -0.5f), new Vector2(0.3f, -0.5f), new Vector2(0.42f, -0.38f), new Vector2(0.44f, -0.1f),
-                    new Vector2(0.4f, 0.4f), new Vector2(0.34f, 1.35f), new Vector2(0.4f, 1.45f), new Vector2(0.4f, BarrelLength),
+                    new Vector2(0f, -0.5f), new Vector2(0.3f, -0.5f), new Vector2(0.42f, -0.38f),
+                    new Vector2(0.4371f, -0.14f), new Vector2(0.4379f, -0.13f), new Vector2(0.44f, -0.1f),
+                    new Vector2(0.4296f, 0.03f), new Vector2(0.4288f, 0.04f),
+                    new Vector2(0.4f, 0.4f), new Vector2(0.34f, 1.35f),
+                    new Vector2(0.382f, 1.42f), new Vector2(0.388f, 1.43f), new Vector2(0.4f, 1.45f), new Vector2(0.4f, BarrelLength),
                     new Vector2(0.28f, BarrelLength), new Vector2(0.26f, BarrelLength - 0.12f), new Vector2(0f, BarrelLength - 0.12f)
                 };
                 var body = new MeshBuilder();
@@ -103,7 +108,7 @@ namespace DominoSmash.Gameplay
                 for (int i = 0; i < body.VertexCount; i++)
                 {
                     float y = body.Vertices[i].y;
-                    if ((y > 1.42f && y <= BarrelLength) || (y > -0.12f && y < 0.02f)) body.Colors[i] = Brass;
+                    if ((y > 1.425f && y <= BarrelLength) || (y > -0.135f && y < 0.035f)) body.Colors[i] = Brass;
                     if (y > BarrelLength - 0.13f && body.Vertices[i].x * body.Vertices[i].x + body.Vertices[i].z * body.Vertices[i].z < 0.08f) body.Colors[i] = Dark;
                 }
 

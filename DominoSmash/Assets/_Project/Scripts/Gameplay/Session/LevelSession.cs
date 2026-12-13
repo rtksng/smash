@@ -96,6 +96,9 @@ namespace DominoSmash.Gameplay
         private SimulationDriver _driver;
         private FeedbackRouter _feedback;
         private readonly TrajectoryPredictor _predictor = new TrajectoryPredictor();
+
+        /// <summary>The aim arc on screen: the predicted flight from the muzzle to the first impact (read-only use).</summary>
+        public TrajectoryPredictor Prediction => _predictor;
         private SettleMonitor _monitor;
         private SessionOptions _options = new SessionOptions();
         private CannonRig _cannon;
@@ -117,6 +120,9 @@ namespace DominoSmash.Gameplay
         public SessionState State { get; private set; } = SessionState.Idle;
         public AimState Aim { get; } = new AimState();
         public AimInput Input { get; } = new AimInput();
+        private bool _aimWasReady;
+        private bool _aimWasCancelling;
+        private float _lastReadyTick = -10f;
         public int Attempt { get; private set; }
         public int ShotsUsed { get; private set; }
         public int ShotsAvailable { get; private set; } = 1;
@@ -357,11 +363,36 @@ namespace DominoSmash.Gameplay
             if (!AimLocked && !(_deps.Time != null && _deps.Time.IsPaused))
             {
                 Input.Update(Aim, _deps.IsOverUi, dt);
-                if (AimInput.FirePressedThisFrame()) Fire();
+                AimFeedback(Input.ReadyToFire, Input.InCancelZone);
+                if (AimInput.FirePressedThisFrame() || Input.FireRequested) Fire();
+            }
+            else
+            {
+                AimFeedback(false, false);
             }
 
             _cannon?.SetAim(Aim.Yaw, Aim.Pitch);
             if (_aimVersionShown != Aim.Version) RefreshPreview();
+        }
+
+        /// <summary>
+        /// Release-to-fire feedback: the arc's marker shows when lifting the finger would fire or cancel, with a
+        /// light tick when the aim settles and a bump on entering the cancel circle.
+        /// </summary>
+        private void AimFeedback(bool ready, bool cancelling)
+        {
+            if (ready == _aimWasReady && cancelling == _aimWasCancelling) return;
+            _deps.Trajectory?.SetAimState(ready, cancelling);
+            float now = Time.unscaledTime;
+            if (ready && !_aimWasReady && now - _lastReadyTick > 0.35f)
+            {
+                _lastReadyTick = now;
+                _deps.Haptics?.Play(HapticKind.Selection);
+            }
+
+            if (cancelling && !_aimWasCancelling) _deps.Haptics?.Play(HapticKind.Light);
+            _aimWasReady = ready;
+            _aimWasCancelling = cancelling;
         }
 
         /// <summary>Recomputes the aim arc (only when the aim actually changed).</summary>

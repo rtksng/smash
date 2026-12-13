@@ -49,7 +49,9 @@ namespace DominoSmash.Gameplay
                 float distance = step.magnitude;
                 if (distance < 1e-6f) break;
                 Vector3 direction = step / distance;
-                if (scene.SphereCast(position, radius * 0.98f, direction, out RaycastHit hit, distance, mask, QueryTriggerInteraction.Ignore))
+                // The ball's full radius: the marker must show where the real ball first touches, also when it only
+                // clips an edge on the way past.
+                if (scene.SphereCast(position, radius, direction, out RaycastHit hit, distance, mask, QueryTriggerInteraction.Ignore))
                 {
                     HasHit = true;
                     HitPoint = hit.point;

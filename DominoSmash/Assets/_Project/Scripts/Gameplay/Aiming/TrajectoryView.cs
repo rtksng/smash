@@ -1,40 +1,93 @@
 using System.Collections.Generic;
 using DominoSmash.Physics;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace DominoSmash.Gameplay
 {
-    /// <summary>Dotted aim arc plus an impact marker, generated procedurally.</summary>
+    /// <summary>
+    /// The aim arc, drawn as a row of round dots that flow from the cannon to the impact marker, and the marker itself.
+    /// Each dot faces the camera, so it stays round however steeply the arc runs away from the viewer, and keeps its
+    /// size in the world, so the row shrinks into the distance like the rest of the table. Built procedurally: one
+    /// dynamic mesh for all the dots (a single draw call) and one for the marker.
+    /// </summary>
     public sealed class TrajectoryView : MonoBehaviour
     {
-        private LineRenderer _line;
+        /// <summary>Dot diameter in metres; larger in high-contrast mode.</summary>
+        private const float DotSize = 0.28f;
+        private const float HighContrastDotSize = 0.36f;
+
+        /// <summary>Smallest distance between dot centres along the arc, in dot diameters.</summary>
+        private const float MinSpacing = 2.4f;
+
+        /// <summary>
+        /// Smallest gap on screen between neighbouring dots, in dot diameters. An arc running away from a low camera is
+        /// foreshortened, so the dots there are spread further apart along the arc to keep them from merging.
+        /// </summary>
+        private const float MinScreenSpacing = 1.3f;
+
+        /// <summary>Most dots drawn; a longer arc shows its first part.</summary>
+        private const int MaxDots = 160;
+
+        /// <summary>How fast the dots flow toward the target, in metres a second (faster once letting go would fire).</summary>
+        private const float FlowSpeed = 0.9f;
+        private const float ReadyFlowSpeed = 1.7f;
+
+        private Transform _dotsTransform;
+        private MeshRenderer _dotsRenderer;
+        private Mesh _dotsMesh;
         private Transform _marker;
-        private Material _lineMaterial;
+        private Material _dotMaterial;
         private Material _markerMaterial;
         private readonly List<Vector3> _trimmed = new List<Vector3>(256);
-        private float _scroll;
+        private readonly List<float> _lengths = new List<float>(256);
+        private readonly List<Vector3> _vertices = new List<Vector3>(MaxDots * 4);
+        private readonly List<Vector3> _normals = new List<Vector3>(MaxDots * 4);
+        private readonly List<Color32> _colors = new List<Color32>(MaxDots * 4);
+        private readonly List<Vector2> _uvs = new List<Vector2>(MaxDots * 4);
+        private readonly List<int> _triangles = new List<int>(MaxDots * 6);
+        private readonly List<Vector3> _dotCentres = new List<Vector3>(MaxDots);
+        private readonly List<Color32> _dotColors = new List<Color32>(MaxDots);
+        private float _flow;
         private float _pulse;
         private bool _visible;
-        private static Texture2D _dots;
+        private bool _ready;
+        private bool _cancelling;
+        private float _readyBlend;
+        private float _dimBlend;
+        private float _dotSize = DotSize;
+        private Color _start = Color.white;
+        private Color _end = Color.white;
+        private static Texture2D _dot;
+        private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+        private static readonly int ColorId = Shader.PropertyToID("_Color");
+        /// <summary>"Go" green, the same meaning as the HUD's "Let go to fire!".</summary>
+        private static readonly Color ReadyColor = new Color(0.5f, 1f, 0.38f, 1f);
+        private Color _markerBase = Color.white;
 
-        /// <summary>Accessibility: a bright yellow, wider arc that stands out on every theme.</summary>
+        /// <summary>Accessibility: bright yellow, larger dots that stand out on every theme.</summary>
         public bool HighContrast;
+
+        /// <summary>The camera the dots face; the main camera when not set.</summary>
+        public Camera ViewCamera;
 
         public void Initialize(Material lineTemplate, Material markerTemplate, MeshCache meshes)
         {
-            _line = gameObject.AddComponent<LineRenderer>();
-            _line.useWorldSpace = true;
-            _line.textureMode = LineTextureMode.Tile;
-            _line.widthMultiplier = 0.16f;
-            _line.numCapVertices = 4;
-            _line.alignment = LineAlignment.View;
-            _line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-            _line.receiveShadows = false;
-            _line.positionCount = 0;
+            var dotsGo = new GameObject("AimDots");
+            dotsGo.transform.SetParent(transform, false);
+            _dotsTransform = dotsGo.transform;
+            _dotsMesh = new Mesh { name = "AimDots" };
+            _dotsMesh.MarkDynamic();
+            dotsGo.AddComponent<MeshFilter>().sharedMesh = _dotsMesh;
+            _dotsRenderer = dotsGo.AddComponent<MeshRenderer>();
+            _dotsRenderer.shadowCastingMode = ShadowCastingMode.Off;
+            _dotsRenderer.receiveShadows = false;
+            _dotsRenderer.lightProbeUsage = LightProbeUsage.Off;
+            _dotsRenderer.reflectionProbeUsage = ReflectionProbeUsage.Off;
             if (lineTemplate != null)
             {
-                _lineMaterial = new Material(lineTemplate) { name = "AimLine (instance)", mainTexture = Dots };
-                _line.sharedMaterial = _lineMaterial;
+                _dotMaterial = new Material(lineTemplate) { name = "AimDots (instance)", mainTexture = Dot };
+                _dotsRenderer.sharedMaterial = _dotMaterial;
             }
 
             var markerGo = new GameObject("AimMarker");
@@ -42,12 +95,14 @@ namespace DominoSmash.Gameplay
             _marker = markerGo.transform;
             markerGo.AddComponent<MeshFilter>().sharedMesh = meshes.GetOrCreate("aim-marker", BuildMarker);
             var renderer = markerGo.AddComponent<MeshRenderer>();
-            renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            renderer.shadowCastingMode = ShadowCastingMode.Off;
             renderer.receiveShadows = false;
             if (markerTemplate != null)
             {
                 _markerMaterial = new Material(markerTemplate) { name = "AimMarker (instance)" };
                 renderer.sharedMaterial = _markerMaterial;
+                if (_markerMaterial.HasProperty(BaseColorId)) _markerBase = _markerMaterial.GetColor(BaseColorId);
+                else if (_markerMaterial.HasProperty(ColorId)) _markerBase = _markerMaterial.GetColor(ColorId);
             }
 
             SetVisible(false);
@@ -86,52 +141,77 @@ namespace DominoSmash.Gameplay
             for (int i = 0; i < 16; i++) mb.AddTriangleFacing(center, ring + i, ring + i + 1, Vector3.up);
         }
 
-        private static Texture2D Dots
+        /// <summary>
+        /// One round dot: a white core in a dark ink rim, so the arc reads on light and dark ground alike. The arc's
+        /// colour tints the core only (the shader multiplies), so the rim stays dark.
+        /// </summary>
+        private static Texture2D Dot
         {
             get
             {
-                if (_dots != null) return _dots;
-                const int w = 64;
-                const int h = 32;
-                _dots = new Texture2D(w, h, TextureFormat.RGBA32, true) { name = "ds_dots", wrapMode = TextureWrapMode.Repeat };
-                var pixels = new Color32[w * h];
-                for (int y = 0; y < h; y++)
+                if (_dot != null) return _dot;
+                const int size = 64;
+                // A slight negative mip bias keeps far, small dots white instead of averaging the rim into grey.
+                _dot = new Texture2D(size, size, TextureFormat.RGBA32, true)
                 {
-                    for (int x = 0; x < w; x++)
+                    name = "ds_aim_dot", wrapMode = TextureWrapMode.Clamp, mipMapBias = -0.5f
+                };
+                var pixels = new Color32[size * size];
+                var ink = new Color32(43, 31, 79, 255);
+                var white = new Color32(255, 255, 255, 255);
+                for (int y = 0; y < size; y++)
+                {
+                    for (int x = 0; x < size; x++)
                     {
-                        float dx = (x + 0.5f - w * 0.25f) / (h * 0.5f);
-                        float dy = (y + 0.5f - h * 0.5f) / (h * 0.5f);
+                        float dx = (x + 0.5f) / (size * 0.5f) - 1f;
+                        float dy = (y + 0.5f) / (size * 0.5f) - 1f;
                         float d = Mathf.Sqrt(dx * dx + dy * dy);
-                        byte a = (byte)Mathf.RoundToInt(Mathf.Clamp01((0.78f - d) * 8f) * 255f);
-                        pixels[y * w + x] = new Color32(255, 255, 255, a);
+                        Color32 c = Color32.Lerp(ink, white, Mathf.Clamp01((0.76f - d) * 14f));
+                        c.a = (byte)Mathf.RoundToInt(Mathf.Clamp01((0.94f - d) * 12f) * 255f);
+                        pixels[y * size + x] = c;
                     }
                 }
 
-                _dots.SetPixels32(pixels);
-                _dots.Apply(true, true);
-                return _dots;
+                _dot.SetPixels32(pixels);
+                _dot.Apply(true, true);
+                return _dot;
             }
         }
 
         public void SetVisible(bool visible)
         {
             _visible = visible;
-            if (_line != null) _line.enabled = visible;
-            if (_marker != null) _marker.gameObject.SetActive(visible && _marker.gameObject.activeSelf);
+            if (_dotsRenderer != null) _dotsRenderer.enabled = visible;
             if (!visible && _marker != null) _marker.gameObject.SetActive(false);
+        }
+
+        /// <summary>
+        /// Release-to-fire feedback in the world: while lifting the finger would fire, the impact marker turns green,
+        /// beats faster and the dots flow faster; while it would cancel, the arc fades back.
+        /// </summary>
+        public void SetAimState(bool ready, bool cancelling)
+        {
+            _ready = ready;
+            _cancelling = cancelling;
         }
 
         public void Show(TrajectoryPredictor prediction, float fraction, Color color, bool showMarker)
         {
-            if (_line == null) return;
+            if (_dotsMesh == null) return;
             prediction.Trim(fraction, _trimmed);
-            _line.positionCount = _trimmed.Count;
-            for (int i = 0; i < _trimmed.Count; i++) _line.SetPosition(i, _trimmed[i]);
+            _lengths.Clear();
+            float length = 0f;
+            for (int i = 0; i < _trimmed.Count; i++)
+            {
+                if (i > 0) length += Vector3.Distance(_trimmed[i - 1], _trimmed[i]);
+                _lengths.Add(length);
+            }
+
             if (HighContrast) color = new Color(1f, 0.86f, 0.1f, 1f);
-            _line.widthMultiplier = HighContrast ? 0.24f : 0.16f;
-            _line.startColor = color;
-            _line.endColor = new Color(color.r, color.g, color.b, color.a * (fraction >= 0.999f ? 0.85f : 0.1f));
-            _line.enabled = _visible;
+            _dotSize = HighContrast ? HighContrastDotSize : DotSize;
+            _start = color;
+            _end = new Color(color.r, color.g, color.b, color.a * (fraction >= 0.999f ? 0.85f : 0.1f));
+            _dotsRenderer.enabled = _visible;
             bool marker = showMarker && prediction.HasHit && fraction >= 0.999f;
             _marker.gameObject.SetActive(_visible && marker);
             if (marker)
@@ -144,14 +224,105 @@ namespace DominoSmash.Gameplay
         private void Update()
         {
             if (!_visible) return;
-            _scroll -= Time.unscaledDeltaTime * 1.6f;
-            if (_lineMaterial != null) _lineMaterial.mainTextureOffset = new Vector2(_scroll, 0f);
+            float dt = Time.unscaledDeltaTime;
+            _flow += dt * Mathf.Lerp(FlowSpeed, ReadyFlowSpeed, _readyBlend);
+            if (_flow > 1000f) _flow -= 1000f;
+            float ready = Mathf.MoveTowards(_readyBlend, _ready ? 1f : 0f, dt * 8f);
+            float dim = Mathf.MoveTowards(_dimBlend, _cancelling ? 1f : 0f, dt * 10f);
+            bool colorsChanged = !Mathf.Approximately(ready, _readyBlend) || !Mathf.Approximately(dim, _dimBlend);
+            _readyBlend = ready;
+            _dimBlend = dim;
             if (_marker != null && _marker.gameObject.activeSelf)
             {
-                _pulse += Time.unscaledDeltaTime;
-                float s = 1f + Mathf.Sin(_pulse * 5f) * 0.08f;
+                _pulse += dt * Mathf.Lerp(5f, 9f, _readyBlend);
+                float s = 1f + Mathf.Sin(_pulse) * Mathf.Lerp(0.08f, 0.14f, _readyBlend) + 0.15f * _readyBlend;
                 _marker.localScale = new Vector3(s, 1f, s);
+                if (colorsChanged && _markerMaterial != null)
+                {
+                    Color c = Color.Lerp(_markerBase, ReadyColor, _readyBlend);
+                    c.a *= 1f - 0.6f * _dimBlend;
+                    if (_markerMaterial.HasProperty(BaseColorId)) _markerMaterial.SetColor(BaseColorId, c);
+                    else if (_markerMaterial.HasProperty(ColorId)) _markerMaterial.SetColor(ColorId, c);
+                }
             }
+        }
+
+        /// <summary>Lays the dots along the arc after the camera has moved, facing it.</summary>
+        private void LateUpdate()
+        {
+            if (!_visible || _dotsMesh == null) return;
+            _vertices.Clear();
+            _normals.Clear();
+            _colors.Clear();
+            _uvs.Clear();
+            _triangles.Clear();
+            _dotCentres.Clear();
+            _dotColors.Clear();
+
+            int count = _trimmed.Count;
+            float total = count > 1 ? _lengths[count - 1] : 0f;
+            Camera view = ViewCamera != null ? ViewCamera : Camera.main;
+            if (total > 0.01f && view != null)
+            {
+                Transform eye = view.transform;
+                // How much a level arc running away from this camera is foreshortened: the sine of the camera's pitch.
+                float foreshortening = Mathf.Max(0.2f, Mathf.Abs(eye.forward.y));
+                float spacing = _dotSize * Mathf.Max(MinSpacing, MinScreenSpacing / foreshortening);
+                float fadeLength = spacing * 0.6f;
+                float keep = 1f - 0.65f * _dimBlend;
+                int segment = 1;
+                for (float s = Mathf.Repeat(_flow, spacing); s < total && _dotCentres.Count < MaxDots; s += spacing)
+                {
+                    while (segment < count - 1 && _lengths[segment] < s) segment++;
+                    float a = _lengths[segment - 1];
+                    float b = _lengths[segment];
+                    float t = b > a ? Mathf.Clamp01((s - a) / (b - a)) : 0f;
+                    _dotCentres.Add(Vector3.Lerp(_trimmed[segment - 1], _trimmed[segment], t));
+                    // Dots fade in as they leave the muzzle and out as they reach the end, so the flow never pops.
+                    Color c = Color.Lerp(_start, _end, s / total);
+                    c.a *= keep * Mathf.Clamp01(s / fadeLength) * Mathf.Clamp01((total - s) / fadeLength);
+                    _dotColors.Add(c);
+                }
+
+                Matrix4x4 toLocal = _dotsTransform.worldToLocalMatrix;
+                float half = _dotSize * 0.5f;
+                Vector3 right = toLocal.MultiplyVector(eye.right) * half;
+                Vector3 up = toLocal.MultiplyVector(eye.up) * half;
+                Vector3 normal = toLocal.MultiplyVector(-eye.forward).normalized;
+                // Farthest first: where dots overlap on screen, the nearer one is drawn on top.
+                for (int i = _dotCentres.Count - 1; i >= 0; i--)
+                {
+                    Vector3 p = toLocal.MultiplyPoint3x4(_dotCentres[i]);
+                    int v = _vertices.Count;
+                    _vertices.Add(p - right - up);
+                    _vertices.Add(p - right + up);
+                    _vertices.Add(p + right + up);
+                    _vertices.Add(p + right - up);
+                    _uvs.Add(new Vector2(0f, 0f));
+                    _uvs.Add(new Vector2(0f, 1f));
+                    _uvs.Add(new Vector2(1f, 1f));
+                    _uvs.Add(new Vector2(1f, 0f));
+                    for (int k = 0; k < 4; k++)
+                    {
+                        _normals.Add(normal);
+                        _colors.Add(_dotColors[i]);
+                    }
+
+                    _triangles.Add(v);
+                    _triangles.Add(v + 1);
+                    _triangles.Add(v + 2);
+                    _triangles.Add(v);
+                    _triangles.Add(v + 2);
+                    _triangles.Add(v + 3);
+                }
+            }
+
+            _dotsMesh.Clear();
+            _dotsMesh.SetVertices(_vertices);
+            _dotsMesh.SetNormals(_normals);
+            _dotsMesh.SetColors(_colors);
+            _dotsMesh.SetUVs(0, _uvs);
+            _dotsMesh.SetTriangles(_triangles, 0, true);
         }
     }
 }

@@ -22,6 +22,23 @@ namespace DominoSmash.Gameplay
     [RequireComponent(typeof(Camera))]
     public sealed class CameraDirector : MonoBehaviour
     {
+        /// <summary>Viewport height (from the bottom) of the cannon's pivot while aiming: low and centred, above the HUD's bottom bar.</summary>
+        public const float AimCannonHeight = 0.21f;
+
+        /// <summary>Viewport height the targets' centre is brought to while aiming, as far as the allowed camera heights reach.</summary>
+        private const float AimTargetsHeight = 0.5f;
+
+        /// <summary>Camera-to-cannon distance while aiming (times the level's zoom): the cannon reads clearly and leaves the field open.</summary>
+        private const float AimCannonDistance = 8.5f;
+
+        /// <summary>Range of the camera's elevation above the cannon while aiming, in degrees.</summary>
+        private const float AimMinElevation = 16f;
+        private const float AimMaxElevation = 50f;
+
+        /// <summary>Targets stay this far (fraction of the width) inside the sides, and below this viewport height (the goals).</summary>
+        private const float AimSideMargin = 0.07f;
+        private const float AimTop = 0.8f;
+
         public Camera Camera;
         public bool ReducedMotion;
         public float ShakeScale = 1f;
@@ -131,14 +148,7 @@ namespace DominoSmash.Gameplay
                 case CameraMode.Aim:
                 {
                     float follow = _aim != null ? _aim.Yaw * 0.25f : 0f;
-                    Bounds framed = targets;
-                    framed.Encapsulate(Vector3.Lerp(cannon, targets.center, 0.35f));
-                    framed.Encapsulate(content.center);
-                    Frame(framed, flatYaw + follow, pitch, fov, cam.distanceScale, out position, out lookAt);
-                    // Keep the cannon in the lower part of the screen: the camera sits behind it.
-                    Vector3 behind = cannon - Quaternion.Euler(0f, flatYaw + follow, 0f) * Vector3.forward * 4.5f + Vector3.up * 3.2f;
-                    position = Vector3.Lerp(position, behind, 0.35f);
-                    lookAt = Vector3.Lerp(lookAt, focus, 0.4f);
+                    AimFraming(cannon, targets, flatYaw + follow, fov, cam.distanceScale, out position, out lookAt);
                     break;
                 }
                 case CameraMode.Action:
@@ -230,6 +240,91 @@ namespace DominoSmash.Gameplay
             Vector3 d = to - from;
             d.y = 0f;
             return d.sqrMagnitude < 1e-4f ? 0f : Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg;
+        }
+
+        /// <summary>
+        /// Aim view, laid out around the HUD: the camera stands behind and above the cannon, whose pivot always lands
+        /// low and centred on screen (<see cref="AimCannonHeight"/>, clear of the bottom bar) at a fixed size; the
+        /// camera's height is solved so the targets sit in the open middle of the screen. It backs away while the
+        /// targets would spread past the sides or reach up into the goals at the top.
+        /// </summary>
+        private void AimFraming(Vector3 cannon, Bounds targets, float yaw, float fov, float distanceScale, out Vector3 position, out Vector3 lookAt)
+        {
+            float tanV = Mathf.Tan(fov * 0.5f * Mathf.Deg2Rad);
+            float tanH = tanV * Mathf.Max(0.3f, Camera.aspect);
+            // How far below the optical axis the cannon and the targets' centre appear, in degrees.
+            float cannonBelow = Mathf.Atan((0.5f - AimCannonHeight) * 2f * tanV) * Mathf.Rad2Deg;
+            float targetsBelow = Mathf.Atan((0.5f - AimTargetsHeight) * 2f * tanV) * Mathf.Rad2Deg;
+            Quaternion turn = Quaternion.Euler(0f, yaw, 0f);
+            Vector3 toTargets = targets.center - cannon;
+            float ahead = Mathf.Max(0.5f, Vector3.Dot(toTargets, turn * Vector3.forward));
+            float rise = toTargets.y;
+
+            float distance = AimCannonDistance * Mathf.Max(0.5f, distanceScale);
+            float elevation = AimElevation(distance, ahead, rise, cannonBelow - targetsBelow);
+            for (int attempt = 0; attempt < 6; attempt++)
+            {
+                AimPose(cannon, turn, distance, elevation, cannonBelow, out position, out Quaternion rotation);
+                if (AimFits(targets, position, rotation, tanV, tanH)) break;
+                distance *= 1.18f;
+                elevation = AimElevation(distance, ahead, rise, cannonBelow - targetsBelow);
+            }
+
+            AimPose(cannon, turn, distance, elevation, cannonBelow, out position, out Quaternion look);
+            lookAt = position + look * Vector3.forward * Mathf.Max(1f, Vector3.Distance(position, targets.center));
+        }
+
+        /// <summary>
+        /// The camera's elevation above the cannon (degrees) that puts the targets <paramref name="separation"/>
+        /// degrees above the cannon on screen, within the allowed range.
+        /// </summary>
+        private static float AimElevation(float distance, float ahead, float rise, float separation)
+        {
+            float lo = AimMinElevation, hi = AimMaxElevation;
+            if (Separation(lo, distance, ahead, rise) >= separation) return lo;
+            if (Separation(hi, distance, ahead, rise) <= separation) return hi;
+            for (int i = 0; i < 24; i++)
+            {
+                float mid = (lo + hi) * 0.5f;
+                if (Separation(mid, distance, ahead, rise) < separation) lo = mid;
+                else hi = mid;
+            }
+
+            return (lo + hi) * 0.5f;
+        }
+
+        /// <summary>Angle on screen between the cannon and the targets' centre, seen from the given elevation.</summary>
+        private static float Separation(float elevation, float distance, float ahead, float rise)
+        {
+            float e = elevation * Mathf.Deg2Rad;
+            float targetsDown = Mathf.Atan2(distance * Mathf.Sin(e) - rise, distance * Mathf.Cos(e) + ahead) * Mathf.Rad2Deg;
+            return elevation - targetsDown;
+        }
+
+        private static void AimPose(Vector3 cannon, Quaternion turn, float distance, float elevation, float cannonBelow, out Vector3 position,
+            out Quaternion rotation)
+        {
+            float e = elevation * Mathf.Deg2Rad;
+            position = cannon + turn * new Vector3(0f, Mathf.Sin(e), -Mathf.Cos(e)) * distance;
+            rotation = turn * Quaternion.Euler(elevation - cannonBelow, 0f, 0f);
+        }
+
+        /// <summary>Whether every corner of the targets' bounds is in front of the camera, inside the sides and below the goals.</summary>
+        private static bool AimFits(Bounds targets, Vector3 position, Quaternion rotation, float tanV, float tanH)
+        {
+            Quaternion inverse = Quaternion.Inverse(rotation);
+            Vector3 c = targets.center, e = targets.extents;
+            for (int i = 0; i < 8; i++)
+            {
+                var corner = new Vector3(c.x + ((i & 1) == 0 ? -e.x : e.x), c.y + ((i & 2) == 0 ? -e.y : e.y), c.z + ((i & 4) == 0 ? -e.z : e.z));
+                Vector3 local = inverse * (corner - position);
+                if (local.z < 0.5f) return false;
+                float x = 0.5f + 0.5f * local.x / (local.z * tanH);
+                float y = 0.5f + 0.5f * local.y / (local.z * tanV);
+                if (x < AimSideMargin || x > 1f - AimSideMargin || y > AimTop) return false;
+            }
+
+            return true;
         }
 
         /// <summary>Vertical FOV that keeps a usable horizontal view on tall phones.</summary>

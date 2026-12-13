@@ -206,6 +206,7 @@ namespace DominoSmash.App
             _trajectory = new GameObject("Trajectory").AddComponent<TrajectoryView>();
             _trajectory.transform.SetParent(world, false);
             _trajectory.Initialize(visuals != null ? visuals.AimLine : null, visuals != null ? visuals.AimMarker : null, _meshes);
+            _trajectory.ViewCamera = _camera;
             _haptics = HapticsFactory.Create();
 
             _session = new GameObject("Session").AddComponent<LevelSession>();
