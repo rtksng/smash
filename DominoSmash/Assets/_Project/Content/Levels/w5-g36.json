@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w5-g36",
     "name": "Salty Mooring",
     "world": 5,
     "index": 17,
     "mode": "classic",
     "difficulty": 4,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 85,
     "theme": "harbor",
     "hint": "One arc can pass through every crystal.",
     "teaches": "Ropes and hanging weights",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -336,6 +340,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": -7.605999946594238,
         "pitch": 8.376999855041504,
@@ -352,13 +357,13 @@
         "successRatio": 0.4690000116825104,
         "samples": 49,
         "wins": 23,
-        "meanSettleSeconds": 5.632999897003174,
+        "meanSettleSeconds": 3.233330249786377,
         "bodyCount": 10,
         "peakActiveBodies": 21,
-        "peakStepMs": 1.0779999494552612,
-        "notes": "stars 2, destruction 0.60, tolerance ±0.30°",
-        "validatorVersion": "1.4",
-        "contentHash": "c2d7cfd22759e2cd",
-        "validatedAtUtc": "2026-12-13T08:34:55Z"
+        "peakStepMs": 0.4869000017642975,
+        "notes": "Two fresh scenes, 3 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "790cea17b7c44c7b",
+        "validatedAtUtc": "2026-12-13T16:22:09Z"
     }
 }

@@ -64,12 +64,8 @@ namespace DominoSmash.Tests
             Assert.IsTrue(app.Meta.Progression.IsUnlocked(firstId), "The first level must be unlocked on a fresh save");
 
             app.PlayCampaignLevel(firstId);
-            // A fresh level waits behind the level-start card (goals and boosters) until PLAY is pressed.
-            Assert.IsTrue(app.Play.AwaitingStart, "A fresh campaign level should wait for PLAY on the level-start card");
-            Assert.IsInstanceOf<LevelStartModal>(app.Ui.Router.TopModal, "The level-start card is not showing");
-            app.ConfirmLevelStart();
             Assert.IsFalse(app.Play.AwaitingStart);
-            Assert.IsNull(app.Ui.Router.TopModal, "PLAY did not close the level-start card");
+            Assert.IsNull(app.Ui.Router.TopModal, "Campaign play should open directly on the board");
             LevelSession session = app.Session;
             deadline = Time.realtimeSinceStartup + 30f;
             while (session.State != SessionState.Aiming && Time.realtimeSinceStartup < deadline)
@@ -85,7 +81,9 @@ namespace DominoSmash.Tests
             SolutionDefinition solution = session.Level.solution;
             Assert.IsTrue(solution != null && solution.hasSolution, "The shipped level has no recorded solution");
             session.Aim.Set(solution.yaw, solution.pitch, solution.power);
+            Assert.AreEqual(session.Level.ballLimit, session.ShotsAvailable);
             app.Fire();
+            Assert.IsFalse(session.Fire(), "A duplicate input must not consume another ball");
             Assert.AreEqual(1, session.ShotsUsed, "Fire() through the app flow did not fire the cannon");
 
             deadline = Time.realtimeSinceStartup + session.Level.objectives.maxSimulationTime + 20f;

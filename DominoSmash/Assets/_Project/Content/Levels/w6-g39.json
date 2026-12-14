@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w6-g39",
     "name": "Steamy Press",
     "world": 6,
     "index": 16,
     "mode": "classic",
     "difficulty": 3,
+    "ballLimit": 3,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 101,
     "theme": "factory",
     "hint": "The plate drives the piston.",
     "teaches": "Springs, conveyors and movers",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -449,6 +453,7 @@
         }
     ],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 2.813999891281128,
         "pitch": 6.857999801635742,
@@ -465,13 +470,13 @@
         "successRatio": 0.8159999847412109,
         "samples": 49,
         "wins": 40,
-        "meanSettleSeconds": 5.867000102996826,
+        "meanSettleSeconds": 3.83333420753479,
         "bodyCount": 13,
         "peakActiveBodies": 10,
-        "peakStepMs": 0.9100000262260437,
-        "notes": "stars 3, destruction 0.71, tolerance ±0.35°",
-        "validatorVersion": "1.4",
-        "contentHash": "2576aa526fbe7def",
-        "validatedAtUtc": "2026-12-13T08:37:28Z"
+        "peakStepMs": 0.33469998836517334,
+        "notes": "Two fresh scenes, 1 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "de30b78722f3152b",
+        "validatedAtUtc": "2026-12-13T16:22:11Z"
     }
 }

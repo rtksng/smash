@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w3-g02",
     "name": "Breezy Sundial",
     "world": 3,
     "index": 10,
     "mode": "classic",
     "difficulty": 2,
+    "ballLimit": 3,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 44,
     "theme": "garden",
     "hint": "The plate releases the pendulum.",
     "teaches": "Pendulums, pressure plates and gears",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -278,6 +282,7 @@
         }
     ],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 11.0,
         "pitch": 3.200000047683716,
@@ -294,13 +299,13 @@
         "successRatio": 0.8370000123977661,
         "samples": 49,
         "wins": 41,
-        "meanSettleSeconds": 6.2170000076293945,
+        "meanSettleSeconds": 3.9833362102508545,
         "bodyCount": 7,
         "peakActiveBodies": 8,
-        "peakStepMs": 1.468999981880188,
-        "notes": "stars 1, destruction 0.33, tolerance ±0.50°",
-        "validatorVersion": "1.4",
-        "contentHash": "81ee5c03df6b9fa8",
-        "validatedAtUtc": "2026-12-13T08:26:59Z"
+        "peakStepMs": 0.5611000061035156,
+        "notes": "Two fresh scenes, 1 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "b37cd62fc56c8d39",
+        "validatedAtUtc": "2026-12-13T16:22:05Z"
     }
 }

@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w4-g28",
     "name": "Craggy Bluff",
     "world": 4,
     "index": 17,
     "mode": "classic",
     "difficulty": 4,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 68,
     "theme": "canyon",
     "hint": "Roll it down the slope.",
     "teaches": "Ramps, boulders and bridges",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -324,6 +328,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": -13.152999877929688,
         "pitch": 9.543000221252441,
@@ -340,13 +345,13 @@
         "successRatio": 0.34700000286102295,
         "samples": 49,
         "wins": 17,
-        "meanSettleSeconds": 5.316999912261963,
+        "meanSettleSeconds": 4.9666829109191895,
         "bodyCount": 10,
         "peakActiveBodies": 27,
-        "peakStepMs": 1.190000057220459,
-        "notes": "stars 3, destruction 0.80, tolerance ±0.30°",
-        "validatorVersion": "1.4",
-        "contentHash": "ebc55ce3548b587d",
-        "validatedAtUtc": "2026-12-13T08:32:19Z"
+        "peakStepMs": 0.689300000667572,
+        "notes": "Two fresh scenes, 3 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "34c3ae6175a75c96",
+        "validatedAtUtc": "2026-12-13T16:22:07Z"
     }
 }

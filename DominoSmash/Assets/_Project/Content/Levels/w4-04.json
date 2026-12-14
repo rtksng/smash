@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w4-04",
     "name": "Log Roll",
     "world": 4,
     "index": 4,
     "mode": "classic",
     "difficulty": 3,
+    "ballLimit": 3,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 55,
     "theme": "canyon",
     "hint": "Start the log rolling down the slope.",
     "teaches": "Round things roll",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -274,6 +278,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 0.0,
         "pitch": 11.770999908447266,
@@ -290,13 +295,13 @@
         "successRatio": 1.0,
         "samples": 49,
         "wins": 49,
-        "meanSettleSeconds": 5.732999801635742,
+        "meanSettleSeconds": 4.516676902770996,
         "bodyCount": 8,
         "peakActiveBodies": 22,
-        "peakStepMs": 3.7209999561309814,
-        "notes": "stars 3, destruction 1.00, tolerance ±0.70°",
-        "validatorVersion": "1.4",
-        "contentHash": "b419eace454e6c3a",
-        "validatedAtUtc": "2026-12-13T08:21:22Z"
+        "peakStepMs": 1.131100058555603,
+        "notes": "Two fresh scenes, 3 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "98fac3b22e7bf685",
+        "validatedAtUtc": "2026-12-13T16:22:06Z"
     }
 }

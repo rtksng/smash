@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w6-03",
     "name": "Piston",
     "world": 6,
     "index": 3,
     "mode": "classic",
     "difficulty": 3,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 88,
     "theme": "factory",
     "hint": "The button drives the ram into the dominoes.",
     "teaches": "Buttons can drive pistons",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -455,6 +459,7 @@
         }
     ],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 0.0,
         "pitch": 5.882999897003174,
@@ -471,13 +476,13 @@
         "successRatio": 1.0,
         "samples": 49,
         "wins": 49,
-        "meanSettleSeconds": 6.949999809265137,
+        "meanSettleSeconds": 4.250006675720215,
         "bodyCount": 13,
         "peakActiveBodies": 12,
-        "peakStepMs": 1.3860000371932983,
-        "notes": "stars 3, destruction 0.83, tolerance ±0.70°",
-        "validatorVersion": "1.4",
-        "contentHash": "05312e55a7b27397",
-        "validatedAtUtc": "2026-12-13T08:21:49Z"
+        "peakStepMs": 0.33070001006126404,
+        "notes": "Two fresh scenes, 1 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "9b767a83453c5716",
+        "validatedAtUtc": "2026-12-13T16:22:10Z"
     }
 }

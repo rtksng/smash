@@ -144,7 +144,7 @@ namespace DominoSmash.Tests
             _host = new GameObject("Game session under test");
             LevelSession session = _host.AddComponent<LevelSession>();
             session.Initialize(new GameplayDependencies { Meshes = _meshes, Decorations = false });
-            session.AimLocked = true;
+            session.AimLocked = false;
             bool resolved = false;
             ulong resolvedHash = 0;
             session.StateChanged += state =>
@@ -172,7 +172,7 @@ namespace DominoSmash.Tests
                     yield return null;
                     AimExactly(session.Aim, level.cannon, level.solution);
                     resolved = false;
-                    if (!session.Fire())
+                    if (!session.PlayRecording())
                     {
                         failures.Add(label + ": the cannon did not fire (state " + session.State + ")");
                         continue;

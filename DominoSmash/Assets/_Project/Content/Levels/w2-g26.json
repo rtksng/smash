@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w2-g26",
     "name": "Icy Crevasse",
     "world": 2,
     "index": 8,
     "mode": "classic",
     "difficulty": 1,
+    "ballLimit": 4,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 25,
     "theme": "glacier",
     "hint": "Glass barely slows the ball down.",
     "teaches": "Ice slides and glass panes",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -343,6 +347,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 3.0850000381469727,
         "pitch": 5.946000099182129,
@@ -359,13 +364,13 @@
         "successRatio": 1.0,
         "samples": 49,
         "wins": 49,
-        "meanSettleSeconds": 5.482999801635742,
+        "meanSettleSeconds": 3.416663408279419,
         "bodyCount": 11,
         "peakActiveBodies": 48,
-        "peakStepMs": 2.1730000972747803,
-        "notes": "stars 3, destruction 0.89, tolerance ±0.70°",
-        "validatorVersion": "1.4",
-        "contentHash": "89572817bcb34305",
-        "validatedAtUtc": "2026-12-13T08:26:15Z"
+        "peakStepMs": 0.6715999841690063,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "e631e4d9ddaa7841",
+        "validatedAtUtc": "2026-12-13T16:22:03Z"
     }
 }

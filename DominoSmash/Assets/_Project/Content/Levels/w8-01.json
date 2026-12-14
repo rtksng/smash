@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w8-01",
     "name": "Confetti",
     "world": 8,
     "index": 1,
     "mode": "classic",
     "difficulty": 2,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 120,
     "theme": "festival",
     "hint": "Hit the pink crate and stand back.",
     "teaches": "Pop crates explode",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -284,6 +288,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 0.0,
         "pitch": 5.769000053405762,
@@ -300,13 +305,13 @@
         "successRatio": 1.0,
         "samples": 49,
         "wins": 49,
-        "meanSettleSeconds": 5.2829999923706055,
+        "meanSettleSeconds": 2.683330774307251,
         "bodyCount": 8,
         "peakActiveBodies": 41,
-        "peakStepMs": 4.1579999923706055,
-        "notes": "stars 3, destruction 1.00, tolerance ±0.70°",
-        "validatorVersion": "1.4",
-        "contentHash": "49ebeb7eca4a1654",
-        "validatedAtUtc": "2026-12-13T08:22:07Z"
+        "peakStepMs": 1.9874999523162842,
+        "notes": "Two fresh scenes, 5 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "28e643af690ca6f2",
+        "validatedAtUtc": "2026-12-13T16:22:13Z"
     }
 }

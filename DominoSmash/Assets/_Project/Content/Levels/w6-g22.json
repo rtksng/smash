@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w6-g22",
     "name": "Buzzing Foundry",
     "world": 6,
     "index": 11,
     "mode": "classic",
     "difficulty": 1,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 96,
     "theme": "factory",
     "hint": "Knock out the base and let the top fall.",
     "teaches": "Springs, conveyors and movers",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -493,6 +497,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 5.573999881744385,
         "pitch": 9.710000038146973,
@@ -509,13 +514,13 @@
         "successRatio": 0.9800000190734863,
         "samples": 49,
         "wins": 48,
-        "meanSettleSeconds": 5.882999897003174,
+        "meanSettleSeconds": 3.1333303451538086,
         "bodyCount": 17,
         "peakActiveBodies": 33,
-        "peakStepMs": 1.4800000190734863,
-        "notes": "stars 3, destruction 0.93, tolerance ±0.70°",
-        "validatorVersion": "1.4",
-        "contentHash": "9103bb825c4e3213",
-        "validatedAtUtc": "2026-12-13T08:36:27Z"
+        "peakStepMs": 0.4952999949455261,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "946b31f45dd71042",
+        "validatedAtUtc": "2026-12-13T16:22:10Z"
     }
 }

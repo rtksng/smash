@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w5-g26",
     "name": "Drifting Crane",
     "world": 5,
     "index": 10,
     "mode": "classic",
     "difficulty": 2,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 78,
     "theme": "harbor",
     "hint": "Fly through every rope in one arc.",
     "teaches": "Ropes and hanging weights",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -514,6 +518,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 0.27799999713897705,
         "pitch": 25.645000457763672,
@@ -530,13 +535,13 @@
         "successRatio": 0.8569999933242798,
         "samples": 49,
         "wins": 42,
-        "meanSettleSeconds": 4.9670000076293945,
+        "meanSettleSeconds": 4.9666829109191895,
         "bodyCount": 16,
         "peakActiveBodies": 8,
-        "peakStepMs": 0.8519999980926514,
-        "notes": "stars 1, destruction 0.25, tolerance ±0.50°",
-        "validatorVersion": "1.4",
-        "contentHash": "17a879b0a2d1b151",
-        "validatedAtUtc": "2026-12-13T08:34:29Z"
+        "peakStepMs": 0.6931999921798706,
+        "notes": "Two fresh scenes, 1 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "fbbd6a510cba2cfb",
+        "validatedAtUtc": "2026-12-13T16:22:09Z"
     }
 }

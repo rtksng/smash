@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w6-g20",
     "name": "Pressed Lever",
     "world": 6,
     "index": 15,
     "mode": "classic",
     "difficulty": 3,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 100,
     "theme": "factory",
     "hint": "The plate drives the piston.",
     "teaches": "Springs, conveyors and movers",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -499,6 +503,7 @@
         }
     ],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 10.208000183105469,
         "pitch": 5.328000068664551,
@@ -515,13 +520,13 @@
         "successRatio": 0.8569999933242798,
         "samples": 49,
         "wins": 42,
-        "meanSettleSeconds": 5.349999904632568,
+        "meanSettleSeconds": 4.516676902770996,
         "bodyCount": 15,
         "peakActiveBodies": 10,
-        "peakStepMs": 1.0520000457763672,
-        "notes": "stars 3, destruction 0.44, tolerance ±0.35°",
-        "validatorVersion": "1.4",
-        "contentHash": "990926bda679fb39",
-        "validatedAtUtc": "2026-12-13T08:36:18Z"
+        "peakStepMs": 0.302700012922287,
+        "notes": "Two fresh scenes, 1 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "b564b93a02053de5",
+        "validatedAtUtc": "2026-12-13T16:22:11Z"
     }
 }

@@ -26,10 +26,10 @@ namespace DominoSmash.Gameplay
         public const float AimCannonHeight = 0.21f;
 
         /// <summary>Viewport height the targets' centre is brought to while aiming, as far as the allowed camera heights reach.</summary>
-        private const float AimTargetsHeight = 0.5f;
+        private const float AimTargetsHeight = 0.55f;
 
         /// <summary>Camera-to-cannon distance while aiming (times the level's zoom): the cannon reads clearly and leaves the field open.</summary>
-        private const float AimCannonDistance = 8.5f;
+        private const float AimCannonDistance = 8.8f;
 
         /// <summary>Range of the camera's elevation above the cannon while aiming, in degrees.</summary>
         private const float AimMinElevation = 16f;
@@ -147,8 +147,9 @@ namespace DominoSmash.Gameplay
                 }
                 case CameraMode.Aim:
                 {
-                    float follow = _aim != null ? _aim.Yaw * 0.25f : 0f;
-                    AimFraming(cannon, targets, flatYaw + follow, fov, cam.distanceScale, out position, out lookAt);
+                    Bounds structure = _built.ContentBounds;
+                    fov = Mathf.Clamp(46f / Mathf.Max(Camera.aspect * 2f, 0.7f), 39f, 59f);
+                    AimFraming(cannon, structure, YawTowards(cannon, structure.center), fov, cam.distanceScale, out position, out lookAt);
                     break;
                 }
                 case CameraMode.Action:

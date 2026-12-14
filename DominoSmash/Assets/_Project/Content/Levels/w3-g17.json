@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w3-g17",
     "name": "Swinging Arbor",
     "world": 3,
     "index": 12,
     "mode": "classic",
     "difficulty": 3,
+    "ballLimit": 3,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 46,
     "theme": "garden",
     "hint": "Hit the hanging ball and let it swing.",
     "teaches": "Pendulums, pressure plates and gears",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -315,6 +319,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 4.308000087738037,
         "pitch": 7.682000160217285,
@@ -331,13 +336,13 @@
         "successRatio": 0.878000020980835,
         "samples": 49,
         "wins": 43,
-        "meanSettleSeconds": 21.533000946044922,
+        "meanSettleSeconds": 21.53316879272461,
         "bodyCount": 9,
         "peakActiveBodies": 10,
-        "peakStepMs": 0.9129999876022339,
-        "notes": "stars 3, destruction 0.40, tolerance ±0.35°",
-        "validatorVersion": "1.4",
-        "contentHash": "2c280ad4fd4ad56e",
-        "validatedAtUtc": "2026-12-13T08:28:29Z"
+        "peakStepMs": 0.5866000056266785,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "4b0ca0b5937415a4",
+        "validatedAtUtc": "2026-12-13T16:22:05Z"
     }
 }

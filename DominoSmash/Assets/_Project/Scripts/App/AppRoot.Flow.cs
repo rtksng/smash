@@ -66,6 +66,9 @@ namespace DominoSmash.App
 
         public void ExitToHome()
         {
+            if (!_inBackdrop && _session.IsPlaying && _play.Mode == PlayModes.Campaign)
+                _analytics.Track(new AnalyticsEvent("level_abandoned").Add("level_id", _play.LevelId)
+                    .Add("shots", _session.ShotsUsed).Add("attempt", _play.Attempt));
             CancelPendingResult();
             _ui.Router.CloseAllModals();
             _time.SetPaused(false);
@@ -200,6 +203,8 @@ namespace DominoSmash.App
         public void RetryLevel()
         {
             if (_play.Level == null || _play.Mode == PlayModes.Endless) return;
+            _analytics.Track(new AnalyticsEvent("level_restart").Add("level_id", _play.LevelId)
+                .Add("shots", _session.ShotsUsed).Add("attempt", _play.Attempt));
             _meta.NoteRestart();
             if (_play.Mode == PlayModes.Campaign) _meta.Progression.RecordAttemptStarted(_play.LevelId);
             RestartAttempt();
@@ -253,9 +258,8 @@ namespace DominoSmash.App
             _play.LastBonusCoins = 0;
             _play.LastEndlessGain = 0;
             _play.LastReward = default;
-            // A fresh campaign or daily level waits behind the level-start card (goals and boosters) until PLAY.
-            // Endless runs keep their pace, and editor/QA launches (Custom) start straight away.
-            bool card = _play.Mode == PlayModes.Campaign || _play.Mode == PlayModes.Daily;
+            // Only daily rules need a separate briefing. Campaign goals stay on the HUD.
+            bool card = _play.Mode == PlayModes.Daily;
             _play.AwaitingStart = card;
             _session.HoldIntro = card;
             _session.AimLocked = card;
@@ -463,6 +467,9 @@ namespace DominoSmash.App
             }
 
             _play.FailStreak = result.Victory ? 0 : _play.FailStreak + 1;
+            _analytics.Track(new AnalyticsEvent("attempt_summary").Add("level_id", e.Level.id)
+                .Add("shots", e.ShotsUsed).Add("allowance", _session.ShotsAvailable)
+                .Add("attempt", _play.Attempt).Add("hint", _play.HintUsed ? 1 : 0));
             _analytics.LevelEnd(e.Level.id, _play.Mode, result.Victory, result.Stars, result.Destruction, result.Duration, result.Reason.ToString(), _play.Attempt);
             _meta.SaveSystem.MarkDirty();
             _resultPending = true;

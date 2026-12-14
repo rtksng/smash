@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w2-g07",
     "name": "Pale Ridge",
     "world": 2,
     "index": 11,
     "mode": "classic",
     "difficulty": 2,
+    "ballLimit": 4,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 28,
     "theme": "glacier",
     "hint": "Slide the ice block down its lane.",
     "teaches": "Ice slides and glass panes",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -199,6 +203,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": -14.817000389099121,
         "pitch": 4.22599983215332,
@@ -215,13 +220,13 @@
         "successRatio": 0.9800000190734863,
         "samples": 49,
         "wins": 48,
-        "meanSettleSeconds": 5.433000087738037,
+        "meanSettleSeconds": 3.4333300590515137,
         "bodyCount": 5,
         "peakActiveBodies": 15,
-        "peakStepMs": 2.4800000190734863,
-        "notes": "stars 3, destruction 1.00, tolerance ±0.50°",
-        "validatorVersion": "1.4",
-        "contentHash": "caa06fbf1a296e18",
-        "validatedAtUtc": "2026-12-13T08:25:11Z"
+        "peakStepMs": 0.39730000495910645,
+        "notes": "Two fresh scenes, 1 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "32425004a20b46cb",
+        "validatedAtUtc": "2026-12-13T16:22:03Z"
     }
 }

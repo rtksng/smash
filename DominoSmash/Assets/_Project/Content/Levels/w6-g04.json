@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w6-g04",
     "name": "Geared Assembly",
     "world": 6,
     "index": 5,
     "mode": "classic",
     "difficulty": 1,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 90,
     "theme": "factory",
     "hint": "The plate fires the spring.",
     "teaches": "Springs, conveyors and movers",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -374,6 +378,7 @@
         }
     ],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 4.47599983215332,
         "pitch": 6.427000045776367,
@@ -390,13 +395,13 @@
         "successRatio": 1.0,
         "samples": 49,
         "wins": 49,
-        "meanSettleSeconds": 6.382999897003174,
+        "meanSettleSeconds": 4.550010681152344,
         "bodyCount": 11,
         "peakActiveBodies": 13,
-        "peakStepMs": 1.6380000114440918,
-        "notes": "stars 3, destruction 0.60, tolerance ±0.70°",
-        "validatorVersion": "1.4",
-        "contentHash": "cdb6c2fb4d3e245e",
-        "validatedAtUtc": "2026-12-13T08:35:23Z"
+        "peakStepMs": 0.4641000032424927,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "3a60def597017e21",
+        "validatedAtUtc": "2026-12-13T16:22:10Z"
     }
 }

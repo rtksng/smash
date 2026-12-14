@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w5-g33",
     "name": "Coiled Lighthouse",
     "world": 5,
     "index": 13,
     "mode": "classic",
     "difficulty": 3,
+    "ballLimit": 3,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 81,
     "theme": "harbor",
     "hint": "Swing the weight into the shelf.",
     "teaches": "Ropes and hanging weights",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -408,6 +412,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": -6.265999794006348,
         "pitch": 14.664999961853027,
@@ -424,13 +429,13 @@
         "successRatio": 0.6330000162124634,
         "samples": 49,
         "wins": 31,
-        "meanSettleSeconds": 5.599999904632568,
+        "meanSettleSeconds": 5.800027370452881,
         "bodyCount": 12,
         "peakActiveBodies": 16,
-        "peakStepMs": 1.8079999685287476,
-        "notes": "stars 2, destruction 0.75, tolerance ±0.47°",
-        "validatorVersion": "1.4",
-        "contentHash": "c41c73937cea1553",
-        "validatedAtUtc": "2026-12-13T08:34:47Z"
+        "peakStepMs": 0.6208999752998352,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "9a7397b987463c83",
+        "validatedAtUtc": "2026-12-13T16:22:09Z"
     }
 }

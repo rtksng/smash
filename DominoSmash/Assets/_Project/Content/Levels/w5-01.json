@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w5-01",
     "name": "Cut Loose",
     "world": 5,
     "index": 1,
     "mode": "classic",
     "difficulty": 2,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 69,
     "theme": "harbor",
     "hint": "Fly through the rope, not the weight.",
     "teaches": "The ball cuts ropes",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -333,6 +337,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 0.0,
         "pitch": 20.81100082397461,
@@ -349,13 +354,13 @@
         "successRatio": 1.0,
         "samples": 49,
         "wins": 49,
-        "meanSettleSeconds": 5.099999904632568,
+        "meanSettleSeconds": 3.2499969005584717,
         "bodyCount": 9,
         "peakActiveBodies": 8,
-        "peakStepMs": 1.1430000066757202,
-        "notes": "stars 3, destruction 1.00, tolerance ±0.70°",
-        "validatorVersion": "1.4",
-        "contentHash": "2b106feb50ba5ad3",
-        "validatedAtUtc": "2026-12-13T08:21:26Z"
+        "peakStepMs": 0.6190999746322632,
+        "notes": "Two fresh scenes, 1 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "8f5f9cbbced0e0ea",
+        "validatedAtUtc": "2026-12-13T16:22:08Z"
     }
 }

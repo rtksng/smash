@@ -50,8 +50,8 @@ namespace DominoSmash.UI
                 goals.Add(new Goal
                 {
                     Kind = GoalKind.Targets,
-                    Icon = "icon_crystal",
-                    Text = targets == 1 ? "Smash the crystal" : "Smash all " + targets + " crystals",
+                    Icon = o.toppleBlocks ? "icon_domino" : "icon_crystal",
+                    Text = o.toppleBlocks ? (targets == 1 ? "Knock down the block" : "Knock down all " + targets + " blocks") : targets == 1 ? "Smash the crystal" : "Smash all " + targets + " crystals",
                     Current = context != null ? context.TargetsCleared : 0,
                     Total = targets
                 });
@@ -293,6 +293,7 @@ namespace DominoSmash.UI
         private readonly List<DsButton> _boosterButtons = new List<DsButton>();
         private readonly List<string> _boosterIds = new List<string>();
         private VisualElement _shotsBox;
+        private Label _ballCount;
         private readonly List<VisualElement> _shotPips = new List<VisualElement>();
         private VisualElement _statusPill;
         private Label _status;
@@ -373,6 +374,7 @@ namespace DominoSmash.UI
             _status = UiKit.Text("", "hud__status-text", _statusPill);
             _statusPill.style.opacity = 0f;
             _shotsBox = UiKit.El("hud__shots", centre);
+            _ballCount = UiKit.Text("", "goal__count t-num", _shotsBox);
 
             var right = UiKit.El("hud__right", _bottom);
             _powerBox = UiKit.El("hud__power", right);
@@ -440,6 +442,7 @@ namespace DominoSmash.UI
             _subs.Add(App.Bus.Subscribe<InventoryChanged>(e => RefreshBoosters()));
             _subs.Add(App.Bus.Subscribe<SessionStateChanged>(e => OnState(e.Current)));
             _subs.Add(App.Bus.Subscribe<ShotFiredEvent>(e => RefreshShots()));
+            if (App.Session != null) App.Session.TargetRejected += OnRejected;
             Refresh();
             if (App.Play.AwaitingStart) Router.Show<LevelStartModal>();
         }
@@ -453,6 +456,7 @@ namespace DominoSmash.UI
 
         protected override void OnHide()
         {
+            if (App.Session != null) App.Session.TargetRejected -= OnRejected;
             _subs?.Dispose();
             _coach.Hide();
             _cancelRing.style.display = DisplayStyle.None;
@@ -464,7 +468,8 @@ namespace DominoSmash.UI
         {
             PlayContext play = App.Play;
             LevelDefinition level = play.Level;
-            _levelLabel.text = play.Title;
+            _levelLabel.text = level != null && level.campaignNumber > 0 && (play.Mode == PlayModes.Campaign || play.Mode == PlayModes.Custom)
+                ? "Level " + level.campaignNumber + "  /  " + level.DifficultyName : play.Title;
             _levelName.text = play.Mode == PlayModes.Daily ? ChallengeText.Describe(play.Modifier) : level != null ? level.name : "";
             UiKit.SetVisible(_levelName, _levelName.text.Length > 0);
 
@@ -527,7 +532,7 @@ namespace DominoSmash.UI
             {
                 tutorial.protectShown = true;
                 App.Meta.SaveSystem.MarkDirty();
-                ShowCoach("Smash the crystals, but keep the blue vases safe!", 0, 4.5f);
+                ShowCoach("Keep the blue vases safe!", 0, 4.5f);
                 return;
             }
 
@@ -536,10 +541,7 @@ namespace DominoSmash.UI
 
         private string AimLessonText()
         {
-            if (App.Meta.Data.settings.fireWithButton) return "Drag anywhere to aim the cannon";
-            return App.Meta.Data.tutorial.aimShown
-                ? "New: hold your aim still, then lift your finger to fire"
-                : "Drag anywhere to aim, hold still, then lift your finger to fire";
+            return App.Meta.Data.settings.fireWithButton ? "Tap a block, then FIRE" : "Tap a block to shoot";
         }
 
         private void ShowCoach(string text, int gesture, float seconds)
@@ -595,12 +597,15 @@ namespace DominoSmash.UI
             UiKit.SetVisible(_boosterBar, App.Play.Mode != PlayModes.Daily);
         }
 
+        private void OnRejected(string message) => FlashStatus(message, Palette.Hex("#FFE27A"), 1.2f);
+
         private void RefreshShots()
         {
             LevelSession session = App.Session;
             int total = session != null ? session.ShotsAvailable : 1;
             int used = session != null ? session.ShotsUsed : 0;
-            while (_shotPips.Count < total)
+            _ballCount.text = (total - used) + " ";
+            while (_shotPips.Count < Mathf.Min(5, total))
             {
                 var pip = new IconView("icon_heavy_ball");
                 pip.AddToClassList("hud__pip");
@@ -610,11 +615,11 @@ namespace DominoSmash.UI
 
             for (int i = 0; i < _shotPips.Count; i++)
             {
-                UiKit.SetVisible(_shotPips[i], i < total);
+                UiKit.SetVisible(_shotPips[i], i < (total > 5 ? 1 : total));
                 _shotPips[i].style.opacity = i < total - used ? 1f : 0.28f;
             }
 
-            UiKit.SetVisible(_shotsBox, total > 1);
+            UiKit.SetVisible(_shotsBox, true);
         }
 
         private void OnState(SessionState state)
@@ -1035,8 +1040,8 @@ namespace DominoSmash.UI
             UiKit.SetVisible(_tipBox, tip);
             if (tip) _tip.text = level.hint;
             _controls.text = App.Meta.Data.settings.fireWithButton
-                ? "Drag anywhere to aim, then tap FIRE."
-                : "Drag anywhere to aim. Hold still and lift your finger to fire. To cancel, drag back into the circle where you started and let go.";
+                ? "Tap a block, then tap FIRE."
+                : "Tap a block to shoot. For a precise shot, drag to aim, hold still and release. A blocked tap costs no ball.";
             if (!App.Meta.Data.tutorial.infoShown)
             {
                 App.Meta.Data.tutorial.infoShown = true;

@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w3-g10",
     "name": "Blooming Lawn",
     "world": 3,
     "index": 11,
     "mode": "classic",
     "difficulty": 2,
+    "ballLimit": 3,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 45,
     "theme": "garden",
     "hint": "One arc can pass through every crystal.",
     "teaches": "Pendulums, pressure plates and gears",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -280,6 +284,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": -1.1260000467300415,
         "pitch": 5.815000057220459,
@@ -296,13 +301,13 @@
         "successRatio": 0.8370000123977661,
         "samples": 49,
         "wins": 41,
-        "meanSettleSeconds": 5.949999809265137,
+        "meanSettleSeconds": 3.0166637897491455,
         "bodyCount": 8,
         "peakActiveBodies": 21,
-        "peakStepMs": 1.003000020980835,
-        "notes": "stars 3, destruction 0.75, tolerance ±0.47°",
-        "validatorVersion": "1.4",
-        "contentHash": "5a1f01d736aa3576",
-        "validatedAtUtc": "2026-12-13T08:27:56Z"
+        "peakStepMs": 0.48240000009536743,
+        "notes": "Two fresh scenes, 3 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "e8de0e804403f379",
+        "validatedAtUtc": "2026-12-13T16:22:05Z"
     }
 }

@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w7-g33",
     "name": "Orbital Prototype",
     "world": 7,
     "index": 15,
     "mode": "classic",
     "difficulty": 3,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 117,
     "theme": "lab",
     "hint": "Switch the gravity field on.",
     "teaches": "Magnets and gravity fields",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -364,6 +368,7 @@
         }
     ],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 5.5,
         "pitch": 3.0,
@@ -380,13 +385,13 @@
         "successRatio": 0.8159999847412109,
         "samples": 49,
         "wins": 40,
-        "meanSettleSeconds": 5.583000183105469,
+        "meanSettleSeconds": 3.1499969959259033,
         "bodyCount": 10,
         "peakActiveBodies": 14,
-        "peakStepMs": 1.878000020980835,
-        "notes": "stars 3, destruction 0.50, tolerance ±0.30°",
-        "validatorVersion": "1.4",
-        "contentHash": "ea391ef75262c932",
-        "validatedAtUtc": "2026-12-13T08:39:44Z"
+        "peakStepMs": 0.45660001039505005,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "e7ad58518f59e265",
+        "validatedAtUtc": "2026-12-13T16:22:12Z"
     }
 }

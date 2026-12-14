@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w7-g31",
     "name": "Quantum Reactor",
     "world": 7,
     "index": 7,
     "mode": "classic",
     "difficulty": 1,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 109,
     "theme": "lab",
     "hint": "The magnet pulls the iron blocks.",
     "teaches": "Magnets and gravity fields",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -409,6 +413,7 @@
         }
     ],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": -10.963000297546387,
         "pitch": 6.945000171661377,
@@ -425,13 +430,13 @@
         "successRatio": 1.0,
         "samples": 49,
         "wins": 49,
-        "meanSettleSeconds": 6.0329999923706055,
+        "meanSettleSeconds": 6.0333638191223145,
         "bodyCount": 12,
         "peakActiveBodies": 18,
-        "peakStepMs": 1.0440000295639038,
-        "notes": "stars 3, destruction 0.67, tolerance ±0.70°",
-        "validatorVersion": "1.4",
-        "contentHash": "19caff19285c5740",
-        "validatedAtUtc": "2026-12-13T08:39:39Z"
+        "peakStepMs": 0.3677999973297119,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "6b1103ff651838d0",
+        "validatedAtUtc": "2026-12-13T16:22:11Z"
     }
 }

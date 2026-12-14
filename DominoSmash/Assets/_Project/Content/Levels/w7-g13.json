@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w7-g13",
     "name": "Weightless Orbit",
     "world": 7,
     "index": 11,
     "mode": "classic",
     "difficulty": 1,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 113,
     "theme": "lab",
     "hint": "Switch the gravity field on.",
     "teaches": "Magnets and gravity fields",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -470,6 +474,7 @@
         }
     ],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 9.338000297546387,
         "pitch": 6.000999927520752,
@@ -486,13 +491,13 @@
         "successRatio": 1.0,
         "samples": 49,
         "wins": 49,
-        "meanSettleSeconds": 5.099999904632568,
+        "meanSettleSeconds": 3.566663980484009,
         "bodyCount": 14,
         "peakActiveBodies": 14,
-        "peakStepMs": 1.6660000085830688,
-        "notes": "stars 1, destruction 0.33, tolerance ±0.70°",
-        "validatorVersion": "1.4",
-        "contentHash": "45fa62260ec187e4",
-        "validatedAtUtc": "2026-12-13T08:38:17Z"
+        "peakStepMs": 0.7915999889373779,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "25faa6de5926f65d",
+        "validatedAtUtc": "2026-12-13T16:22:12Z"
     }
 }

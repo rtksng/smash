@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w2-g38",
     "name": "Icy Summit",
     "world": 2,
     "index": 7,
     "mode": "classic",
     "difficulty": 1,
+    "ballLimit": 4,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 24,
     "theme": "glacier",
     "hint": "Slide the ice block down its lane.",
     "teaches": "Ice slides and glass panes",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -199,6 +203,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 5.752999782562256,
         "pitch": 4.685999870300293,
@@ -215,13 +220,13 @@
         "successRatio": 1.0,
         "samples": 49,
         "wins": 49,
-        "meanSettleSeconds": 4.800000190734863,
+        "meanSettleSeconds": 2.6666641235351563,
         "bodyCount": 5,
         "peakActiveBodies": 20,
-        "peakStepMs": 1.00600004196167,
-        "notes": "stars 3, destruction 1.00, tolerance ±0.70°",
-        "validatorVersion": "1.4",
-        "contentHash": "ccf640d5373e3437",
-        "validatedAtUtc": "2026-12-13T08:26:47Z"
+        "peakStepMs": 0.5113000273704529,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "cf9ce29fe69f0025",
+        "validatedAtUtc": "2026-12-13T16:22:03Z"
     }
 }

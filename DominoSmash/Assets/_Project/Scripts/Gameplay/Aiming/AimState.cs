@@ -51,6 +51,34 @@ namespace DominoSmash.Gameplay
             return Quaternion.Euler(-pitch, cannon.baseYaw + yaw, 0f) * Vector3.forward;
         }
 
+        // Solve at the moving muzzle, using the fixed step's semi-implicit gravity drop.
+        // Bisection on the ascending (low-angle) branch avoids a second, high lob.
+        public static bool TryAim(LevelDefinition level, ProjectileDef ball, Vector3 point, out float yaw, out float pitch)
+        {
+            CannonDefinition c = level.cannon;
+            Vector3 d = point - c.position - Vector3.up * CannonRig.PivotHeight;
+            yaw = Mathf.DeltaAngle(c.baseYaw, Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg);
+            pitch = 0;
+            float distance = new Vector2(d.x, d.z).magnitude;
+            if (distance <= CannonRig.BarrelLength || yaw < c.minYaw || yaw > c.maxYaw) return false;
+            float lo = c.minPitch, hi = Mathf.Min(50f, c.maxPitch);
+            float speed = c.speed * ball.SpeedScale;
+            float Height(float degrees)
+            {
+                float a = degrees * Mathf.Deg2Rad;
+                float t = (distance / Mathf.Cos(a) - CannonRig.BarrelLength) / speed;
+                return distance * Mathf.Tan(a) + level.gravity * 0.5f * t * (t + Physics.PhysicsSetup.FixedDeltaTime);
+            }
+            if (Height(lo) > d.y || Height(hi) < d.y) return false;
+            for (int i = 0; i < 20; i++)
+            {
+                pitch = (lo + hi) * 0.5f;
+                if (Height(pitch) < d.y) lo = pitch;
+                else hi = pitch;
+            }
+            return true;
+        }
+
         public Vector3 Direction()
         {
             return _cannon == null ? Vector3.forward : Direction(_cannon, Yaw, Pitch);

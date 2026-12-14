@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w3-03",
     "name": "Clockwork",
     "world": 3,
     "index": 3,
     "mode": "classic",
     "difficulty": 3,
+    "ballLimit": 3,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 37,
     "theme": "garden",
     "hint": "Wake the big gear and let its arm sweep.",
     "teaches": "Plates can start motors",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -340,6 +344,7 @@
         }
     ],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 0.0,
         "pitch": -3.799999952316284,
@@ -356,13 +361,13 @@
         "successRatio": 0.75,
         "samples": 28,
         "wins": 21,
-        "meanSettleSeconds": 5.199999809265137,
+        "meanSettleSeconds": 5.200019359588623,
         "bodyCount": 9,
         "peakActiveBodies": 15,
-        "peakStepMs": 1.0700000524520874,
-        "notes": "stars 3, destruction 1.00, tolerance ±0.30°",
-        "validatorVersion": "1.4",
-        "contentHash": "c9796a811d1d59e1",
-        "validatedAtUtc": "2026-12-13T08:20:59Z"
+        "peakStepMs": 0.571399986743927,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "cf2dea226c2e3082",
+        "validatedAtUtc": "2026-12-13T16:22:04Z"
     }
 }

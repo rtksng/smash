@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w3-g01",
     "name": "Mossy Meadow",
     "world": 3,
     "index": 16,
     "mode": "classic",
     "difficulty": 3,
+    "ballLimit": 3,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 50,
     "theme": "garden",
     "hint": "The plate starts the gear's motor.",
     "teaches": "Pendulums, pressure plates and gears",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -340,6 +344,7 @@
         }
     ],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 7.156000137329102,
         "pitch": 7.64300012588501,
@@ -356,13 +361,13 @@
         "successRatio": 0.5709999799728394,
         "samples": 49,
         "wins": 28,
-        "meanSettleSeconds": 5.683000087738037,
+        "meanSettleSeconds": 3.9833362102508545,
         "bodyCount": 9,
         "peakActiveBodies": 13,
-        "peakStepMs": 1.0750000476837158,
-        "notes": "stars 3, destruction 1.00, tolerance ±0.30°",
-        "validatorVersion": "1.4",
-        "contentHash": "b9a258137f0433d7",
-        "validatedAtUtc": "2026-12-13T08:26:51Z"
+        "peakStepMs": 0.31119999289512634,
+        "notes": "Two fresh scenes, 1 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "bb0a81b61d2ac5a5",
+        "validatedAtUtc": "2026-12-13T16:22:05Z"
     }
 }

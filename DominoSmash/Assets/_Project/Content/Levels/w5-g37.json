@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w5-g37",
     "name": "Anchored Cargo",
     "world": 5,
     "index": 8,
     "mode": "classic",
     "difficulty": 1,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 76,
     "theme": "harbor",
     "hint": "Knock out the base and let the top fall.",
     "teaches": "Ropes and hanging weights",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -518,6 +522,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 8.02299976348877,
         "pitch": 5.835999965667725,
@@ -534,13 +539,13 @@
         "successRatio": 1.0,
         "samples": 49,
         "wins": 49,
-        "meanSettleSeconds": 7.800000190734863,
+        "meanSettleSeconds": 4.3833417892456055,
         "bodyCount": 18,
         "peakActiveBodies": 31,
-        "peakStepMs": 1.8899999856948853,
-        "notes": "stars 3, destruction 0.73, tolerance ±0.70°",
-        "validatorVersion": "1.4",
-        "contentHash": "a4d2a81163e57d3e",
-        "validatedAtUtc": "2026-12-13T08:35:01Z"
+        "peakStepMs": 0.9803000092506409,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "50381129a4fa2c93",
+        "validatedAtUtc": "2026-12-13T16:22:08Z"
     }
 }

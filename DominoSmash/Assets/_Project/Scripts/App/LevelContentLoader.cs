@@ -27,6 +27,9 @@ namespace DominoSmash.App
         {
             Error = null;
             Progress = 0f;
+#if SMASH_PREVIEW
+            if (LoadFromDisk()) yield break;
+#endif
             AsyncOperationHandle<TextAsset> catalogHandle = default;
             bool started = true;
             try
@@ -119,7 +122,7 @@ namespace DominoSmash.App
             Progress = 1f;
         }
 
-#if UNITY_EDITOR
+#if UNITY_EDITOR || SMASH_PREVIEW
         private bool LoadFromDisk()
         {
             string folder = System.IO.Path.Combine(Application.dataPath, EditorContentFolder);
@@ -135,7 +138,7 @@ namespace DominoSmash.App
                     Repository.AddLevelJson(id, System.IO.File.ReadAllText(file));
                 }
 
-                Log.Warn("Content", "Addressables content unavailable (" + Error + "); loaded levels from disk (editor only).");
+                if (Error != null) Log.Warn("Content", "Addressables content unavailable (" + Error + "); loaded levels from disk.");
                 Error = null;
                 Finish(catalog);
                 return true;

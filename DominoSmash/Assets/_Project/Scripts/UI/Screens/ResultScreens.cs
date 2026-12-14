@@ -370,8 +370,10 @@ namespace DominoSmash.UI
             else
             {
                 _title.Set(remaining == 1 ? "title_so_close" : "title_not_quite");
-                _reasonIcon.Set("icon_crystal");
-                _reason.text = remaining == 1 ? "1 crystal is still standing" : remaining + " crystals are still standing";
+                bool blocks = App.Play.Level.objectives.toppleBlocks;
+                _reasonIcon.Set(blocks ? "icon_domino" : "icon_crystal");
+                string noun = blocks ? "block" : "crystal";
+                _reason.text = remaining == 1 ? "1 " + noun + " is still standing" : remaining + " " + noun + "s are still standing";
                 if (result.TimedOut) _detail.text = "The chain reaction ran out of time.";
             }
 

@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w7-01",
     "name": "Iron Pull",
     "world": 7,
     "index": 1,
     "mode": "classic",
     "difficulty": 3,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 103,
     "theme": "lab",
     "hint": "Hit the button: the magnet drags the iron blocks through the crystals.",
     "teaches": "Magnets pull iron",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -359,6 +363,7 @@
         }
     ],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 0.0,
         "pitch": 12.343000411987305,
@@ -375,13 +380,13 @@
         "successRatio": 1.0,
         "samples": 49,
         "wins": 49,
-        "meanSettleSeconds": 5.9670000076293945,
+        "meanSettleSeconds": 6.10003137588501,
         "bodyCount": 10,
         "peakActiveBodies": 16,
-        "peakStepMs": 1.690999984741211,
-        "notes": "stars 3, destruction 1.00, tolerance ±0.70°",
-        "validatorVersion": "1.4",
-        "contentHash": "4e004f536c7df405",
-        "validatedAtUtc": "2026-12-13T08:21:54Z"
+        "peakStepMs": 1.1222000122070313,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "89604c7456cdec08",
+        "validatedAtUtc": "2026-12-13T16:22:11Z"
     }
 }

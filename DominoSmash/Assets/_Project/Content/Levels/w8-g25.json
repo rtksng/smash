@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w8-g25",
     "name": "Jolly Jubilee",
     "world": 8,
     "index": 8,
     "mode": "classic",
     "difficulty": 1,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 127,
     "theme": "festival",
     "hint": "One pop clears the whole cluster.",
     "teaches": "Pop crates and grand finales",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -259,6 +263,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": -6.8460001945495605,
         "pitch": 4.951000213623047,
@@ -275,13 +280,13 @@
         "successRatio": 1.0,
         "samples": 49,
         "wins": 49,
-        "meanSettleSeconds": 5.099999904632568,
+        "meanSettleSeconds": 8.700031280517578,
         "bodyCount": 7,
         "peakActiveBodies": 30,
-        "peakStepMs": 2.3949999809265137,
-        "notes": "stars 3, destruction 1.00, tolerance ±0.70°",
-        "validatorVersion": "1.4",
-        "contentHash": "64c9b5afa68ae062",
-        "validatedAtUtc": "2026-12-13T08:41:18Z"
+        "peakStepMs": 0.713100016117096,
+        "notes": "Two fresh scenes, 4 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "753b0acf86259316",
+        "validatedAtUtc": "2026-12-13T16:22:13Z"
     }
 }

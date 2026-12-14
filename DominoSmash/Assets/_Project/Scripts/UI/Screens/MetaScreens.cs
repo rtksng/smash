@@ -46,7 +46,7 @@ namespace DominoSmash.UI
             Slab controls = Card("Controls");
             var fireRow = Row(controls, "glyph_hand", "Fire with", false);
             fireRow.AddToClassList("ds-setting--stacked");
-            _fireWith = new Segmented("Lift finger", "FIRE button");
+            _fireWith = new Segmented("Tap block", "FIRE button");
             fireRow.Add(_fireWith);
             _sensitivity = SliderRow(controls, "glyph_target", "Aim speed", 0.4f, 2f);
             _invert = ToggleRow(controls, null, "Invert up / down", false);

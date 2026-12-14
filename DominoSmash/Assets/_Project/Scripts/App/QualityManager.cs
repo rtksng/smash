@@ -95,7 +95,7 @@ namespace DominoSmash.App
         /// <summary>Feeds one frame. Only frames spent in active gameplay should be measured.</summary>
         public void Tick(float unscaledDeltaTime, bool measuring)
         {
-            if (!Adaptive || Tier == QualityTier.Low) return;
+            if (!Adaptive || (Tier == QualityTier.Low && _targetFps == 30)) return;
             // Hitches over half a second are loads or OS interruptions, not rendering cost.
             if (!measuring || unscaledDeltaTime <= 0f || unscaledDeltaTime > 0.5f) return;
             if (_cooldown > 0f)
@@ -115,6 +115,12 @@ namespace DominoSmash.App
             _slowWindows = 0;
             Downgrades++;
             _cooldown = 4f;
+            if (Tier == QualityTier.Low)
+            {
+                _targetFps = 30;
+                Application.targetFrameRate = 30;
+                return;
+            }
             Log.Info("Quality", "Measured " + fps.ToString("F1") + " fps against a " + _targetFps + " fps target; lowering quality from " + Tier + ".");
             Apply((QualityTier)((int)Tier - 1), false);
         }

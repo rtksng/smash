@@ -1,3 +1,5 @@
+> **Historical baseline.** See [Gameplay overhaul](GameplayOverhaul.md) for the current controls, levels, build status and test results.
+
 # Feature matrix
 
 This page traces the brief section by section to what this repository contains. It then compares the game with

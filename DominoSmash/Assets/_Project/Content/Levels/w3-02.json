@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w3-02",
     "name": "Relay",
     "world": 3,
     "index": 2,
     "mode": "classic",
     "difficulty": 3,
+    "ballLimit": 3,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 36,
     "theme": "garden",
     "hint": "The last domino falls onto the plate.",
     "teaches": "Chains can press plates too",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -353,6 +357,7 @@
         }
     ],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": -15.944999694824219,
         "pitch": 3.9719998836517334,
@@ -369,13 +374,13 @@
         "successRatio": 1.0,
         "samples": 49,
         "wins": 49,
-        "meanSettleSeconds": 6.416999816894531,
+        "meanSettleSeconds": 4.31667423248291,
         "bodyCount": 10,
         "peakActiveBodies": 22,
-        "peakStepMs": 1.6679999828338623,
-        "notes": "stars 3, destruction 1.00, tolerance ±0.70°",
-        "validatorVersion": "1.4",
-        "contentHash": "b33f612f0f9933a2",
-        "validatedAtUtc": "2026-12-13T08:20:56Z"
+        "peakStepMs": 0.5806999802589417,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "172373f34f90d729",
+        "validatedAtUtc": "2026-12-13T16:22:04Z"
     }
 }

@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w3-g28",
     "name": "Clicking Pergola",
     "world": 3,
     "index": 17,
     "mode": "classic",
     "difficulty": 4,
+    "ballLimit": 3,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 51,
     "theme": "garden",
     "hint": "Topple the first tower into the next.",
     "teaches": "Pendulums, pressure plates and gears",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -543,6 +547,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 7.366000175476074,
         "pitch": 5.620999813079834,
@@ -559,13 +564,13 @@
         "successRatio": 0.42899999022483826,
         "samples": 49,
         "wins": 21,
-        "meanSettleSeconds": 5.617000102996826,
+        "meanSettleSeconds": 3.83333420753479,
         "bodyCount": 19,
         "peakActiveBodies": 38,
-        "peakStepMs": 0.9319999814033508,
-        "notes": "stars 2, destruction 0.67, tolerance ±0.30°",
-        "validatorVersion": "1.4",
-        "contentHash": "d0000c94e1b28edd",
-        "validatedAtUtc": "2026-12-13T08:29:34Z"
+        "peakStepMs": 0.8141999840736389,
+        "notes": "Two fresh scenes, 3 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "bc5bad3930f6ae46",
+        "validatedAtUtc": "2026-12-13T16:22:06Z"
     }
 }

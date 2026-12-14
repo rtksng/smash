@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w5-g07",
     "name": "Foggy Dock",
     "world": 5,
     "index": 9,
     "mode": "classic",
     "difficulty": 2,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 77,
     "theme": "harbor",
     "hint": "Swing the weight into the shelf.",
     "teaches": "Ropes and hanging weights",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -508,6 +512,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 7.261000156402588,
         "pitch": 13.157999992370605,
@@ -524,13 +529,13 @@
         "successRatio": 0.8980000019073486,
         "samples": 49,
         "wins": 44,
-        "meanSettleSeconds": 5.882999897003174,
+        "meanSettleSeconds": 10.516670227050781,
         "bodyCount": 16,
         "peakActiveBodies": 17,
-        "peakStepMs": 1.7480000257492065,
-        "notes": "stars 1, destruction 0.38, tolerance ±0.50°",
-        "validatorVersion": "1.4",
-        "contentHash": "c9c8423e0d104215",
-        "validatedAtUtc": "2026-12-13T08:33:28Z"
+        "peakStepMs": 0.6229000091552734,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "ecf6f61cd21ef362",
+        "validatedAtUtc": "2026-12-13T16:22:09Z"
     }
 }

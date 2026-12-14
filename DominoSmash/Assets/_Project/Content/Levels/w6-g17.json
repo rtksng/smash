@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w6-g17",
     "name": "Clanking Press",
     "world": 6,
     "index": 13,
     "mode": "classic",
     "difficulty": 2,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 98,
     "theme": "factory",
     "hint": "The plate drives the piston.",
     "teaches": "Springs, conveyors and movers",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -474,6 +478,7 @@
         }
     ],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": -4.138999938964844,
         "pitch": 4.73199987411499,
@@ -490,13 +495,13 @@
         "successRatio": 0.9390000104904175,
         "samples": 49,
         "wins": 46,
-        "meanSettleSeconds": 5.599999904632568,
+        "meanSettleSeconds": 2.999997138977051,
         "bodyCount": 14,
         "peakActiveBodies": 11,
-        "peakStepMs": 1.0049999952316284,
-        "notes": "stars 3, destruction 0.63, tolerance ±0.47°",
-        "validatorVersion": "1.4",
-        "contentHash": "34db07a1fd7b4f31",
-        "validatedAtUtc": "2026-12-13T08:36:08Z"
+        "peakStepMs": 0.32429999113082886,
+        "notes": "Two fresh scenes, 1 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "418d88fd8cb6b216",
+        "validatedAtUtc": "2026-12-13T16:22:10Z"
     }
 }

@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w7-g06",
     "name": "Glowing Pole",
     "world": 7,
     "index": 13,
     "mode": "classic",
     "difficulty": 2,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 115,
     "theme": "lab",
     "hint": "One arc can pass through every crystal.",
     "teaches": "Magnets and gravity fields",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -280,6 +284,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 11.13599967956543,
         "pitch": 8.043000221252441,
@@ -296,13 +301,13 @@
         "successRatio": 0.9179999828338623,
         "samples": 49,
         "wins": 45,
-        "meanSettleSeconds": 5.5329999923706055,
+        "meanSettleSeconds": 3.0833303928375244,
         "bodyCount": 8,
         "peakActiveBodies": 14,
-        "peakStepMs": 0.8999999761581421,
-        "notes": "stars 2, destruction 0.67, tolerance ±0.53°",
-        "validatorVersion": "1.4",
-        "contentHash": "7ec514262c895132",
-        "validatedAtUtc": "2026-12-13T08:37:49Z"
+        "peakStepMs": 0.2971999943256378,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "3f0c39e5ce5eaef3",
+        "validatedAtUtc": "2026-12-13T16:22:12Z"
     }
 }

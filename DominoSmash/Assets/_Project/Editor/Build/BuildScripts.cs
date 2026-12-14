@@ -30,7 +30,7 @@ namespace DominoSmash.EditorTools.Build
 
         public static string BuildsRoot => Path.GetFullPath(Path.Combine(Application.dataPath, "..", "..", "Builds"));
 
-        [MenuItem(Menu + "Android APK (sideload / QA)", false, 1)]
+        [MenuItem(Menu + "Android APK (sideload)", false, 1)]
         public static void AndroidApk()
         {
             Run(BuildTarget.Android, BuildTargetGroup.Android, aab: false);

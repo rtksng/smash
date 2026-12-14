@@ -19,6 +19,12 @@ namespace DominoSmash.Levels
         public int index = 1;
         public string mode = LevelModes.Classic;
         public int difficulty = 1;
+        public int ballLimit = 3;
+        public float shotCooldown = 0.65f;
+        public int campaignNumber;
+        public string DifficultyName => campaignNumber > 0
+            ? (campaignNumber <= 20 ? "Easy" : campaignNumber <= 45 ? "Medium" : campaignNumber <= 75 ? "Hard" : "Extreme")
+            : (difficulty <= 2 ? "Easy" : difficulty <= 4 ? "Medium" : difficulty <= 7 ? "Hard" : "Extreme");
         public string theme = "workshop";
         public string hint = "";
         public string teaches = "";
@@ -107,6 +113,7 @@ namespace DominoSmash.Levels
     [Serializable]
     public sealed class ObjectiveDefinition
     {
+        public bool toppleBlocks;
         public bool clearAllTargets = true;
         public bool protectAll = true;
         public bool requireAllMechanisms;
@@ -229,8 +236,19 @@ namespace DominoSmash.Levels
     }
 
     [Serializable]
+    public sealed class RecordedShot
+    {
+        public int step;
+        public string target;
+        public float yaw;
+        public float pitch;
+        public float power = 1f;
+    }
+
+    [Serializable]
     public sealed class SolutionDefinition
     {
+        public List<RecordedShot> shots = new List<RecordedShot>();
         public bool hasSolution;
         public float yaw;
         public float pitch;
@@ -265,7 +283,7 @@ namespace DominoSmash.Levels
 
     public static class LevelSchema
     {
-        public const int CurrentVersion = 1;
+        public const int CurrentVersion = 2;
     }
 
     public static class LevelModes

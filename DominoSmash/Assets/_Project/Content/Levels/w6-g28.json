@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w6-g28",
     "name": "Geared Spring",
     "world": 6,
     "index": 4,
     "mode": "classic",
     "difficulty": 1,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 89,
     "theme": "factory",
     "hint": "The plate fires the spring.",
     "teaches": "Springs, conveyors and movers",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -349,6 +353,7 @@
         }
     ],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": -3.7699999809265137,
         "pitch": 6.247000217437744,
@@ -365,13 +370,13 @@
         "successRatio": 1.0,
         "samples": 49,
         "wins": 49,
-        "meanSettleSeconds": 8.800000190734863,
+        "meanSettleSeconds": 8.600032806396484,
         "bodyCount": 10,
         "peakActiveBodies": 13,
-        "peakStepMs": 1.3819999694824219,
-        "notes": "stars 3, destruction 0.75, tolerance ±0.70°",
-        "validatorVersion": "1.4",
-        "contentHash": "3881e632cae4fc88",
-        "validatedAtUtc": "2026-12-13T08:36:55Z"
+        "peakStepMs": 0.64410001039505,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "16f949222329dbce",
+        "validatedAtUtc": "2026-12-13T16:22:10Z"
     }
 }

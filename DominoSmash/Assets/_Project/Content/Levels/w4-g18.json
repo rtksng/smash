@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w4-g18",
     "name": "Crumbly Arch",
     "world": 4,
     "index": 13,
     "mode": "classic",
     "difficulty": 3,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 64,
     "theme": "canyon",
     "hint": "One arc can pass through every crystal.",
     "teaches": "Ramps, boulders and bridges",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -392,6 +396,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": -9.843000411987305,
         "pitch": 8.899999618530273,
@@ -408,13 +413,13 @@
         "successRatio": 0.6119999885559082,
         "samples": 49,
         "wins": 30,
-        "meanSettleSeconds": 5.982999801635742,
+        "meanSettleSeconds": 5.483356475830078,
         "bodyCount": 12,
         "peakActiveBodies": 30,
-        "peakStepMs": 1.218000054359436,
-        "notes": "stars 3, destruction 0.80, tolerance ±0.35°",
-        "validatorVersion": "1.4",
-        "contentHash": "72c84a09987ad059",
-        "validatedAtUtc": "2026-12-13T08:31:42Z"
+        "peakStepMs": 0.4025000035762787,
+        "notes": "Two fresh scenes, 4 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "0f9d569dc7984c01",
+        "validatedAtUtc": "2026-12-13T16:22:07Z"
     }
 }

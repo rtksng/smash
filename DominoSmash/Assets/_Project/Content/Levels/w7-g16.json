@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w7-g16",
     "name": "Buzzing Prototype",
     "world": 7,
     "index": 8,
     "mode": "classic",
     "difficulty": 1,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 110,
     "theme": "lab",
     "hint": "Switch the gravity field on.",
     "teaches": "Magnets and gravity fields",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -445,6 +449,7 @@
         }
     ],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": -10.102999687194824,
         "pitch": 5.992000102996826,
@@ -461,13 +466,13 @@
         "successRatio": 1.0,
         "samples": 49,
         "wins": 49,
-        "meanSettleSeconds": 6.583000183105469,
+        "meanSettleSeconds": 3.6999990940093994,
         "bodyCount": 13,
         "peakActiveBodies": 21,
-        "peakStepMs": 2.059000015258789,
-        "notes": "stars 3, destruction 0.50, tolerance ±0.70°",
-        "validatorVersion": "1.4",
-        "contentHash": "bece69855b22c7ea",
-        "validatedAtUtc": "2026-12-13T08:38:32Z"
+        "peakStepMs": 0.5669999718666077,
+        "notes": "Two fresh scenes, 3 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "5200633a236c4387",
+        "validatedAtUtc": "2026-12-13T16:22:12Z"
     }
 }

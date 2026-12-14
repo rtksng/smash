@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w7-g23",
     "name": "Curious Pole",
     "world": 7,
     "index": 14,
     "mode": "classic",
     "difficulty": 2,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 116,
     "theme": "lab",
     "hint": "Knock out the base and let the top fall.",
     "teaches": "Magnets and gravity fields",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -468,6 +472,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 9.98799991607666,
         "pitch": 8.11400032043457,
@@ -484,13 +489,13 @@
         "successRatio": 0.8370000123977661,
         "samples": 49,
         "wins": 41,
-        "meanSettleSeconds": 7.166999816894531,
+        "meanSettleSeconds": 7.166712284088135,
         "bodyCount": 16,
         "peakActiveBodies": 30,
-        "peakStepMs": 2.5889999866485596,
-        "notes": "stars 3, destruction 0.64, tolerance ±0.50°",
-        "validatorVersion": "1.4",
-        "contentHash": "9a6f294528f25bbd",
-        "validatedAtUtc": "2026-12-13T08:38:58Z"
+        "peakStepMs": 0.7802000045776367,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "c52b03edf04dcad5",
+        "validatedAtUtc": "2026-12-13T16:22:12Z"
     }
 }

@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w5-g31",
     "name": "Foggy Mooring",
     "world": 5,
     "index": 11,
     "mode": "classic",
     "difficulty": 2,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 79,
     "theme": "harbor",
     "hint": "Fly through every rope in one arc.",
     "teaches": "Ropes and hanging weights",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -561,6 +565,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": -3.3359999656677246,
         "pitch": 24.68199920654297,
@@ -577,13 +582,13 @@
         "successRatio": 0.8569999933242798,
         "samples": 49,
         "wins": 42,
-        "meanSettleSeconds": 6.199999809265137,
+        "meanSettleSeconds": 3.7166659832000732,
         "bodyCount": 17,
         "peakActiveBodies": 16,
-        "peakStepMs": 1.0479999780654907,
-        "notes": "stars 3, destruction 0.67, tolerance ±0.50°",
-        "validatorVersion": "1.4",
-        "contentHash": "0643dda12a0069f5",
-        "validatedAtUtc": "2026-12-13T08:34:42Z"
+        "peakStepMs": 0.9459999799728394,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "3b206601e816086c",
+        "validatedAtUtc": "2026-12-13T16:22:09Z"
     }
 }

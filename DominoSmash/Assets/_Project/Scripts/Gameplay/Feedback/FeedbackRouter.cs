@@ -33,6 +33,7 @@ namespace DominoSmash.Gameplay
             _context = context;
             _view = view;
             context.Impacted += OnImpact;
+            if (_audio != null) context.Sliding += OnSlide;
             context.Broken += OnBroken;
             context.TargetCleared += OnTargetCleared;
             context.ProtectedLostEvent += OnProtectedLost;
@@ -44,6 +45,7 @@ namespace DominoSmash.Gameplay
         {
             if (_context == null) return;
             _context.Impacted -= OnImpact;
+            _context.Sliding -= OnSlide;
             _context.Broken -= OnBroken;
             _context.TargetCleared -= OnTargetCleared;
             _context.ProtectedLostEvent -= OnProtectedLost;
@@ -59,17 +61,35 @@ namespace DominoSmash.Gameplay
             return Mathf.Clamp((viewport.x - 0.5f) * 1.4f, -0.8f, 0.8f);
         }
 
+        public void OnTurn(Vector3 position)
+        {
+            if (_audio?.Library != null) _audio.Play(_audio.Library.Plate, 0.24f, 1.35f, Pan(position), 0.6f);
+        }
+
         public void OnFired(Vector3 muzzle, Vector3 direction)
         {
             _vfx?.Muzzle(muzzle, direction);
             if (_audio != null && _audio.Library != null) _audio.Play(_audio.Library.Cannon, 0.95f, Random.Range(0.96f, 1.04f), Pan(muzzle), 1f);
+            if (_audio?.Library != null) _audio.Play(_audio.Library.Whoosh, 0.36f, 0.93f, Pan(muzzle + direction * 7f), 0.7f);
             _haptics?.Play(HapticKind.Medium);
             _camera?.AddTrauma(0.22f);
         }
 
+        private float _lastSlide;
+        private void OnSlide(SmashBody body, Vector3 p, float speed)
+        {
+            if (_audio?.Library == null || Time.unscaledTime - _lastSlide < 0.20f) return;
+            _lastSlide = Time.unscaledTime;
+            float weight = Mathf.Clamp01(body.Mass / 18f);
+            float volume = Mathf.Lerp(0.07f, 0.23f, Mathf.Clamp01(speed / 6f));
+            var clip = body.Material?.Sound == ImpactSound.Ice ? _audio.Library.Whoosh : _audio.Library.Creak;
+            _audio.Play(clip, volume, 1.15f - weight * 0.48f, Pan(p), 0.22f);
+        }
+
         private void OnImpact(ImpactEvent e)
         {
-            _audio?.PlayImpact(e.Sound, e.Speed, e.Size, Pan(e.Point));
+            _audio?.PlayContact(e, Pan(e.Point));
+            if (e.Sound == ImpactSound.Metal && e.Speed > 5f) _vfx?.Sparkle(e.Point, new Color(1f, 0.79f, 0.38f), 0.35f);
             if (e.Speed > 3.5f && e.Body != null && e.Body.Material != null && e.Body.Role != BodyRole.Debris)
             {
                 _vfx?.Dust(e.Point, e.Body.Material.BaseColor, Mathf.Clamp(e.Size, 0.4f, 1.4f), e.Speed > 8f ? 10 : 5);
@@ -123,10 +143,10 @@ namespace DominoSmash.Gameplay
             }
 
             _haptics?.Play(HapticKind.Medium);
-            if (_context != null && _context.TargetsCleared >= _context.TargetsTotal && _context.TargetsTotal > 0)
+            if (_context != null && _context.TargetsTotal >= 3 && _context.TargetsCleared >= _context.TargetsTotal && _context.TargetsTotal > 0)
             {
                 // The final target: the signature slow-motion moment.
-                _time?.TriggerSlowMotion(0.28f, 0.75f);
+                _time?.TriggerSlowMotion(0.48f, 0.42f);
                 _camera?.AddTrauma(0.3f);
             }
         }

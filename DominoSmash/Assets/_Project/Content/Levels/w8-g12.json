@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w8-g12",
     "name": "Popping Finale",
     "world": 8,
     "index": 5,
     "mode": "classic",
     "difficulty": 1,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 124,
     "theme": "festival",
     "hint": "Light the first crate; the rest follow.",
     "teaches": "Pop crates and grand finales",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -341,6 +345,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 13.902999877929688,
         "pitch": 2.303999900817871,
@@ -357,13 +362,13 @@
         "successRatio": 1.0,
         "samples": 49,
         "wins": 49,
-        "meanSettleSeconds": 5.617000102996826,
+        "meanSettleSeconds": 6.133365154266357,
         "bodyCount": 9,
         "peakActiveBodies": 36,
-        "peakStepMs": 1.7029999494552612,
-        "notes": "stars 3, destruction 1.00, tolerance ±0.70°",
-        "validatorVersion": "1.4",
-        "contentHash": "eae2d029da65b399",
-        "validatedAtUtc": "2026-12-13T08:40:43Z"
+        "peakStepMs": 0.597100019454956,
+        "notes": "Two fresh scenes, 3 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "aded9fe340be78a6",
+        "validatedAtUtc": "2026-12-13T16:22:13Z"
     }
 }

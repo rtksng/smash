@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w2-g11",
     "name": "Silent Summit",
     "world": 2,
     "index": 5,
     "mode": "classic",
     "difficulty": 1,
+    "ballLimit": 4,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 22,
     "theme": "glacier",
     "hint": "Slide the ice block down its lane.",
     "teaches": "Ice slides and glass panes",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -249,6 +253,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": -0.03799999877810478,
         "pitch": 5.932000160217285,
@@ -265,13 +270,13 @@
         "successRatio": 1.0,
         "samples": 49,
         "wins": 49,
-        "meanSettleSeconds": 6.449999809265137,
+        "meanSettleSeconds": 3.483330011367798,
         "bodyCount": 7,
         "peakActiveBodies": 18,
-        "peakStepMs": 1.1649999618530273,
-        "notes": "stars 3, destruction 1.00, tolerance ±0.70°",
-        "validatorVersion": "1.4",
-        "contentHash": "cd66fd9e68112ba8",
-        "validatedAtUtc": "2026-12-13T08:25:27Z"
+        "peakStepMs": 0.4625000059604645,
+        "notes": "Two fresh scenes, 1 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "f0ffd8f76845a541",
+        "validatedAtUtc": "2026-12-13T16:22:03Z"
     }
 }

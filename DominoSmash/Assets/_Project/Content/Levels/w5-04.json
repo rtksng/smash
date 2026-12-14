@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w5-04",
     "name": "Anchors Away",
     "world": 5,
     "index": 4,
     "mode": "classic",
     "difficulty": 3,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 72,
     "theme": "harbor",
     "hint": "Hit the anchor and it swings into the shelf.",
     "teaches": "Hanging weights swing",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -358,6 +362,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 0.0,
         "pitch": 13.446000099182129,
@@ -374,13 +379,13 @@
         "successRatio": 1.0,
         "samples": 49,
         "wins": 49,
-        "meanSettleSeconds": 6.449999809265137,
+        "meanSettleSeconds": 15.483261108398438,
         "bodyCount": 10,
         "peakActiveBodies": 13,
-        "peakStepMs": 1.659000039100647,
-        "notes": "stars 3, destruction 1.00, tolerance ±0.70°",
-        "validatorVersion": "1.4",
-        "contentHash": "a7f6542dd5061f6f",
-        "validatedAtUtc": "2026-12-13T08:21:38Z"
+        "peakStepMs": 0.5332000255584717,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "fe16fcc9da54e3c8",
+        "validatedAtUtc": "2026-12-13T16:22:08Z"
     }
 }

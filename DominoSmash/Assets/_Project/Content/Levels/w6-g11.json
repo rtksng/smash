@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w6-g11",
     "name": "Bouncy Workshop",
     "world": 6,
     "index": 12,
     "mode": "classic",
     "difficulty": 2,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 97,
     "theme": "factory",
     "hint": "The plate drives the piston.",
     "teaches": "Springs, conveyors and movers",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -499,6 +503,7 @@
         }
     ],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": -10.26099967956543,
         "pitch": 5.791999816894531,
@@ -515,13 +520,13 @@
         "successRatio": 0.9390000104904175,
         "samples": 49,
         "wins": 46,
-        "meanSettleSeconds": 5.9670000076293945,
+        "meanSettleSeconds": 3.8833348751068115,
         "bodyCount": 15,
         "peakActiveBodies": 11,
-        "peakStepMs": 1.003000020980835,
-        "notes": "stars 3, destruction 0.63, tolerance ±0.50°",
-        "validatorVersion": "1.4",
-        "contentHash": "d51baa32baf569d2",
-        "validatedAtUtc": "2026-12-13T08:35:49Z"
+        "peakStepMs": 0.5983999967575073,
+        "notes": "Two fresh scenes, 1 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "393f805e91affe3a",
+        "validatedAtUtc": "2026-12-13T16:22:10Z"
     }
 }

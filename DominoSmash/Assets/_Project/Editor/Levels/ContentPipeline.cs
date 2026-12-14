@@ -72,7 +72,11 @@ namespace DominoSmash.EditorTools.Content
         [MenuItem("Domino Smash/Content/1. Write Candidates", priority = 20)]
         public static void WriteCandidatesMenu()
         {
-            int queued = WriteCandidates(AllCandidates(), false);
+            var catalog = File.Exists(CatalogAsset) ? LevelSerializer.ParseCatalog(File.ReadAllText(CatalogAsset)) : null;
+            var source = catalog != null && catalog.schemaVersion >= 2
+                ? catalog.OrderedLevelIds().Select(id => LevelSerializer.Parse(File.ReadAllText(Path.Combine(ContentDir, id + ".json"))))
+                : AllCandidates();
+            int queued = WriteCandidates(source, false);
             Debug.Log("[Content] Queued " + queued + " levels for validation.");
         }
 
@@ -167,6 +171,30 @@ namespace DominoSmash.EditorTools.Content
             }
 
             Directory.CreateDirectory(ContentDir);
+            // Never replace a curated campaign with a spread of old generator candidates.
+            // A single-level validation may only have one entry in OutputDir.
+            if (File.Exists(CatalogAsset))
+            {
+                var current = LevelSerializer.ParseCatalog(File.ReadAllText(CatalogAsset));
+                if (current.schemaVersion >= 2)
+                {
+                    int changed = 0;
+                    foreach (var level in validated)
+                    {
+                        if (!current.TryLocate(level.id, out int world, out int index)) continue;
+                        if (level.world != world || level.index != index + 1 || level.campaignNumber <= 0)
+                            throw new InvalidDataException("Unexpected campaign position for " + level.id);
+                        string path = Path.Combine(ContentDir, level.id + ".json");
+                        string json = LevelSerializer.ToJson(level);
+                        if (File.Exists(path) && File.ReadAllText(path) == json) continue;
+                        File.WriteAllText(path, json);
+                        changed++;
+                    }
+                    AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+                    RegisterAddressables(current);
+                    return changed + " validated campaign levels updated in place. Catalog order preserved.";
+                }
+            }
             var catalog = new LevelCatalog { contentVersion = PlayerSettings.bundleVersion };
             var keep = new HashSet<string>();
             var shortfall = new List<string>();
@@ -265,15 +293,32 @@ namespace DominoSmash.EditorTools.Content
             return slots.Where(s => s != null).ToList();
         }
 
-        /// <summary>Measured difficulty: narrow aim windows and sparse winning maps are hard.</summary>
-        public static float Difficulty(LevelDefinition level)
+        // Configurable authoring heuristic. Tune against consented player outcomes, never as a win probability.
+        [Serializable]
+        public sealed class DifficultyWeights
         {
-            ValidationRecord v = level.validation;
-            float tolerance = level.solution != null ? level.solution.toleranceDegrees : 0.3f;
-            float precision = Mathf.InverseLerp(0.8f, 0.25f, tolerance);
-            float sparse = 1f - Mathf.Clamp01(v.successRatio);
-            float size = Mathf.InverseLerp(10f, 60f, v.bodyCount);
-            return precision * 0.45f + sparse * 0.4f + size * 0.15f;
+            public float precision = 0.17f, sensitivity = 0.13f, structure = 0.13f, targets = 0.09f;
+            public float diversity = 0.07f, timing = 0.10f, protection = 0.10f, chains = 0.09f, budget = 0.12f;
+        }
+
+        public static float Difficulty(LevelDefinition level, DifficultyWeights weights = null)
+        {
+            var w = weights ?? new DifficultyWeights();
+            int columns = level.objects.Where(o => !o.isStatic).Select(o => Mathf.RoundToInt(o.position.x / 1.5f)).Distinct().Count();
+            int links = level.links.Count + level.objects.Count(o => o.chainLink);
+            int timed = level.objects.Count(o => o.type == LevelObjectTypes.Mover || o.type == LevelObjectTypes.Pendulum ||
+                o.type == LevelObjectTypes.Conveyor || o.type == LevelObjectTypes.Gear);
+            int options = level.objects.Count(o => !o.isStatic && o.EffectiveRole != ObjectRoles.Protected);
+            float branching = Mathf.Clamp01((options + columns + links) / 22f);
+            float need = Mathf.Max(1, level.solution.shots.Count);
+            float precision = Mathf.InverseLerp(0.8f, 0.25f, level.solution.toleranceDegrees);
+            float diversity = Mathf.Clamp01((level.objects.Select(o => o.material).Distinct().Count() - 1) / 4f);
+            float score = w.precision * precision + w.sensitivity * (1 - Mathf.Clamp01(level.validation.successRatio))
+                + w.structure * branching + w.targets * Mathf.Clamp01(level.CountRole(ObjectRoles.Target) / 7f)
+                + w.diversity * diversity + w.timing * Mathf.Clamp01(timed)
+                + w.protection * Mathf.Clamp01(level.CountRole(ObjectRoles.Protected) / 2f)
+                + w.chains * Mathf.Clamp01(links / 5f) + w.budget * Mathf.Clamp01(need / Mathf.Max(1, level.ballLimit));
+            return Mathf.Clamp01(score);
         }
 
         public static int DifficultyLabel(float difficulty)

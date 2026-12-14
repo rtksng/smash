@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w4-03",
     "name": "Monoliths",
     "world": 4,
     "index": 3,
     "mode": "classic",
     "difficulty": 3,
+    "ballLimit": 3,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 54,
     "theme": "canyon",
     "hint": "Stone slabs fall slowly — but they fall hard.",
     "teaches": "Heavy dominoes hit harder",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -268,6 +272,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 0.0,
         "pitch": 6.465000152587891,
@@ -284,13 +289,13 @@
         "successRatio": 1.0,
         "samples": 49,
         "wins": 49,
-        "meanSettleSeconds": 6.566999912261963,
+        "meanSettleSeconds": 5.066684246063232,
         "bodyCount": 8,
         "peakActiveBodies": 18,
-        "peakStepMs": 2.3399999141693115,
-        "notes": "stars 3, destruction 1.00, tolerance ±0.70°",
-        "validatorVersion": "1.4",
-        "contentHash": "1fafebb0569ab93c",
-        "validatedAtUtc": "2026-12-13T08:21:18Z"
+        "peakStepMs": 0.5963000059127808,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "c304490f89af3be6",
+        "validatedAtUtc": "2026-12-13T16:22:06Z"
     }
 }

@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w5-g25",
     "name": "Anchored Pulley",
     "world": 5,
     "index": 15,
     "mode": "classic",
     "difficulty": 3,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 83,
     "theme": "harbor",
     "hint": "Fly through every rope in one arc.",
     "teaches": "Ropes and hanging weights",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -464,6 +468,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 8.16100025177002,
         "pitch": 25.36199951171875,
@@ -480,13 +485,13 @@
         "successRatio": 0.5920000076293945,
         "samples": 49,
         "wins": 29,
-        "meanSettleSeconds": 5.166999816894531,
+        "meanSettleSeconds": 5.166685581207275,
         "bodyCount": 14,
         "peakActiveBodies": 8,
-        "peakStepMs": 1.031000018119812,
-        "notes": "stars 1, destruction 0.33, tolerance ±0.35°",
-        "validatorVersion": "1.4",
-        "contentHash": "6518cda13f70bbe4",
-        "validatedAtUtc": "2026-12-13T08:34:24Z"
+        "peakStepMs": 0.6338000297546387,
+        "notes": "Two fresh scenes, 1 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "227454522f97d577",
+        "validatedAtUtc": "2026-12-13T16:22:09Z"
     }
 }

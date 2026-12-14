@@ -105,6 +105,20 @@ namespace DominoSmash.Gameplay
         private int _aimVersionShown = -1;
         private float _stateTime;
         private bool _projectileHit;
+        private float _windup;
+        private Collider _selection;
+        private int _nextShot;
+        private bool _replaying;
+        public bool Turning => _windup > 0;
+        public event Action<string> TargetRejected;
+        public readonly System.Collections.Generic.List<RecordedShot> Recording = new System.Collections.Generic.List<RecordedShot>();
+        public int ShotStep => Context == null ? 0 : Mathf.Max(0, Context.Step - PhysicsSetup.PreFireSteps);
+        public bool CanLaunch => Built != null && !AimLocked && !Turning && ShotsUsed < ShotsAvailable &&
+            !(_deps.Time != null && _deps.Time.IsPaused) && State == SessionState.Aiming &&
+            (!Level.objectives.protectAll || Context.ProtectedLost == 0) &&
+            (!Level.objectives.clearAllTargets || Context.TargetsCleared < Context.TargetsTotal ||
+                Level.objectives.minDestruction > 0 || Level.objectives.requireAllMechanisms || _options.RequireAllChainLinks) &&
+            (!Context.Fired || Context.TimeSinceFire + 0.0001f >= Level.shotCooldown);
         private Scene _attemptScene;
         private AsyncOperation _pendingUnload;
         private DebrisSystem _debris;
@@ -208,7 +222,12 @@ namespace DominoSmash.Gameplay
             _cannon.SnapTo(Aim.Yaw, Aim.Pitch);
             _aimVersionShown = -1;
             ShotsUsed = 0;
-            ShotsAvailable = 1 + Mathf.Max(0, _options.ExtraShots);
+            Input.Cancel();
+            _windup = 0;
+            _selection = null;
+            Recording.Clear();
+            _replaying = false;
+            ShotsAvailable = Mathf.Max(1, Level.ballLimit) + Mathf.Max(0, _options.ExtraShots);
             _monitor = new SettleMonitor(Level.objectives);
             _projectileHit = false;
 
@@ -323,7 +342,7 @@ namespace DominoSmash.Gameplay
             SessionState previous = State;
             State = next;
             _stateTime = 0f;
-            if (_deps?.Trajectory != null) _deps.Trajectory.SetVisible(next == SessionState.Aiming && _options.ShowTrajectory);
+            if (_deps?.Trajectory != null) _deps.Trajectory.SetVisible(false);
             StateChanged?.Invoke(next);
             _deps?.Bus?.Publish(new SessionStateChanged { Previous = previous, Current = next });
         }
@@ -343,7 +362,7 @@ namespace DominoSmash.Gameplay
             switch (State)
             {
                 case SessionState.Intro:
-                    if (!HoldIntro && (_stateTime > 1.8f || (UnityEngine.InputSystem.Pointer.current != null && UnityEngine.InputSystem.Pointer.current.press.wasPressedThisFrame)))
+                    if (!HoldIntro && (_stateTime > 0.52f || (UnityEngine.InputSystem.Pointer.current != null && UnityEngine.InputSystem.Pointer.current.press.wasPressedThisFrame)))
                     {
                         SkipIntro();
                     }
@@ -360,14 +379,35 @@ namespace DominoSmash.Gameplay
 
         private void UpdateAiming(float dt)
         {
-            if (!AimLocked && !(_deps.Time != null && _deps.Time.IsPaused))
+            if (!_replaying && !AimLocked && !(_deps.Time != null && _deps.Time.IsPaused))
             {
-                Input.Update(Aim, _deps.IsOverUi, dt);
+                if (Turning)
+                {
+                    _windup -= Time.deltaTime;
+                    if (_windup <= 0)
+                    {
+                        if (_selection != null && _selection.enabled && _selection.gameObject.activeInHierarchy &&
+                            HasPath(_selection)) Fire();
+                        else Reject("Target moved");
+                        _selection = null;
+                    }
+                    return;
+                }
+                if (Input.Update(Aim, _deps.IsOverUi, dt) && _options.ShowTrajectory)
+                    _deps.Trajectory?.SetVisible(true);
+                if (Input.TapRequested)
+                {
+                    Tap(Input.DragStart);
+                    return;
+                }
                 AimFeedback(Input.ReadyToFire, Input.InCancelZone);
                 if (AimInput.FirePressedThisFrame() || Input.FireRequested) Fire();
             }
             else
             {
+                Input.Cancel();
+                _windup = 0;
+                _selection = null;
                 AimFeedback(false, false);
             }
 
@@ -404,7 +444,7 @@ namespace DominoSmash.Gameplay
             Vector3 muzzle = CannonRig.MuzzlePosition(Level.cannon, Aim.Yaw, Aim.Pitch);
             Vector3 velocity = CannonRig.LaunchVelocity(Level.cannon, projectile, Aim.Yaw, Aim.Pitch, Aim.Power);
             _predictor.Predict(Context.PhysicsScene, muzzle, velocity, projectile.Radius, projectile.Ferrous, Built.ForceFields, 4f, 120f, Layers.AimMask);
-            float fraction = Mathf.Clamp01(Level.cannon.previewFraction * _options.PreviewMultiplier);
+            const float fraction = 1f;
             _deps.Trajectory.Show(_predictor, fraction, new Color(1f, 1f, 1f, 0.95f), true);
         }
 
@@ -419,14 +459,69 @@ namespace DominoSmash.Gameplay
             return ProjectileCatalog.Get(_options.ProjectileOverride ?? Level.cannon.projectile);
         }
 
+        private bool Reject(string message)
+        {
+            TargetRejected?.Invoke(message);
+            _deps.Haptics?.Play(HapticKind.Selection);
+            return false;
+        }
+
+        public bool Tap(Vector2 screen)
+        {
+            if (!CanLaunch || (_deps.IsOverUi?.Invoke(screen) ?? false) || _deps.Camera == null) return false;
+            Ray ray = _deps.Camera.Camera.ScreenPointToRay(screen);
+            if (!Context.PhysicsScene.Raycast(ray.origin, ray.direction, out RaycastHit hit, 150f, Layers.AimMask, QueryTriggerInteraction.Ignore))
+                return Reject("Tap a block");
+            SmashBody body = Context.Lookup(hit.collider);
+            if (body == null || body.Removed || body.Role == BodyRole.Environment) return Reject("Tap a block");
+            // Magnetise small targets. Long beams still accept precise edge hits.
+            Vector3 center = hit.collider.bounds.center;
+            Vector3 point = hit.collider.bounds.size.sqrMagnitude < 12f ? center : Vector3.Lerp(hit.point, center, 0.24f);
+            if (!AimState.TryAim(Level, CurrentProjectile(), point, out float yaw, out float pitch))
+                return Reject("Out of reach");
+            Aim.Set(yaw, pitch, 1f);
+            _cannon.SetAim(yaw, pitch);
+            _deps.Trajectory?.SetVisible(_options.ShowTrajectory);
+            RefreshPreview();
+            if (!HasPath(hit.collider)) return Reject("Path blocked");
+            if (Input.FireWith == FireControl.Button) return true;
+            _selection = hit.collider;
+            _windup = 0.13f;
+            _feedback.OnTurn(point);
+            return true;
+        }
+
+        private bool HasPath(Collider selected)
+        {
+            ProjectileDef ball = CurrentProjectile();
+            Vector3 origin = CannonRig.MuzzlePosition(Level.cannon, Aim.Yaw, Aim.Pitch);
+            _predictor.Predict(Context.PhysicsScene, origin, CannonRig.LaunchVelocity(Level.cannon, ball, Aim.Yaw, Aim.Pitch, Aim.Power),
+                ball.Radius, ball.Ferrous, Built.ForceFields, 4, 120, Layers.AimMask | (1 << Layers.Debris));
+            return _predictor.HasHit && (_predictor.HitCollider == selected ||
+                Context.Lookup(_predictor.HitCollider) == Context.Lookup(selected));
+        }
+
+        public bool PlayRecording()
+        {
+            if (!CanLaunch || !Level.solution.hasSolution || ShotsUsed != 0) return false;
+            var s = Level.solution;
+            Aim.Set(s.yaw, s.pitch, s.power);
+            _replaying = true;
+            _nextShot = 1;
+            return Fire();
+        }
+
         public bool Fire()
         {
-            if (State != SessionState.Aiming || ShotsUsed >= ShotsAvailable || Built == null) return false;
+            if (!CanLaunch) return false;
+            _cannon.SnapTo(Aim.Yaw, Aim.Pitch);
+            Recording.Add(new RecordedShot { step = ShotStep, yaw = Aim.Yaw, pitch = Aim.Pitch, power = Aim.Power,
+                target = _selection != null ? Context.Lookup(_selection)?.ObjectId : "" });
             SimulationContext context = Context;
             if (context.Projectile != null)
             {
-                _deps.Vfx?.Dust(context.Projectile.transform.position, Color.white, 0.6f, 6);
-                ProjectileFactory.Despawn(context, context.Projectile);
+                // Prior balls still transfer momentum and trigger mechanisms.
+                context.RetireProjectile();
             }
 
             ProjectileDef projectile = CurrentProjectile();
@@ -441,7 +536,7 @@ namespace DominoSmash.Gameplay
             Input.Cancel();
             _cannon?.PlayRecoil(projectile.Mass / 3.2f);
             _feedback.OnFired(muzzle, velocity.normalized);
-            _deps.Camera?.SetMode(CameraMode.Action);
+            _deps.Camera?.SetMode(CameraMode.Aim);
             SetState(SessionState.Flight);
             _deps.Bus?.Publish(new ShotFiredEvent { ShotIndex = ShotsUsed, ShotsAvailable = ShotsAvailable });
             return true;
@@ -451,11 +546,32 @@ namespace DominoSmash.Gameplay
         {
             SimulationContext context = Context;
             if (context == null || !context.Fired) return;
-            if (State == SessionState.Flight || State == SessionState.Reaction)
+            if (State == SessionState.Flight || State == SessionState.Reaction || State == SessionState.Aiming)
             {
-                // Exactly the validator's rules, step for step. The ball stays in the simulation even after it falls
-                // out of the world, because removing it would change when the attempt counts as settled.
-                if (_monitor.Step(context, deltaTime)) Resolve();
+                // Keep watching pending signals and late clears even while the next shot is available.
+                if (State == SessionState.Aiming && context.TargetsCleared == context.TargetsTotal && !CanLaunch && !Turning)
+                    SetState(SessionState.Reaction);
+                if (_monitor.Step(context, deltaTime))
+                {
+                    if (State != SessionState.Aiming || context.TargetsCleared == context.TargetsTotal || context.ProtectedLost > 0)
+                        Resolve();
+                }
+                else if (State != SessionState.Aiming && ShotsUsed < ShotsAvailable && context.ProtectedLost == 0 &&
+                    context.TargetsCleared < context.TargetsTotal && context.TimeSinceFire + 0.0001f >= Level.shotCooldown)
+                {
+                    _aimVersionShown = -1;
+                    SetState(SessionState.Aiming);
+                }
+                // Follow-up inputs are recorded on the physics clock, independent of render cadence.
+                if (_replaying && _nextShot < Level.solution.shots.Count && CanLaunch)
+                {
+                    RecordedShot shot = Level.solution.shots[_nextShot];
+                    if (ShotStep >= shot.step)
+                    {
+                        Aim.Set(shot.yaw, shot.pitch, shot.power);
+                        if (Fire()) _nextShot++;
+                    }
+                }
                 return;
             }
 
@@ -476,13 +592,15 @@ namespace DominoSmash.Gameplay
 
             if (!result.Victory && ShotsUsed < ShotsAvailable && result.Reason != FailReason.ProtectedBroken)
             {
-                // Second-shot booster: aim again from the current (partly collapsed) state.
+                // A late collapse can still win while the player considers the next shot.
+                if (State == SessionState.Aiming) return;
                 _deps.Camera?.SetMode(CameraMode.Aim);
                 _aimVersionShown = -1;
                 SetState(SessionState.Aiming);
                 return;
             }
 
+            _windup = 0;
             LastResult = result;
             bool win = result.Victory;
             _deps.Camera?.SetMode(win ? CameraMode.Victory : CameraMode.Failure);
@@ -507,6 +625,13 @@ namespace DominoSmash.Gameplay
         public bool ApplyHint(float accuracy = 0.4f)
         {
             if (State != SessionState.Aiming || Level.solution == null || !Level.solution.hasSolution) return false;
+            _deps.Trajectory?.SetVisible(_options.ShowTrajectory);
+            if (ShotsUsed < Level.solution.shots.Count)
+            {
+                var shot = Level.solution.shots[ShotsUsed];
+                Aim.Set(shot.yaw, shot.pitch, shot.power);
+                return true;
+            }
             float tolerance = Mathf.Max(0.3f, Level.solution.toleranceDegrees);
             var random = new DeterministicRandom((ulong)(Attempt * 7919 + 13));
             float yaw = Level.solution.yaw + random.Range(-1f, 1f) * tolerance * accuracy;

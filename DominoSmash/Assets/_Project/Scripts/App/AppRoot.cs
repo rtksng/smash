@@ -81,6 +81,18 @@ namespace DominoSmash.App
 
         private void Awake()
         {
+#if SMASH_PREVIEW
+            if (!Application.isBatchMode && System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-movie") < 0)
+            {
+                int height = Mathf.Clamp(Screen.currentResolution.height - 120, 560, 1080);
+                Screen.SetResolution(height * 9 / 16, height, FullScreenMode.Windowed);
+            }
+            else
+            {
+                Application.runInBackground = true;
+                DataRootOverride = Path.Combine(Application.dataPath, "../QA");
+            }
+#endif
             Application.targetFrameRate = 60;
             QualitySettings.vSyncCount = 0;
             Screen.sleepTimeout = SleepTimeout.SystemSetting;
@@ -147,6 +159,13 @@ namespace DominoSmash.App
             if (wait > 0f) yield return new WaitForSecondsRealtime(wait);
 
             PlayMusic(0);
+#if SMASH_PREVIEW
+            if (Application.isBatchMode || System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-movie") >= 0)
+            {
+                yield return PreviewRun();
+                yield break;
+            }
+#endif
             if (TryDevLaunch()) yield break;
             if (_meta.NeedsConsent)
             {
@@ -207,6 +226,7 @@ namespace DominoSmash.App
             _trajectory.transform.SetParent(world, false);
             _trajectory.Initialize(visuals != null ? visuals.AimLine : null, visuals != null ? visuals.AimMarker : null, _meshes);
             _trajectory.ViewCamera = _camera;
+            ProjectileFactory.TrailMaterial = visuals != null ? visuals.Trail : null;
             _haptics = HapticsFactory.Create();
 
             _session = new GameObject("Session").AddComponent<LevelSession>();

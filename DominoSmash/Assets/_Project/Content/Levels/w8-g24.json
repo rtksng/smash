@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w8-g24",
     "name": "Popping Carnival",
     "world": 8,
     "index": 14,
     "mode": "classic",
     "difficulty": 2,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 133,
     "theme": "festival",
     "hint": "One arc can pass through every crystal.",
     "teaches": "Pop crates and grand finales",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -330,6 +334,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 0.9879999756813049,
         "pitch": 8.300999641418457,
@@ -346,13 +351,13 @@
         "successRatio": 0.8159999847412109,
         "samples": 49,
         "wins": 40,
-        "meanSettleSeconds": 5.566999912261963,
+        "meanSettleSeconds": 3.6833322048187256,
         "bodyCount": 10,
         "peakActiveBodies": 14,
-        "peakStepMs": 0.9129999876022339,
-        "notes": "stars 1, destruction 0.40, tolerance ±0.50°",
-        "validatorVersion": "1.4",
-        "contentHash": "759ba11fdf89f97e",
-        "validatedAtUtc": "2026-12-13T08:41:16Z"
+        "peakStepMs": 0.3057999908924103,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "59f34356910c3c46",
+        "validatedAtUtc": "2026-12-13T16:22:14Z"
     }
 }

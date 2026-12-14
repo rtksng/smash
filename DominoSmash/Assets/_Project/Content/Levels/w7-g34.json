@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w7-g34",
     "name": "Charged Coil",
     "world": 7,
     "index": 5,
     "mode": "classic",
     "difficulty": 1,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 107,
     "theme": "lab",
     "hint": "The magnet pulls the iron blocks.",
     "teaches": "Magnets and gravity fields",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -384,6 +388,7 @@
         }
     ],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": -7.317999839782715,
         "pitch": 5.579999923706055,
@@ -400,13 +405,13 @@
         "successRatio": 1.0,
         "samples": 49,
         "wins": 49,
-        "meanSettleSeconds": 5.632999897003174,
+        "meanSettleSeconds": 5.633358478546143,
         "bodyCount": 11,
         "peakActiveBodies": 16,
-        "peakStepMs": 1.2680000066757202,
-        "notes": "stars 3, destruction 0.80, tolerance ±0.70°",
-        "validatorVersion": "1.4",
-        "contentHash": "a84685f57ff791b5",
-        "validatedAtUtc": "2026-12-13T08:39:49Z"
+        "peakStepMs": 0.738099992275238,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "66e3fd12b52602e0",
+        "validatedAtUtc": "2026-12-13T16:22:11Z"
     }
 }

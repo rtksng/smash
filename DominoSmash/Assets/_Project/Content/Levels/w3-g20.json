@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w3-g20",
     "name": "Winding Greenhouse",
     "world": 3,
     "index": 7,
     "mode": "classic",
     "difficulty": 1,
+    "ballLimit": 3,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 41,
     "theme": "garden",
     "hint": "The plate starts the gear's motor.",
     "teaches": "Pendulums, pressure plates and gears",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -446,6 +450,7 @@
         }
     ],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": -7.000999927520752,
         "pitch": 6.78000020980835,
@@ -462,13 +467,13 @@
         "successRatio": 1.0,
         "samples": 49,
         "wins": 49,
-        "meanSettleSeconds": 6.849999904632568,
+        "meanSettleSeconds": 6.850041389465332,
         "bodyCount": 13,
         "peakActiveBodies": 21,
-        "peakStepMs": 1.8229999542236328,
-        "notes": "stars 3, destruction 0.50, tolerance ±0.70°",
-        "validatorVersion": "1.4",
-        "contentHash": "40aa58e3bbac55e5",
-        "validatedAtUtc": "2026-12-13T08:28:44Z"
+        "peakStepMs": 0.5910999774932861,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "f85a973cae5f32d8",
+        "validatedAtUtc": "2026-12-13T16:22:05Z"
     }
 }

@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w7-g14",
     "name": "Static Reactor",
     "world": 7,
     "index": 6,
     "mode": "classic",
     "difficulty": 1,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 108,
     "theme": "lab",
     "hint": "Switch the gravity field on.",
     "teaches": "Magnets and gravity fields",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -420,6 +424,7 @@
         }
     ],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 12.854000091552734,
         "pitch": 6.116000175476074,
@@ -436,13 +441,13 @@
         "successRatio": 1.0,
         "samples": 49,
         "wins": 49,
-        "meanSettleSeconds": 5.7170000076293945,
+        "meanSettleSeconds": 3.399996757507324,
         "bodyCount": 12,
         "peakActiveBodies": 14,
-        "peakStepMs": 2.5,
-        "notes": "stars 3, destruction 0.50, tolerance ±0.70°",
-        "validatorVersion": "1.4",
-        "contentHash": "fb266ed607135d3f",
-        "validatedAtUtc": "2026-12-13T08:38:22Z"
+        "peakStepMs": 0.4650000035762787,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "56913378a01f8bf1",
+        "validatedAtUtc": "2026-12-13T16:22:11Z"
     }
 }

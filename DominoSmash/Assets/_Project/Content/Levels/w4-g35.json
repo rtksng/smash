@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w4-g35",
     "name": "Sunlit Arch",
     "world": 4,
     "index": 16,
     "mode": "classic",
     "difficulty": 4,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 67,
     "theme": "canyon",
     "hint": "Roll it down the slope.",
     "teaches": "Ramps, boulders and bridges",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -349,6 +353,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": -1.3660000562667847,
         "pitch": 12.01200008392334,
@@ -365,13 +370,13 @@
         "successRatio": 0.367000013589859,
         "samples": 49,
         "wins": 18,
-        "meanSettleSeconds": 6.316999912261963,
+        "meanSettleSeconds": 3.3166635036468506,
         "bodyCount": 11,
         "peakActiveBodies": 16,
-        "peakStepMs": 0.9160000085830688,
-        "notes": "stars 1, destruction 0.43, tolerance ±0.30°",
-        "validatorVersion": "1.4",
-        "contentHash": "efe8d1713aa601ca",
-        "validatedAtUtc": "2026-12-13T08:32:49Z"
+        "peakStepMs": 0.6074000000953674,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "13dcf9b28f789c10",
+        "validatedAtUtc": "2026-12-13T16:22:07Z"
     }
 }

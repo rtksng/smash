@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w4-g22",
     "name": "Golden Butte",
     "world": 4,
     "index": 14,
     "mode": "classic",
     "difficulty": 3,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 65,
     "theme": "canyon",
     "hint": "One arc can pass through every crystal.",
     "teaches": "Ramps, boulders and bridges",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -361,6 +365,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": -5.848999977111816,
         "pitch": 8.055999755859375,
@@ -377,13 +382,13 @@
         "successRatio": 0.5920000076293945,
         "samples": 49,
         "wins": 29,
-        "meanSettleSeconds": 5.0,
+        "meanSettleSeconds": 3.549997091293335,
         "bodyCount": 11,
         "peakActiveBodies": 23,
-        "peakStepMs": 1.062000036239624,
-        "notes": "stars 2, destruction 0.50, tolerance ±0.35°",
-        "validatorVersion": "1.4",
-        "contentHash": "2be80147ab7d2c43",
-        "validatedAtUtc": "2026-12-13T08:31:59Z"
+        "peakStepMs": 0.2971000075340271,
+        "notes": "Two fresh scenes, 3 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "4f24f616864b548d",
+        "validatedAtUtc": "2026-12-13T16:22:07Z"
     }
 }

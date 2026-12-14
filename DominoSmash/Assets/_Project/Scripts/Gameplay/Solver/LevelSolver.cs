@@ -120,8 +120,21 @@ namespace DominoSmash.Gameplay
                 var outcome = new ShotOutcome { Shot = shot, BodyCount = context.Bodies.Count };
                 double totalMs = 0;
                 SimulationCount++;
-                while (!monitor.Done)
+                var sequence = level.solution.shots;
+                int next = 1;
+                int maxSteps = Mathf.CeilToInt(level.objectives.maxSimulationTime / Dt) +
+                    (sequence.Count == 0 ? 0 : sequence[sequence.Count - 1].step);
+                while (!monitor.Done || next < sequence.Count)
                 {
+                    if (outcome.Steps >= maxSteps) break;
+                    if (next < sequence.Count && outcome.Steps == sequence[next].step)
+                    {
+                        RecordedShot follow = sequence[next++];
+                        if (context.ProtectedLost > 0 || context.TargetsCleared == context.TargetsTotal) break;
+                        context.RetireProjectile();
+                        Fire(built, new ShotSpec(follow.yaw, follow.pitch, follow.power));
+                        monitor.Reset();
+                    }
                     if (AbortOnProtectedLoss && context.ProtectedLost > 0) break;
                     _stopwatch.Restart();
                     Step(context);
@@ -140,7 +153,8 @@ namespace DominoSmash.Gameplay
                 }
 
                 outcome.MeanStepMs = outcome.Steps > 0 ? (float)(totalMs / outcome.Steps) : 0f;
-                outcome.Result = OutcomeEvaluator.Evaluate(context, level.objectives, monitor.TimedOut);
+                outcome.Result = OutcomeEvaluator.Evaluate(context, level.objectives, monitor.TimedOut || !monitor.Done);
+                if (!monitor.Done) outcome.Result.Victory = false;
                 outcome.StateHash = HashState(context);
                 CleanupProjectile(context);
                 return outcome;

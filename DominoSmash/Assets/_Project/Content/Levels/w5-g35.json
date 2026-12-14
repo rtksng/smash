@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w5-g35",
     "name": "Breezy Harbour",
     "world": 5,
     "index": 5,
     "mode": "classic",
     "difficulty": 1,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 73,
     "theme": "harbor",
     "hint": "Fly through every rope in one arc.",
     "teaches": "Ropes and hanging weights",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -389,6 +393,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 3.5280001163482666,
         "pitch": 20.100000381469727,
@@ -405,13 +410,13 @@
         "successRatio": 1.0,
         "samples": 49,
         "wins": 49,
-        "meanSettleSeconds": 5.083000183105469,
+        "meanSettleSeconds": 3.299996852874756,
         "bodyCount": 11,
         "peakActiveBodies": 8,
-        "peakStepMs": 1.0779999494552612,
-        "notes": "stars 3, destruction 0.67, tolerance ±0.70°",
-        "validatorVersion": "1.4",
-        "contentHash": "c87d03d5409245c5",
-        "validatedAtUtc": "2026-12-13T08:34:50Z"
+        "peakStepMs": 0.6053000092506409,
+        "notes": "Two fresh scenes, 1 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "0e4d3e9d45f4e942",
+        "validatedAtUtc": "2026-12-13T16:22:08Z"
     }
 }

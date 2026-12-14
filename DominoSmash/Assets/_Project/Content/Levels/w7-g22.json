@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w7-g22",
     "name": "Charged Pulse",
     "world": 7,
     "index": 17,
     "mode": "classic",
     "difficulty": 4,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 119,
     "theme": "lab",
     "hint": "Switch the gravity field on.",
     "teaches": "Magnets and gravity fields",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -439,6 +443,7 @@
         }
     ],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 11.0,
         "pitch": 3.0,
@@ -455,13 +460,13 @@
         "successRatio": 0.4690000116825104,
         "samples": 49,
         "wins": 23,
-        "meanSettleSeconds": 6.316999912261963,
+        "meanSettleSeconds": 3.5166633129119873,
         "bodyCount": 13,
         "peakActiveBodies": 21,
-        "peakStepMs": 2.1679999828338623,
-        "notes": "stars 3, destruction 0.43, tolerance ±0.30°",
-        "validatorVersion": "1.4",
-        "contentHash": "9d0e074632eacd04",
-        "validatedAtUtc": "2026-12-13T08:38:54Z"
+        "peakStepMs": 0.6604999899864197,
+        "notes": "Two fresh scenes, 3 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "274888f8b60d117d",
+        "validatedAtUtc": "2026-12-13T16:22:12Z"
     }
 }

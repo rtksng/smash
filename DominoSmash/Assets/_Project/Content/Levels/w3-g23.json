@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w3-g23",
     "name": "Dewy Pergola",
     "world": 3,
     "index": 6,
     "mode": "classic",
     "difficulty": 1,
+    "ballLimit": 3,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 40,
     "theme": "garden",
     "hint": "The plate releases the pendulum.",
     "teaches": "Pendulums, pressure plates and gears",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -384,6 +388,7 @@
         }
     ],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 0.210999995470047,
         "pitch": 5.973999977111816,
@@ -400,13 +405,13 @@
         "successRatio": 1.0,
         "samples": 49,
         "wins": 49,
-        "meanSettleSeconds": 22.016000747680664,
+        "meanSettleSeconds": 3.9666693210601807,
         "bodyCount": 11,
         "peakActiveBodies": 9,
-        "peakStepMs": 0.9169999957084656,
-        "notes": "stars 1, destruction 0.20, tolerance ±0.70°",
-        "validatorVersion": "1.4",
-        "contentHash": "d98bd8cdaa28be1f",
-        "validatedAtUtc": "2026-12-13T08:29:09Z"
+        "peakStepMs": 0.3741999864578247,
+        "notes": "Two fresh scenes, 1 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "ecea7fcae62f5bed",
+        "validatedAtUtc": "2026-12-13T16:22:04Z"
     }
 }

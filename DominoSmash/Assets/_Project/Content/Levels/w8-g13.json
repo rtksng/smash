@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w8-g13",
     "name": "Jolly Encore",
     "world": 8,
     "index": 16,
     "mode": "classic",
     "difficulty": 3,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 135,
     "theme": "festival",
     "hint": "Light the first crate; the rest follow.",
     "teaches": "Pop crates and grand finales",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -341,6 +345,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": -6.360000133514404,
         "pitch": 2.8559999465942383,
@@ -357,13 +362,13 @@
         "successRatio": 0.8980000019073486,
         "samples": 49,
         "wins": 44,
-        "meanSettleSeconds": 5.7829999923706055,
+        "meanSettleSeconds": 5.083351135253906,
         "bodyCount": 9,
         "peakActiveBodies": 37,
-        "peakStepMs": 1.8380000591278076,
-        "notes": "stars 3, destruction 1.00, tolerance ±0.30°",
-        "validatorVersion": "1.4",
-        "contentHash": "c51f9d5c18e3a2b4",
-        "validatedAtUtc": "2026-12-13T08:40:46Z"
+        "peakStepMs": 0.5699999928474426,
+        "notes": "Two fresh scenes, 4 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "2d3143fe241b9683",
+        "validatedAtUtc": "2026-12-13T16:22:14Z"
     }
 }

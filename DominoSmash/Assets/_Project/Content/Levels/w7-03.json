@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w7-03",
     "name": "Polarity",
     "world": 7,
     "index": 3,
     "mode": "classic",
     "difficulty": 3,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 105,
     "theme": "lab",
     "hint": "Turn the magnet on and the iron blocks do the rest.",
     "teaches": "Magnets pull metal blocks",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -328,6 +332,7 @@
         }
     ],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 0.0,
         "pitch": -3.799999952316284,
@@ -344,13 +349,13 @@
         "successRatio": 0.75,
         "samples": 28,
         "wins": 21,
-        "meanSettleSeconds": 7.367000102996826,
+        "meanSettleSeconds": 7.366714954376221,
         "bodyCount": 9,
         "peakActiveBodies": 16,
-        "peakStepMs": 1.2510000467300415,
-        "notes": "stars 3, destruction 1.00, tolerance ±0.30°",
-        "validatorVersion": "1.4",
-        "contentHash": "a06979b0c1576966",
-        "validatedAtUtc": "2026-12-13T08:22:03Z"
+        "peakStepMs": 0.382999986410141,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "a1e9f172633cdd29",
+        "validatedAtUtc": "2026-12-13T16:22:11Z"
     }
 }

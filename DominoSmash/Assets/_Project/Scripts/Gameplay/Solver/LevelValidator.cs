@@ -81,7 +81,7 @@ namespace DominoSmash.Gameplay
     /// </summary>
     public static class LevelValidator
     {
-        public const string Version = "1.4";
+        public const string Version = "2.0";
 
         public static ValidationReport Validate(LevelSolver solver, LevelDefinition source, ValidationSettings settings, out LevelDefinition validated)
         {
@@ -111,6 +111,53 @@ namespace DominoSmash.Gameplay
             {
                 report.problems.Add("Unstable without a shot: '" + report.worstObject + "' moved " + stability.MaxDisplacement.ToString("0.000") + " m / " +
                                     stability.MaxRotation.ToString("0.0") + "°, breaks " + stability.BreaksWithoutShot + ", lost " + stability.TargetsLostWithoutShot);
+                Finish(report, clock, solver, startSims);
+                return report;
+            }
+
+            if (level.solution.shots.Count > 0)
+            {
+                RecordedShot input = level.solution.shots[0];
+                var initial = new ShotSpec(input.yaw, input.pitch, input.power);
+                var primary = ColdReplay(solver, level, initial);
+                var repeat = ColdReplay(solver, level, initial);
+                Record(report, primary);
+                report.solved = primary.Result.Victory && repeat.Result.Victory;
+                report.deterministic = primary.StateHash == repeat.StateHash;
+                if (!report.solved || !report.deterministic) report.problems.Add("Recorded sequence did not reproduce a win");
+                if (level.cannon.projectile != ProjectileCatalog.Standard) report.problems.Add("Record the standard ball");
+                var offsets = new[] { Vector2.up, Vector2.down, Vector2.left, Vector2.right };
+                report.mapSamples = 5;
+                report.mapWins = primary.Result.Victory ? 1 : 0;
+                foreach (var offset in offsets)
+                {
+                    float yaw = input.yaw + offset.x * settings.MinTolerance;
+                    float pitch = input.pitch + offset.y * settings.MinTolerance;
+                    if (yaw < level.cannon.minYaw || yaw > level.cannon.maxYaw || pitch < level.cannon.minPitch || pitch > level.cannon.maxPitch) continue;
+                    if (ColdReplay(solver, level, new ShotSpec(yaw, pitch, input.power)).Result.Victory) report.mapWins++;
+                }
+                if (report.mapWins < 4) report.problems.Add("Sequence is too sensitive to the first aim");
+                report.tolerance = report.mapWins == 5 ? settings.MinTolerance : 0f;
+                if (report.problems.Count == 0)
+                {
+                    level.solution.hasSolution = true;
+                    level.solution.yaw = input.yaw;
+                    level.solution.pitch = input.pitch;
+                    level.solution.power = input.power;
+                    level.solution.recordedBy = "LevelValidator " + Version;
+                    level.solution.recordedAtUtc = DateTime.UtcNow.ToString("s") + "Z";
+                    level.solution.toleranceDegrees = report.tolerance;
+                    level.validation = new ValidationRecord
+                    {
+                        validated = true, stable = true, solvable = true, deterministicReplay = true,
+                        samples = report.mapSamples, wins = report.mapWins, successRatio = report.mapWins / 5f,
+                        meanSettleSeconds = primary.Result.Duration, bodyCount = primary.BodyCount,
+                        peakActiveBodies = primary.PeakAwakeBodies, peakStepMs = primary.PeakStepMs,
+                        validatorVersion = Version, validatedAtUtc = level.solution.recordedAtUtc,
+                        contentHash = ContentHash(level), notes = "Recorded sequence, first-aim offsets"
+                    };
+                    validated = level;
+                }
                 Finish(report, clock, solver, startSims);
                 return report;
             }
@@ -414,6 +461,9 @@ namespace DominoSmash.Gameplay
         [Serializable]
         private sealed class PhysicsContent
         {
+            public int allowance;
+            public float cooldown;
+            public SolutionDefinition solution;
             public float gravity;
             public CannonDefinition cannon;
             public ArenaDefinition arena;
@@ -430,6 +480,9 @@ namespace DominoSmash.Gameplay
         {
             var content = new PhysicsContent
             {
+                allowance = level.ballLimit,
+                cooldown = level.shotCooldown,
+                solution = level.solution,
                 gravity = level.gravity,
                 cannon = level.cannon,
                 arena = level.arena,

@@ -102,7 +102,8 @@ namespace DominoSmash.Tests.EditMode
             Assert.IsTrue(LevelSerializer.TryParse("{\"schemaVersion\":0,\"id\":\"mini\",\"name\":\"Mini\"}", out LevelDefinition level, out string error), error);
 
             Assert.AreEqual("mini", level.id);
-            Assert.AreEqual(1, level.schemaVersion, "Unversioned files are treated as schema 1");
+            Assert.AreEqual(LevelSchema.CurrentVersion, level.schemaVersion);
+            Assert.GreaterOrEqual(level.ballLimit, 2);
             Assert.IsNotNull(level.cannon);
             Assert.IsNotNull(level.camera);
             Assert.IsNotNull(level.arena);

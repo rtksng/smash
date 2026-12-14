@@ -130,6 +130,7 @@ namespace DominoSmash.Gameplay
 
         public void SnapTo(float yaw, float pitch)
         {
+            _recoil = _recoilVelocity = 0f;
             _targetYaw = _yaw = yaw;
             _targetPitch = _pitch = pitch;
             Apply();
@@ -148,7 +149,7 @@ namespace DominoSmash.Gameplay
 
         private void Update()
         {
-            float dt = Time.unscaledDeltaTime;
+            float dt = Mathf.Min(Time.deltaTime, 0.04f);
             _yaw = Damp.Exp(_yaw, _targetYaw, 22f, dt);
             _pitch = Damp.Exp(_pitch, _targetPitch, 22f, dt);
             // Spring back from recoil.

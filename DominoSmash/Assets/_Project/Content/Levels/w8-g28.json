@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w8-g28",
     "name": "Fizzy Bandstand",
     "world": 8,
     "index": 9,
     "mode": "classic",
     "difficulty": 1,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 128,
     "theme": "festival",
     "hint": "One pop clears the whole cluster.",
     "teaches": "Pop crates and grand finales",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -234,6 +238,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": -8.232000350952148,
         "pitch": 5.423999786376953,
@@ -250,13 +255,13 @@
         "successRatio": 1.0,
         "samples": 49,
         "wins": 49,
-        "meanSettleSeconds": 5.316999912261963,
+        "meanSettleSeconds": 4.500010013580322,
         "bodyCount": 6,
         "peakActiveBodies": 24,
-        "peakStepMs": 1.9220000505447388,
-        "notes": "stars 3, destruction 1.00, tolerance ±0.70°",
-        "validatorVersion": "1.4",
-        "contentHash": "3bb1b22cab1c6965",
-        "validatedAtUtc": "2026-12-13T08:41:23Z"
+        "peakStepMs": 0.5825999975204468,
+        "notes": "Two fresh scenes, 3 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "9a84bdc97b2ed231",
+        "validatedAtUtc": "2026-12-13T16:22:13Z"
     }
 }

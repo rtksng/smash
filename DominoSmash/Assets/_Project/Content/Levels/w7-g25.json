@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w7-g25",
     "name": "Weightless Signal",
     "world": 7,
     "index": 12,
     "mode": "classic",
     "difficulty": 1,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 114,
     "theme": "lab",
     "hint": "Switch the gravity field on.",
     "teaches": "Magnets and gravity fields",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -470,6 +474,7 @@
         }
     ],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 7.491000175476074,
         "pitch": 6.353000164031982,
@@ -486,13 +491,13 @@
         "successRatio": 1.0,
         "samples": 49,
         "wins": 49,
-        "meanSettleSeconds": 6.333000183105469,
+        "meanSettleSeconds": 5.650025367736816,
         "bodyCount": 14,
         "peakActiveBodies": 21,
-        "peakStepMs": 1.809000015258789,
-        "notes": "stars 3, destruction 0.43, tolerance ±0.70°",
-        "validatorVersion": "1.4",
-        "contentHash": "ce4890d74afbe661",
-        "validatedAtUtc": "2026-12-13T08:39:09Z"
+        "peakStepMs": 0.6226999759674072,
+        "notes": "Two fresh scenes, 3 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "551e29372066a615",
+        "validatedAtUtc": "2026-12-13T16:22:12Z"
     }
 }

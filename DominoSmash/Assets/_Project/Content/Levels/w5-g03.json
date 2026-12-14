@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w5-g03",
     "name": "Misty Pulley",
     "world": 5,
     "index": 14,
     "mode": "classic",
     "difficulty": 3,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 82,
     "theme": "harbor",
     "hint": "Swing the weight into the shelf.",
     "teaches": "Ropes and hanging weights",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -408,6 +412,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 6.048999786376953,
         "pitch": 15.065999984741211,
@@ -424,13 +429,13 @@
         "successRatio": 0.7350000143051147,
         "samples": 49,
         "wins": 36,
-        "meanSettleSeconds": 6.416999816894531,
+        "meanSettleSeconds": 16.333248138427734,
         "bodyCount": 12,
         "peakActiveBodies": 17,
-        "peakStepMs": 1.4869999885559082,
-        "notes": "stars 2, destruction 1.00, tolerance ±0.30°",
-        "validatorVersion": "1.4",
-        "contentHash": "630ecf907c6cf04b",
-        "validatedAtUtc": "2026-12-13T08:33:15Z"
+        "peakStepMs": 0.5813000202178955,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "3c6ddee9dceb6e23",
+        "validatedAtUtc": "2026-12-13T16:22:09Z"
     }
 }

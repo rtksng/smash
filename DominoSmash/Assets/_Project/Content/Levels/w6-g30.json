@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w6-g30",
     "name": "Busy Valve",
     "world": 6,
     "index": 17,
     "mode": "classic",
     "difficulty": 3,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 102,
     "theme": "factory",
     "hint": "Topple the first tower into the next.",
     "teaches": "Springs, conveyors and movers",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -493,6 +497,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 8.979999542236328,
         "pitch": 3.750999927520752,
@@ -509,13 +514,13 @@
         "successRatio": 0.652999997138977,
         "samples": 49,
         "wins": 32,
-        "meanSettleSeconds": 4.099999904632568,
+        "meanSettleSeconds": 4.10000467300415,
         "bodyCount": 17,
         "peakActiveBodies": 24,
-        "peakStepMs": 0.9909999966621399,
-        "notes": "stars 3, destruction 0.79, tolerance ±0.30°",
-        "validatorVersion": "1.4",
-        "contentHash": "aeaaaaed5fa4b48d",
-        "validatedAtUtc": "2026-12-13T08:37:04Z"
+        "peakStepMs": 0.4296000003814697,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "ed6328ca8f038645",
+        "validatedAtUtc": "2026-12-13T16:22:11Z"
     }
 }

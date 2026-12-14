@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w7-g11",
     "name": "Curious Prototype",
     "world": 7,
     "index": 10,
     "mode": "classic",
     "difficulty": 1,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 112,
     "theme": "lab",
     "hint": "The magnet pulls the iron blocks.",
     "teaches": "Magnets and gravity fields",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -459,6 +463,7 @@
         }
     ],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": -0.7409999966621399,
         "pitch": 6.1529998779296875,
@@ -475,13 +480,13 @@
         "successRatio": 1.0,
         "samples": 49,
         "wins": 49,
-        "meanSettleSeconds": 6.132999897003174,
+        "meanSettleSeconds": 6.133365154266357,
         "bodyCount": 14,
         "peakActiveBodies": 16,
-        "peakStepMs": 1.0190000534057617,
-        "notes": "stars 3, destruction 0.50, tolerance ±0.70°",
-        "validatorVersion": "1.4",
-        "contentHash": "883ad506791f0ee8",
-        "validatedAtUtc": "2026-12-13T08:38:05Z"
+        "peakStepMs": 0.4578000009059906,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "c9d8c6f791a103d0",
+        "validatedAtUtc": "2026-12-13T16:22:12Z"
     }
 }

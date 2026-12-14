@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w3-04",
     "name": "Wrecking Ball",
     "world": 3,
     "index": 4,
     "mode": "classic",
     "difficulty": 2,
+    "ballLimit": 3,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 38,
     "theme": "garden",
     "hint": "Hit the hanging ball hard and let it swing through.",
     "teaches": "Momentum transfers",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -371,6 +375,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 0.0,
         "pitch": 7.418000221252441,
@@ -387,13 +392,13 @@
         "successRatio": 0.8980000019073486,
         "samples": 49,
         "wins": 44,
-        "meanSettleSeconds": 4.066999912261963,
+        "meanSettleSeconds": 4.066670894622803,
         "bodyCount": 11,
         "peakActiveBodies": 15,
-        "peakStepMs": 1.9600000381469727,
-        "notes": "stars 1, destruction 0.33, tolerance ±0.62°",
-        "validatorVersion": "1.4",
-        "contentHash": "b80f6f9a1c4e491a",
-        "validatedAtUtc": "2026-12-13T08:21:04Z"
+        "peakStepMs": 0.9577000141143799,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "e272b0c61a896531",
+        "validatedAtUtc": "2026-12-13T16:22:04Z"
     }
 }

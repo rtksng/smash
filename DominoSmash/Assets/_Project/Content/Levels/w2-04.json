@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w2-04",
     "name": "Curling",
     "world": 2,
     "index": 4,
     "mode": "classic",
     "difficulty": 3,
+    "ballLimit": 4,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 21,
     "theme": "glacier",
     "hint": "Hit the stone dead centre so it slides straight.",
     "teaches": "Steer a sliding stone",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -224,6 +228,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": -0.20000000298023224,
         "pitch": 3.2219998836517334,
@@ -240,13 +245,13 @@
         "successRatio": 0.7549999952316284,
         "samples": 49,
         "wins": 37,
-        "meanSettleSeconds": 6.449999809265137,
+        "meanSettleSeconds": 4.2833404541015625,
         "bodyCount": 6,
         "peakActiveBodies": 17,
-        "peakStepMs": 1.1640000343322754,
-        "notes": "stars 3, destruction 1.00, tolerance ±0.30°",
-        "validatorVersion": "1.4",
-        "contentHash": "7419a93d842fb2af",
-        "validatedAtUtc": "2026-12-13T08:20:50Z"
+        "peakStepMs": 0.4936999976634979,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "e766e7c2ad9cfa3a",
+        "validatedAtUtc": "2026-12-13T16:22:03Z"
     }
 }

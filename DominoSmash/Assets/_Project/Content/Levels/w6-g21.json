@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w6-g21",
     "name": "Rattling Assembly",
     "world": 6,
     "index": 10,
     "mode": "classic",
     "difficulty": 1,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 95,
     "theme": "factory",
     "hint": "The plate drives the piston.",
     "teaches": "Springs, conveyors and movers",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -549,6 +553,7 @@
         }
     ],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 8.843000411987305,
         "pitch": 6.730000019073486,
@@ -565,13 +570,13 @@
         "successRatio": 1.0,
         "samples": 49,
         "wins": 49,
-        "meanSettleSeconds": 5.683000087738037,
+        "meanSettleSeconds": 4.000003337860107,
         "bodyCount": 17,
         "peakActiveBodies": 11,
-        "peakStepMs": 1.0679999589920044,
-        "notes": "stars 3, destruction 0.50, tolerance ±0.70°",
-        "validatorVersion": "1.4",
-        "contentHash": "3c2109c668a0b175",
-        "validatedAtUtc": "2026-12-13T08:36:21Z"
+        "peakStepMs": 0.5095999836921692,
+        "notes": "Two fresh scenes, 1 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "4f8f5fc8cea0a6a2",
+        "validatedAtUtc": "2026-12-13T16:22:10Z"
     }
 }

@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w4-g25",
     "name": "Amber Trail",
     "world": 4,
     "index": 9,
     "mode": "classic",
     "difficulty": 2,
+    "ballLimit": 3,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 60,
     "theme": "canyon",
     "hint": "Tip the first domino toward the crystals.",
     "teaches": "Ramps, boulders and bridges",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -418,6 +422,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": -13.743000030517578,
         "pitch": 3.872999906539917,
@@ -434,13 +439,13 @@
         "successRatio": 0.8569999933242798,
         "samples": 49,
         "wins": 42,
-        "meanSettleSeconds": 5.583000183105469,
+        "meanSettleSeconds": 3.633331537246704,
         "bodyCount": 14,
         "peakActiveBodies": 15,
-        "peakStepMs": 1.027999997138977,
-        "notes": "stars 3, destruction 0.55, tolerance ±0.47°",
-        "validatorVersion": "1.4",
-        "contentHash": "d693281e2e85a106",
-        "validatedAtUtc": "2026-12-13T08:32:06Z"
+        "peakStepMs": 0.5126000046730042,
+        "notes": "Two fresh scenes, 1 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "2fb0cbe1b0b712af",
+        "validatedAtUtc": "2026-12-13T16:22:07Z"
     }
 }

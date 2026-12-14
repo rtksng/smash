@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w2-g13",
     "name": "Gleaming Pass",
     "world": 2,
     "index": 17,
     "mode": "classic",
     "difficulty": 3,
+    "ballLimit": 3,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 34,
     "theme": "glacier",
     "hint": "Slide the ice block down its lane.",
     "teaches": "Ice slides and glass panes",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -249,6 +253,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 11.949999809265137,
         "pitch": 4.526000022888184,
@@ -265,13 +270,13 @@
         "successRatio": 0.5509999990463257,
         "samples": 49,
         "wins": 27,
-        "meanSettleSeconds": 5.7170000076293945,
+        "meanSettleSeconds": 2.8999972343444824,
         "bodyCount": 7,
         "peakActiveBodies": 16,
-        "peakStepMs": 1.2000000476837158,
-        "notes": "stars 3, destruction 0.80, tolerance ±0.30°",
-        "validatorVersion": "1.4",
-        "contentHash": "493cfcacb1701162",
-        "validatedAtUtc": "2026-12-13T08:25:38Z"
+        "peakStepMs": 0.36419999599456787,
+        "notes": "Two fresh scenes, 1 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "cc48a4944a504ec5",
+        "validatedAtUtc": "2026-12-13T16:22:04Z"
     }
 }

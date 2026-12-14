@@ -76,7 +76,12 @@ namespace DominoSmash.Levels
                 return false;
             }
 
-            if (level.schemaVersion < 1) level.schemaVersion = 1;
+            if (level.schemaVersion < 2)
+            {
+                level.ballLimit = level.world <= 2 ? 4 : level.world <= 4 ? 3 : 2;
+                level.shotCooldown = 0.65f;
+                level.schemaVersion = LevelSchema.CurrentVersion;
+            }
             if (level.objects == null) level.objects = new List<LevelObjectDefinition>();
             if (level.links == null) level.links = new List<LinkDefinition>();
             if (level.cannon == null) level.cannon = new CannonDefinition();
@@ -84,6 +89,7 @@ namespace DominoSmash.Levels
             if (level.arena == null) level.arena = new ArenaDefinition();
             if (level.objectives == null) level.objectives = new ObjectiveDefinition();
             if (level.solution == null) level.solution = new SolutionDefinition();
+            if (level.solution.shots == null) level.solution.shots = new List<RecordedShot>();
             if (level.validation == null) level.validation = new ValidationRecord();
             for (int i = 0; i < level.objects.Count; i++)
             {
@@ -110,6 +116,24 @@ namespace DominoSmash.Levels
             if (string.IsNullOrEmpty(level.name)) problems.Add("Missing level name");
             if (level.gravity > -1f || level.gravity < -60f) problems.Add("Gravity out of range: " + level.gravity);
 
+            if (level.ballLimit < 1 || level.ballLimit > 20) problems.Add("Set a ball limit between 1 and 20");
+            if (!(level.shotCooldown >= 0.3f && level.shotCooldown <= 5f)) problems.Add("Invalid shot cooldown");
+            if (level.solution.shots.Count > level.ballLimit) problems.Add("Solution exceeds ball allowance");
+            int previousStep = -1;
+            foreach (var shot in level.solution.shots)
+            {
+                if (shot == null || (previousStep < 0 ? shot.step != 0 : shot.step - previousStep < Mathf.CeilToInt(level.shotCooldown * 60f - 0.001f)))
+                    problems.Add("Invalid shot timing");
+                else
+                {
+                    if (!(shot.yaw >= level.cannon.minYaw && shot.yaw <= level.cannon.maxYaw &&
+                        shot.pitch >= level.cannon.minPitch && shot.pitch <= level.cannon.maxPitch &&
+                        shot.power >= (level.cannon.allowPower ? level.cannon.minPower : 1f) && shot.power <= 1f))
+                        problems.Add("Shot lies outside cannon limits");
+                    if (shot.step > 60 * 300) problems.Add("Recording exceeds five minutes");
+                    previousStep = shot.step;
+                }
+            }
             CannonDefinition c = level.cannon;
             if (c.minYaw >= c.maxYaw) problems.Add("Cannon yaw range is empty");
             if (c.minPitch >= c.maxPitch) problems.Add("Cannon pitch range is empty");

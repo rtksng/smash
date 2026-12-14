@@ -28,7 +28,7 @@ namespace DominoSmash.UI
             _logo = new IconView("logo");
             _logo.AddToClassList("splash__logo");
             center.Add(_logo);
-            UiKit.Text("One shot. Total chaos.", "splash__tag t-hud", center);
+            UiKit.Text("Tap. Topple. Repeat.", "splash__tag t-hud", center);
 
             var bottom = UiKit.El("splash__bottom", Safe);
             _progress = new ProgressBar(Tone.Gold);

@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w3-g35",
     "name": "Dewy Meadow",
     "world": 3,
     "index": 14,
     "mode": "classic",
     "difficulty": 3,
+    "ballLimit": 3,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 48,
     "theme": "garden",
     "hint": "Hit the hanging ball and let it swing.",
     "teaches": "Pendulums, pressure plates and gears",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -340,6 +344,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": -0.7269999980926514,
         "pitch": 7.827000141143799,
@@ -356,13 +361,13 @@
         "successRatio": 0.8370000123977661,
         "samples": 49,
         "wins": 41,
-        "meanSettleSeconds": 5.75,
+        "meanSettleSeconds": 5.750026702880859,
         "bodyCount": 10,
         "peakActiveBodies": 17,
-        "peakStepMs": 2.003999948501587,
-        "notes": "stars 1, destruction 0.33, tolerance ±0.30°",
-        "validatorVersion": "1.4",
-        "contentHash": "3a77b12bed3beb3c",
-        "validatedAtUtc": "2026-12-13T08:30:15Z"
+        "peakStepMs": 0.47620001435279846,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "c61a8509f84965b5",
+        "validatedAtUtc": "2026-12-13T16:22:05Z"
     }
 }

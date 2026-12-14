@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w4-02",
     "name": "Bridge Out",
     "world": 4,
     "index": 2,
     "mode": "classic",
     "difficulty": 2,
+    "ballLimit": 3,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 53,
     "theme": "canyon",
     "hint": "Bring the whole bridge down at once.",
     "teaches": "Joints break under impact",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -234,6 +238,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 0.20000000298023224,
         "pitch": 10.199999809265137,
@@ -250,13 +255,13 @@
         "successRatio": 0.5099999904632568,
         "samples": 49,
         "wins": 25,
-        "meanSettleSeconds": 5.867000102996826,
+        "meanSettleSeconds": 4.050004005432129,
         "bodyCount": 11,
         "peakActiveBodies": 28,
-        "peakStepMs": 1.5049999952316284,
-        "notes": "stars 3, destruction 1.00, tolerance ±0.30°",
-        "validatorVersion": "1.4",
-        "contentHash": "fafd39da93128af0",
-        "validatedAtUtc": "2026-12-13T08:21:13Z"
+        "peakStepMs": 1.127500057220459,
+        "notes": "Two fresh scenes, 3 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "069cc8cee86cd24c",
+        "validatedAtUtc": "2026-12-13T16:22:06Z"
     }
 }

@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w8-g01",
     "name": "Jolly Party",
     "world": 8,
     "index": 4,
     "mode": "classic",
     "difficulty": 1,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 123,
     "theme": "festival",
     "hint": "One pop clears the whole cluster.",
     "teaches": "Pop crates and grand finales",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -309,6 +313,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 2.115999937057495,
         "pitch": 5.043000221252441,
@@ -325,13 +330,13 @@
         "successRatio": 1.0,
         "samples": 49,
         "wins": 49,
-        "meanSettleSeconds": 5.117000102996826,
+        "meanSettleSeconds": 2.5333309173583984,
         "bodyCount": 9,
         "peakActiveBodies": 42,
-        "peakStepMs": 3.5,
-        "notes": "stars 3, destruction 1.00, tolerance ±0.70°",
-        "validatorVersion": "1.4",
-        "contentHash": "97c49a6c1ac6f80d",
-        "validatedAtUtc": "2026-12-13T08:40:19Z"
+        "peakStepMs": 1.0813000202178955,
+        "notes": "Two fresh scenes, 6 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "ff7ca4c39e39e089",
+        "validatedAtUtc": "2026-12-13T16:22:13Z"
     }
 }

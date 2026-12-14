@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w8-g15",
     "name": "Sparkly Spectacle",
     "world": 8,
     "index": 6,
     "mode": "classic",
     "difficulty": 1,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 125,
     "theme": "festival",
     "hint": "One pop clears the whole cluster.",
     "teaches": "Pop crates and grand finales",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -259,6 +263,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 0.041999999433755875,
         "pitch": 5.703999996185303,
@@ -275,13 +280,13 @@
         "successRatio": 1.0,
         "samples": 49,
         "wins": 49,
-        "meanSettleSeconds": 5.333000183105469,
+        "meanSettleSeconds": 3.2166635990142822,
         "bodyCount": 7,
         "peakActiveBodies": 30,
-        "peakStepMs": 2.811000108718872,
-        "notes": "stars 3, destruction 1.00, tolerance ±0.70°",
-        "validatorVersion": "1.4",
-        "contentHash": "34b2739d5d5fd015",
-        "validatedAtUtc": "2026-12-13T08:40:51Z"
+        "peakStepMs": 0.8263999819755554,
+        "notes": "Two fresh scenes, 4 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "1a5481a6d86610fb",
+        "validatedAtUtc": "2026-12-13T16:22:13Z"
     }
 }

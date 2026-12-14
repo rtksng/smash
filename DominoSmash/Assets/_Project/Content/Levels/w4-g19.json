@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w4-g19",
     "name": "Warm Canyon",
     "world": 4,
     "index": 8,
     "mode": "classic",
     "difficulty": 1,
+    "ballLimit": 3,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 59,
     "theme": "canyon",
     "hint": "Stone slabs make heavy dominoes.",
     "teaches": "Ramps, boulders and bridges",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -343,6 +347,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": -9.321000099182129,
         "pitch": 6.394000053405762,
@@ -359,13 +364,13 @@
         "successRatio": 1.0,
         "samples": 49,
         "wins": 49,
-        "meanSettleSeconds": 7.017000198364258,
+        "meanSettleSeconds": 4.650012016296387,
         "bodyCount": 11,
         "peakActiveBodies": 16,
-        "peakStepMs": 1.4149999618530273,
-        "notes": "stars 3, destruction 0.75, tolerance ±0.70°",
-        "validatorVersion": "1.4",
-        "contentHash": "0aaac36c87945715",
-        "validatedAtUtc": "2026-12-13T08:31:46Z"
+        "peakStepMs": 0.6599000096321106,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "f378f7047191c8b5",
+        "validatedAtUtc": "2026-12-13T16:22:07Z"
     }
 }

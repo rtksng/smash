@@ -67,17 +67,18 @@ namespace DominoSmash.Gameplay
         {
             if (Done) return true;
             float sinceFire = context.TimeSinceFire;
-            if (sinceFire >= _objectives.maxSimulationTime)
-            {
-                Done = true;
-                TimedOut = true;
-                return true;
-            }
+            if (context.HasPendingSignals) return false;
+            bool overdue = sinceFire >= _objectives.maxSimulationTime;
 
             // Give the ball a moment to leave the barrel before anything can count as "settled".
             if (sinceFire < 0.6f) return false;
 
             bool won = context.TargetsTotal > 0 && context.TargetsCleared >= context.TargetsTotal;
+            // In pure knock-down stages nothing can undo the last clear.
+            if (won && _objectives.toppleBlocks && context.ProtectedTotal == 0 &&
+                !_objectives.requireAllMechanisms && context.ChainLinksActivated == context.ChainLinksTotal &&
+                _objectives.minDestruction <= 0 && context.Time - context.LastClearTime >= 0.86f)
+                return Done = true;
             float required = won ? Mathf.Min(0.6f, _objectives.settleSeconds) : _objectives.settleSeconds;
             if (context.IsActive())
             {
@@ -90,7 +91,11 @@ namespace DominoSmash.Gameplay
 
             // Nothing has happened for a long time even though something still drifts (e.g. a rolling ball).
             bool stale = context.Time - context.LastEventTime > 4f && sinceFire > 3f;
-            if (_quietTime >= required || stale) Done = true;
+            if (_quietTime >= required || ((stale || overdue) && !context.IsActive(0.36f, 0.8f)))
+            {
+                TimedOut = overdue;
+                Done = true;
+            }
             return Done;
         }
     }
@@ -108,7 +113,7 @@ namespace DominoSmash.Gameplay
                 ChainLinksActivated = context.ChainLinksActivated,
                 ChainLinksTotal = context.ChainLinksTotal,
                 Destruction = context.ComputeDestruction(),
-                Duration = context.TimeSinceFire,
+                Duration = context.Time - context.FirstFireTime,
                 Breaks = context.BreakCount,
                 TimedOut = timedOut
             };

@@ -1,3 +1,5 @@
+> **Historical baseline.** See [Gameplay overhaul](GameplayOverhaul.md) for the current controls, levels, build status and test results.
+
 # Known limitations
 
 What is not done, not verified, or only partly done. Nothing below is described elsewhere as complete.

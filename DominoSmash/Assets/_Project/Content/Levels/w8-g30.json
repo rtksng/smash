@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w8-g30",
     "name": "Loud Encore",
     "world": 8,
     "index": 17,
     "mode": "classic",
     "difficulty": 3,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 136,
     "theme": "festival",
     "hint": "Topple the first tower into the next.",
     "teaches": "Pop crates and grand finales",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -668,6 +672,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 2.0160000324249268,
         "pitch": 6.51800012588501,
@@ -684,13 +689,13 @@
         "successRatio": 0.8569999933242798,
         "samples": 49,
         "wins": 42,
-        "meanSettleSeconds": 6.5329999923706055,
+        "meanSettleSeconds": 4.000003337860107,
         "bodyCount": 24,
         "peakActiveBodies": 43,
-        "peakStepMs": 1.8600000143051147,
-        "notes": "stars 3, destruction 0.86, tolerance ±0.30°",
-        "validatorVersion": "1.4",
-        "contentHash": "ee2cb66c77fd4032",
-        "validatedAtUtc": "2026-12-13T08:41:31Z"
+        "peakStepMs": 1.0722999572753906,
+        "notes": "Two fresh scenes, 3 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "b87875303f858e4a",
+        "validatedAtUtc": "2026-12-13T16:22:14Z"
     }
 }

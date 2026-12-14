@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w4-g40",
     "name": "Craggy Arch",
     "world": 4,
     "index": 6,
     "mode": "classic",
     "difficulty": 1,
+    "ballLimit": 3,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 57,
     "theme": "canyon",
     "hint": "Stone slabs make heavy dominoes.",
     "teaches": "Ramps, boulders and bridges",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -293,6 +297,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 8.715999603271484,
         "pitch": 6.547999858856201,
@@ -309,13 +314,13 @@
         "successRatio": 1.0,
         "samples": 49,
         "wins": 49,
-        "meanSettleSeconds": 6.650000095367432,
+        "meanSettleSeconds": 5.166685581207275,
         "bodyCount": 9,
         "peakActiveBodies": 16,
-        "peakStepMs": 1.2769999504089355,
-        "notes": "stars 3, destruction 0.86, tolerance ±0.70°",
-        "validatorVersion": "1.4",
-        "contentHash": "f1019c8e985a4949",
-        "validatedAtUtc": "2026-12-13T08:33:00Z"
+        "peakStepMs": 0.5712000131607056,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "a398b3cb12e47797",
+        "validatedAtUtc": "2026-12-13T16:22:06Z"
     }
 }

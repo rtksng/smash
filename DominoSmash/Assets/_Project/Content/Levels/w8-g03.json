@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w8-g03",
     "name": "Sparkly Jubilee",
     "world": 8,
     "index": 15,
     "mode": "classic",
     "difficulty": 2,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 134,
     "theme": "festival",
     "hint": "Light the first crate; the rest follow.",
     "teaches": "Pop crates and grand finales",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -291,6 +295,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 5.513999938964844,
         "pitch": 3.7239999771118164,
@@ -307,13 +312,13 @@
         "successRatio": 0.9390000104904175,
         "samples": 49,
         "wins": 46,
-        "meanSettleSeconds": 5.882999897003174,
+        "meanSettleSeconds": 5.983363151550293,
         "bodyCount": 7,
         "peakActiveBodies": 25,
-        "peakStepMs": 1.3609999418258667,
-        "notes": "stars 3, destruction 1.00, tolerance ±0.35°",
-        "validatorVersion": "1.4",
-        "contentHash": "249cddf26fadf8f7",
-        "validatedAtUtc": "2026-12-13T08:40:24Z"
+        "peakStepMs": 0.5893999934196472,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "d03aad449d60d067",
+        "validatedAtUtc": "2026-12-13T16:22:14Z"
     }
 }

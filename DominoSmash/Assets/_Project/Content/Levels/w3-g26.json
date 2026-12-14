@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w3-g26",
     "name": "Breezy Gazebo",
     "world": 3,
     "index": 13,
     "mode": "classic",
     "difficulty": 3,
+    "ballLimit": 3,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 47,
     "theme": "garden",
     "hint": "The plate releases the pendulum.",
     "teaches": "Pendulums, pressure plates and gears",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -384,6 +388,7 @@
         }
     ],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 5.182000160217285,
         "pitch": 5.816999912261963,
@@ -400,13 +405,13 @@
         "successRatio": 0.8370000123977661,
         "samples": 49,
         "wins": 41,
-        "meanSettleSeconds": 22.016000747680664,
+        "meanSettleSeconds": 3.933335542678833,
         "bodyCount": 11,
         "peakActiveBodies": 22,
-        "peakStepMs": 1.5549999475479126,
-        "notes": "stars 3, destruction 0.50, tolerance ±0.35°",
-        "validatorVersion": "1.4",
-        "contentHash": "148130f888594457",
-        "validatedAtUtc": "2026-12-13T08:29:26Z"
+        "peakStepMs": 0.6189000010490417,
+        "notes": "Two fresh scenes, 3 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "a5e970a43adfd510",
+        "validatedAtUtc": "2026-12-13T16:22:05Z"
     }
 }

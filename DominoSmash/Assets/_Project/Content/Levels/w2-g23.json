@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w2-g23",
     "name": "Silent Drift",
     "world": 2,
     "index": 15,
     "mode": "classic",
     "difficulty": 3,
+    "ballLimit": 4,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 32,
     "theme": "glacier",
     "hint": "Slide the ice block down its lane.",
     "teaches": "Ice slides and glass panes",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -249,6 +253,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": -13.753999710083008,
         "pitch": 3.569000005722046,
@@ -265,13 +270,13 @@
         "successRatio": 0.8159999847412109,
         "samples": 49,
         "wins": 40,
-        "meanSettleSeconds": 6.666999816894531,
+        "meanSettleSeconds": 4.450009346008301,
         "bodyCount": 7,
         "peakActiveBodies": 21,
-        "peakStepMs": 1.1030000448226929,
-        "notes": "stars 3, destruction 1.00, tolerance ±0.35°",
-        "validatorVersion": "1.4",
-        "contentHash": "dde06acd04e5933f",
-        "validatedAtUtc": "2026-12-13T08:26:02Z"
+        "peakStepMs": 0.47920000553131104,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "0670d8f15edd8f85",
+        "validatedAtUtc": "2026-12-13T16:22:04Z"
     }
 }

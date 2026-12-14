@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w6-g34",
     "name": "Buzzing Press",
     "world": 6,
     "index": 8,
     "mode": "classic",
     "difficulty": 1,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 93,
     "theme": "factory",
     "hint": "The plate fires the spring.",
     "teaches": "Springs, conveyors and movers",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -424,6 +428,7 @@
         }
     ],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": -10.305999755859375,
         "pitch": 5.947000026702881,
@@ -440,13 +445,13 @@
         "successRatio": 1.0,
         "samples": 49,
         "wins": 49,
-        "meanSettleSeconds": 6.199999809265137,
+        "meanSettleSeconds": 5.2500200271606445,
         "bodyCount": 13,
         "peakActiveBodies": 13,
-        "peakStepMs": 1.5010000467300415,
-        "notes": "stars 3, destruction 0.50, tolerance ±0.70°",
-        "validatorVersion": "1.4",
-        "contentHash": "f680c1754dbb56a9",
-        "validatedAtUtc": "2026-12-13T08:37:16Z"
+        "peakStepMs": 0.5149999856948853,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "93ff38bd6749966a",
+        "validatedAtUtc": "2026-12-13T16:22:10Z"
     }
 }

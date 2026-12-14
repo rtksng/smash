@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w2-g24",
     "name": "Frosty Icefall",
     "world": 2,
     "index": 12,
     "mode": "classic",
     "difficulty": 2,
+    "ballLimit": 4,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 29,
     "theme": "glacier",
     "hint": "Glass barely slows the ball down.",
     "teaches": "Ice slides and glass panes",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -343,6 +347,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": -7.067999839782715,
         "pitch": 7.089000225067139,
@@ -359,13 +364,13 @@
         "successRatio": 0.8159999847412109,
         "samples": 49,
         "wins": 40,
-        "meanSettleSeconds": 6.132999897003174,
+        "meanSettleSeconds": 4.416675567626953,
         "bodyCount": 11,
         "peakActiveBodies": 33,
-        "peakStepMs": 1.6920000314712524,
-        "notes": "stars 3, destruction 0.70, tolerance ±0.47°",
-        "validatorVersion": "1.4",
-        "contentHash": "3ef34b20f1200d37",
-        "validatedAtUtc": "2026-12-13T08:26:06Z"
+        "peakStepMs": 0.8375999927520752,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "41000647177718f6",
+        "validatedAtUtc": "2026-12-13T16:22:04Z"
     }
 }

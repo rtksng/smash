@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w5-02",
     "name": "Double Drop",
     "world": 5,
     "index": 2,
     "mode": "classic",
     "difficulty": 3,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 70,
     "theme": "harbor",
     "hint": "Find the height where both ropes cross the arc.",
     "teaches": "One flight, two ropes",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -548,6 +552,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 0.0,
         "pitch": 20.545000076293945,
@@ -564,13 +569,13 @@
         "successRatio": 1.0,
         "samples": 49,
         "wins": 49,
-        "meanSettleSeconds": 5.2829999923706055,
+        "meanSettleSeconds": 4.200006008148193,
         "bodyCount": 16,
         "peakActiveBodies": 16,
-        "peakStepMs": 1.6460000276565552,
-        "notes": "stars 3, destruction 1.00, tolerance ±0.70°",
-        "validatorVersion": "1.4",
-        "contentHash": "a3f686740ca1a003",
-        "validatedAtUtc": "2026-12-13T08:21:30Z"
+        "peakStepMs": 0.5497999787330627,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "9d92b4af9bfbdab8",
+        "validatedAtUtc": "2026-12-13T16:22:08Z"
     }
 }

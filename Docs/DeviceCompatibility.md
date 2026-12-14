@@ -1,3 +1,5 @@
+> **Historical baseline.** See [Gameplay overhaul](GameplayOverhaul.md) for the current controls, levels, build status and test results.
+
 # Device compatibility report
 
 > **No physical device has been tested.** This report records the platform configuration the builds use, what the

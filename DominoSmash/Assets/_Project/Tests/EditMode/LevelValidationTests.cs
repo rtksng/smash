@@ -153,6 +153,31 @@ namespace DominoSmash.Tests.EditMode
         }
 
         [Test]
+        public void ImpossibleAllowanceAndSimultaneousShots_AreRejected()
+        {
+            var level = TestData.SampleLevel();
+            level.ballLimit = 1;
+            level.solution.shots.Add(new RecordedShot());
+            level.solution.shots.Add(new RecordedShot { step = 1 });
+            AssertProblem(level, "exceeds ball allowance");
+            AssertProblem(level, "shot timing");
+            level.ballLimit = 0;
+            AssertProblem(level, "ball limit");
+        }
+
+        [Test]
+        public void BudgetAndTimingInvalidateAStoredSolution()
+        {
+            var level = TestData.SampleLevel();
+            var original = Gameplay.LevelValidator.ContentHash(level);
+            level.ballLimit++;
+            Assert.AreNotEqual(original, Gameplay.LevelValidator.ContentHash(level));
+            level.ballLimit--;
+            level.solution.shots.Add(new RecordedShot());
+            Assert.AreNotEqual(original, Gameplay.LevelValidator.ContentHash(level));
+        }
+
+        [Test]
         public void BrokenCannonSettings_AreFlagged()
         {
             LevelDefinition level = TestData.SampleLevel();

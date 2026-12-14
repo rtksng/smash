@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w4-g33",
     "name": "Sandy Ravine",
     "world": 4,
     "index": 12,
     "mode": "classic",
     "difficulty": 3,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 63,
     "theme": "canyon",
     "hint": "Roll it down the slope.",
     "teaches": "Ramps, boulders and bridges",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -349,6 +353,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": -13.348999977111816,
         "pitch": 9.932999610900879,
@@ -365,13 +370,13 @@
         "successRatio": 0.6330000162124634,
         "samples": 49,
         "wins": 31,
-        "meanSettleSeconds": 6.300000190734863,
+        "meanSettleSeconds": 6.683372497558594,
         "bodyCount": 11,
         "peakActiveBodies": 15,
-        "peakStepMs": 1.1260000467300415,
-        "notes": "stars 3, destruction 0.43, tolerance ±0.35°",
-        "validatorVersion": "1.4",
-        "contentHash": "79858dbba080df76",
-        "validatedAtUtc": "2026-12-13T08:32:42Z"
+        "peakStepMs": 0.41990000009536743,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "56424bb835dd1f2e",
+        "validatedAtUtc": "2026-12-13T16:22:07Z"
     }
 }

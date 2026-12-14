@@ -34,6 +34,7 @@ namespace DominoSmash.Gameplay
             rb.maxDepenetrationVelocity = 6f;
             rb.maxAngularVelocity = 40f;
             rb.linearVelocity = velocity;
+            // Spin is picked up at contact. Keep the pre-impact trajectory common to the solver and player.
 
             var smash = go.AddComponent<SmashBody>();
             smash.ObjectId = "projectile";
@@ -50,12 +51,12 @@ namespace DominoSmash.Gameplay
             context.RegisterCollider(sphere, smash);
             context.Projectile = smash;
 
-            if (withTrail)
+            if (withTrail && TrailMaterial != null)
             {
                 var trail = go.AddComponent<TrailRenderer>();
-                trail.time = 0.35f;
+                trail.time = 0.16f;
                 trail.minVertexDistance = 0.12f;
-                trail.widthMultiplier = def.Radius * 1.6f;
+                trail.widthMultiplier = def.Radius * 0.85f;
                 trail.widthCurve = AnimationCurve.EaseInOut(0f, 1f, 1f, 0f);
                 trail.startColor = def.TrailColor;
                 trail.endColor = new Color(def.TrailColor.r, def.TrailColor.g, def.TrailColor.b, 0f);

@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w2-g27",
     "name": "Crisp Hollow",
     "world": 2,
     "index": 9,
     "mode": "classic",
     "difficulty": 1,
+    "ballLimit": 4,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 26,
     "theme": "glacier",
     "hint": "Slide the ice block down its lane.",
     "teaches": "Ice slides and glass panes",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -249,6 +253,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": -13.468999862670898,
         "pitch": 4.288000106811523,
@@ -265,13 +270,13 @@
         "successRatio": 0.9800000190734863,
         "samples": 49,
         "wins": 48,
-        "meanSettleSeconds": 5.117000102996826,
+        "meanSettleSeconds": 2.8499972820281982,
         "bodyCount": 7,
         "peakActiveBodies": 21,
-        "peakStepMs": 5.150000095367432,
-        "notes": "stars 3, destruction 0.75, tolerance ±0.62°",
-        "validatorVersion": "1.4",
-        "contentHash": "150f299c834a8152",
-        "validatedAtUtc": "2026-12-13T08:26:18Z"
+        "peakStepMs": 0.4765999913215637,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "2e43f31de15c3be0",
+        "validatedAtUtc": "2026-12-13T16:22:03Z"
     }
 }

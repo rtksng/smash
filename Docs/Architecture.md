@@ -1,3 +1,5 @@
+> **Historical baseline.** See [Gameplay overhaul](GameplayOverhaul.md) for the current controls, levels, build status and test results.
+
 # Domino Smash: technical architecture
 
 For engineers joining the project. This describes the code in `DominoSmash/Assets/_Project` as it stood on

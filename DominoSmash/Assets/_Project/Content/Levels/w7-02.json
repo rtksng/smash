@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w7-02",
     "name": "Zero-G Room",
     "world": 7,
     "index": 2,
     "mode": "classic",
     "difficulty": 2,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 104,
     "theme": "lab",
     "hint": "Switch the field on and watch the crystals rise.",
     "teaches": "Gravity fields can reverse gravity",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -339,6 +343,7 @@
         }
     ],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 0.0,
         "pitch": -3.799999952316284,
@@ -355,13 +360,13 @@
         "successRatio": 0.75,
         "samples": 28,
         "wins": 21,
-        "meanSettleSeconds": 7.316999912261963,
+        "meanSettleSeconds": 7.316714286804199,
         "bodyCount": 9,
         "peakActiveBodies": 21,
-        "peakStepMs": 3.322000026702881,
-        "notes": "stars 3, destruction 1.00, tolerance ±0.30°",
-        "validatorVersion": "1.4",
-        "contentHash": "64ccfdb7e98e1e5b",
-        "validatedAtUtc": "2026-12-13T08:21:59Z"
+        "peakStepMs": 0.6686000227928162,
+        "notes": "Two fresh scenes, 3 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "cff3b072c6ee8ee8",
+        "validatedAtUtc": "2026-12-13T16:22:11Z"
     }
 }

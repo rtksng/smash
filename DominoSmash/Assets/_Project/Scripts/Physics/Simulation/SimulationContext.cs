@@ -60,6 +60,9 @@ namespace DominoSmash.Physics
         public float Time { get; private set; }
         public int Step { get; private set; }
         public bool Fired { get; private set; }
+        public float LastClearTime { get; private set; }
+        public float FirstFireTime { get; private set; }
+        public bool HasPendingSignals => _pendingSignals.Count > 0 || _pendingBreaks.Count > 0;
         public float FireTime { get; private set; }
         public float TimeSinceFire => Fired ? Time - FireTime : 0f;
         public float LastEventTime { get; private set; }
@@ -77,6 +80,9 @@ namespace DominoSmash.Physics
         public int MechanismEvents { get; private set; }
 
         public event Action<ImpactEvent> Impacted;
+        public event Action<SmashBody, Vector3, float> Sliding;
+        public bool HasSlideListener => Sliding != null;
+        public void Slide(SmashBody body, Vector3 p, float speed) => Sliding?.Invoke(body, p, speed);
         public event Action<BreakEvent> Broken;
         public event Action<SmashBody> Activated;
         public event Action<SmashBody> TargetCleared;
@@ -166,6 +172,13 @@ namespace DominoSmash.Physics
             }
         }
 
+        private readonly List<SmashBody> _previousBalls = new List<SmashBody>();
+        public void RetireProjectile()
+        {
+            if (Projectile != null) _previousBalls.Add(Projectile);
+            Projectile = null;
+        }
+
         public void MarkFired()
         {
             if (Fired)
@@ -176,6 +189,7 @@ namespace DominoSmash.Physics
                 return;
             }
 
+            FirstFireTime = Time;
             Fired = true;
             FireTime = Time;
             LastEventTime = Time;
@@ -192,6 +206,17 @@ namespace DominoSmash.Physics
             Time += deltaTime;
             Step++;
 
+            for (int i = 0; i < _previousBalls.Count; i++)
+            {
+                var ball = _previousBalls[i];
+                if (ball.Removed) continue;
+                if (ball.Body.position.y < KillY)
+                {
+                    ball.Removed = true;
+                    ball.gameObject.SetActive(false);
+                }
+                else ball.LastVelocity = ball.Body.linearVelocity;
+            }
             if (Projectile != null && Projectile.Body != null) Projectile.LastVelocity = Projectile.Body.linearVelocity;
 
             if (_pendingSignals.Count > 0)
@@ -235,6 +260,14 @@ namespace DominoSmash.Physics
                     bool moved = (position - body.SpawnPosition).sqrMagnitude > 0.0625f;
                     bool tilted = Quaternion.Angle(t.rotation, body.SpawnRotation) > 12f;
                     if (moved || tilted) Activate(body);
+                }
+
+                // A toppled piece remains a live rigidbody and can knock down its neighbours.
+                if (Fired && Level.objectives.toppleBlocks && body.Role == BodyRole.Target && !body.Cleared)
+                {
+                    Vector3 up = body.SpawnRotation * Vector3.up;
+                    if (position.y < body.SpawnPosition.y - 0.55f || Vector3.Dot(t.up, up) < 0.62f)
+                        ClearTarget(body);
                 }
             }
 
@@ -289,6 +322,7 @@ namespace DominoSmash.Physics
             if (deltaV >= body.BreakDeltaV || body.Damage >= body.Toughness)
             {
                 Vector3 direction = collision.relativeVelocity.sqrMagnitude > 1e-4f ? -collision.relativeVelocity.normalized : -normal;
+                body.Striker = byProjectile ? other : null;
                 QueueBreak(body, point, direction, deltaV, byProjectile);
             }
         }
@@ -343,11 +377,11 @@ namespace DominoSmash.Physics
                 }
             }
 
-            if (body.PendingByProjectile && Projectile != null && Projectile.Body != null && body.Material != null)
+            if (body.PendingByProjectile && body.Striker != null && body.Striker.Body != null && body.Material != null)
             {
                 // Smashing through fragile material should cost the ball little speed.
-                Rigidbody ball = Projectile.Body;
-                ball.linearVelocity = Vector3.Lerp(ball.linearVelocity, Projectile.LastVelocity, body.Material.PassThrough);
+                Rigidbody ball = body.Striker.Body;
+                ball.linearVelocity = Vector3.Lerp(ball.linearVelocity, body.Striker.LastVelocity, body.Material.PassThrough);
             }
 
             Broken?.Invoke(new BreakEvent
@@ -367,6 +401,16 @@ namespace DominoSmash.Physics
         }
 
         /// <summary>Takes a body out of the simulation; targets count as cleared, protected objects as lost.</summary>
+        private void ClearTarget(SmashBody body)
+        {
+            if (body.Cleared) return;
+            LastClearTime = Time;
+            body.Cleared = true;
+            LastEventTime = Time;
+            TargetsCleared++;
+            TargetCleared?.Invoke(body);
+        }
+
         public void Remove(SmashBody body, bool fellOut)
         {
             if (body.Removed) return;
@@ -374,8 +418,7 @@ namespace DominoSmash.Physics
             LastEventTime = Time;
             if (body.Role == BodyRole.Target)
             {
-                TargetsCleared++;
-                TargetCleared?.Invoke(body);
+                ClearTarget(body);
             }
             else if (body.Role == BodyRole.Protected)
             {
@@ -501,12 +544,14 @@ namespace DominoSmash.Physics
                 if (rb.linearVelocity.sqrMagnitude > l2 || rb.angularVelocity.sqrMagnitude > a2) return true;
             }
 
-            if (Projectile != null && !Projectile.Removed && Projectile.Body != null && !Projectile.Body.IsSleeping()
+            if (Projectile != null && !Projectile.Removed && Projectile.Body != null && Projectile.Body.position.y > KillY && !Projectile.Body.IsSleeping()
                 && Projectile.Body.linearVelocity.sqrMagnitude > l2)
             {
                 return true;
             }
 
+            foreach (var ball in _previousBalls)
+                if (!ball.Removed && !ball.Body.IsSleeping() && ball.Body.linearVelocity.sqrMagnitude > l2) return true;
             return Debris != null && Debris.AnyMoving(linearThreshold * 1.6f, angularThreshold * 2f);
         }
 
@@ -562,6 +607,7 @@ namespace DominoSmash.Physics
             _pendingBreaks.Clear();
             _pendingSignals.Clear();
             Bodies.Clear();
+            Sliding = null;
             Impacted = null;
             Broken = null;
             Activated = null;

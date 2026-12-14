@@ -263,6 +263,11 @@ namespace DominoSmash.EditorTools.Content
             o.colorVariant = EditorGUILayout.IntSlider("Colour", o.colorVariant, 0, 8);
 
             EditorGUILayout.Space(4f);
+            EditorGUILayout.LabelField("Physics overrides", EditorStyles.boldLabel);
+            float mass = EditorGUILayout.DelayedFloatField("Mass multiplier", o.GetFloat("massScale", 1));
+            if (mass != o.GetFloat("massScale", 1)) o.Set("massScale", Mathf.Clamp(mass, 0.05f, 20f));
+            float friction = EditorGUILayout.DelayedFloatField("Friction (-1 = material)", o.GetFloat("friction", -1));
+            if (friction != o.GetFloat("friction", -1)) o.Set("friction", friction < 0 ? -1 : Mathf.Clamp01(friction));
             EditorGUILayout.LabelField("Parameters", EditorStyles.boldLabel);
             int removeParameter = -1;
             for (int i = 0; i < o.parameters.Count; i++)
@@ -308,6 +313,12 @@ namespace DominoSmash.EditorTools.Content
             l.teaches = EditorGUILayout.TextField("Teaches", l.teaches);
             l.hint = EditorGUILayout.TextField("Hint", l.hint);
             l.gravity = EditorGUILayout.FloatField("Gravity", l.gravity);
+            l.ballLimit = EditorGUILayout.IntSlider("Cannonballs", l.ballLimit, 1, 20);
+            l.shotCooldown = EditorGUILayout.Slider("Reload (seconds)", l.shotCooldown, 0.3f, 5f);
+            l.objectives.toppleBlocks = EditorGUILayout.Toggle("Count fallen blocks", l.objectives.toppleBlocks);
+            l.campaignNumber = EditorGUILayout.IntField("Campaign number", l.campaignNumber);
+            EditorGUILayout.LabelField("Stage", l.DifficultyName);
+            EditorGUILayout.LabelField("Estimated difficulty", ContentPipeline.Difficulty(l).ToString("0.00"));
 
             EditorGUILayout.Space(4f);
             EditorGUILayout.LabelField("Cannon", EditorStyles.boldLabel);
@@ -330,7 +341,7 @@ namespace DominoSmash.EditorTools.Content
             c.speed = EditorGUILayout.FloatField("Speed", c.speed);
             c.projectile = Popup("Projectile", c.projectile, Projectiles);
             c.allowPower = EditorGUILayout.Toggle("Power control", c.allowPower);
-            c.previewFraction = EditorGUILayout.Slider("Aim preview", c.previewFraction, 0f, 1f);
+            c.previewFraction = 1f;
 
             EditorGUILayout.Space(4f);
             EditorGUILayout.LabelField("Arena", EditorStyles.boldLabel);
@@ -404,6 +415,32 @@ namespace DominoSmash.EditorTools.Content
             SolutionDefinition s = _level.solution;
             EditorGUILayout.Space(4f);
             EditorGUILayout.LabelField("Recorded solution", EditorStyles.boldLabel);
+            var session = EditorApplication.isPlaying ? UnityEngine.Object.FindAnyObjectByType<LevelSession>() : null;
+            using (new EditorGUI.DisabledScope(session == null || session.Level?.id != _level.id ||
+                session.State != Gameplay.SessionState.Victory || session.ShotsUsed > _level.ballLimit ||
+                session.Options.ProjectileOverride != null || session.Options.ExtraShots != 0))
+            {
+                if (GUILayout.Button("Capture winning attempt"))
+                {
+                    var first = session.Recording[0];
+                    _level.solution = new SolutionDefinition
+                    {
+                        hasSolution = true, yaw = first.yaw, pitch = first.pitch, power = first.power,
+                        shots = new List<RecordedShot>(session.Recording), recordedBy = "Level editor",
+                        recordedAtUtc = DateTime.UtcNow.ToString("s") + "Z"
+                    };
+                    _level.validation = new ValidationRecord();
+                    Commit(false);
+                }
+            }
+            foreach (var shot in _level.solution.shots)
+                EditorGUILayout.LabelField("Step " + shot.step, $"{shot.target}   {shot.yaw:F2} / {shot.pitch:F2}");
+            if (_level.solution.shots.Count > 0 && GUILayout.Button("Clear sequence and solve again"))
+            {
+                _level.solution = new SolutionDefinition();
+                _level.validation = new ValidationRecord();
+                Commit(false);
+            }
             if (s != null && s.hasSolution)
             {
                 EditorGUILayout.LabelField("Aim", "yaw " + s.yaw.ToString("0.00") + "°, pitch " + s.pitch.ToString("0.00") + "°, power " + s.power.ToString("0.00"));

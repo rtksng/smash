@@ -24,6 +24,9 @@ namespace DominoSmash.Gameplay
         private float _sfxVolume = 1f;
         private readonly System.Random _random = new System.Random(77);
 
+#if SMASH_PREVIEW
+        public static Action<string, float, float, float> PreviewVoice;
+#endif
         public AudioLibrary Library { get; private set; }
 
         public float SfxVolume
@@ -101,13 +104,17 @@ namespace DominoSmash.Gameplay
                 }
             }
 
+            if (bestScore > priority && _voices[best].isPlaying) return;
             AudioSource voice = _voices[best];
             voice.Stop();
             voice.clip = clip;
-            voice.volume = Mathf.Clamp01(volume) * _sfxVolume;
+            voice.volume = Mathf.Clamp01(volume) * _sfxVolume * 0.7f;
             voice.pitch = pitch;
             voice.panStereo = Mathf.Clamp(pan, -1f, 1f);
             voice.Play();
+#if SMASH_PREVIEW
+            PreviewVoice?.Invoke(clip.name, voice.volume, pitch, voice.panStereo);
+#endif
             _voiceStarted[best] = now;
             _voicePriority[best] = priority;
         }
@@ -119,7 +126,33 @@ namespace DominoSmash.Gameplay
         }
 
         /// <summary>Impact sound scaled by speed; at most a few per material per 60 ms.</summary>
-        public void PlayImpact(ImpactSound sound, float speed, float size, float pan)
+        private float _rumbleAt;
+        private float _burstStart;
+        private int _hits;
+
+        public void PlayContact(ImpactEvent e, float pan)
+        {
+            if (Library == null || e.Body == null || e.Impulse < 0.07f) return;
+            float mass = e.Body.Mass;
+            float strength = Mathf.Sqrt(e.Speed * Mathf.Clamp(e.Impulse / Mathf.Sqrt(Mathf.Max(mass, 0.1f)), 0.3f, 24f));
+            float size = Mathf.Lerp(e.Size, Mathf.Pow(mass / 4f, 0.333f), 0.45f);
+            PlayImpact(e.Sound, strength, size, pan, e.Body.Role == BodyRole.Debris ? 0.36f : 0.75f);
+            // The floor has no SmashBody. Add a low board resonance to a landing.
+            if (e.Other == null && e.Impulse > 1.2f && e.Normal.y > 0.5f)
+                PlayImpact(ImpactSound.Wood, strength, size * 1.8f, pan, 0.32f);
+            if (e.Body.Kind == "domino" && e.Speed > 1.2f)
+                PlayImpact(ImpactSound.Wood, e.Speed * 1.5f, 0.32f, pan, 0.48f);
+            float now = Time.unscaledTime;
+            if (now - _burstStart > 0.38f) { _burstStart = now; _hits = 0; }
+            if (e.Impulse > 2 && ++_hits >= 6 && now > _rumbleAt)
+            {
+                _rumbleAt = now + 0.75f;
+                PlayRandom(Library.Stone, 0.35f, Rand(0.48f, 0.62f), pan, 0.65f);
+                Play(Library.Creak, 0.2f, 0.72f, pan, 0.55f);
+            }
+        }
+
+        public void PlayImpact(ImpactSound sound, float speed, float size, float pan, float gain = 1f)
         {
             if (Library == null || sound == ImpactSound.None) return;
             int key = (int)sound;
@@ -139,7 +172,7 @@ namespace DominoSmash.Gameplay
             float volume = Mathf.Lerp(0.15f, 1f, Mathf.Sqrt(loudness));
             // Bigger objects sound lower.
             float pitch = Mathf.Clamp(1.25f - Mathf.Log(1f + size) * 0.35f, 0.6f, 1.35f) * Rand(0.92f, 1.08f) * TimePitch();
-            PlayRandom(Library.ForImpact(sound), volume, pitch, pan, 0.3f + loudness * 0.4f);
+            PlayRandom(Library.ForImpact(sound), volume * gain, pitch, pan, 0.3f + loudness * 0.4f);
         }
 
         public void PlayShatter(float strength, float pan)

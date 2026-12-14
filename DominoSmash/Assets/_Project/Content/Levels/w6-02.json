@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w6-02",
     "name": "Assembly Line",
     "world": 6,
     "index": 2,
     "mode": "classic",
     "difficulty": 2,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 87,
     "theme": "factory",
     "hint": "The button starts the belt; it carries the crystals off the table.",
     "teaches": "Conveyors move what sits on them",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -360,6 +364,7 @@
         }
     ],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 0.0,
         "pitch": 5.882999897003174,
@@ -376,13 +381,13 @@
         "successRatio": 1.0,
         "samples": 49,
         "wins": 49,
-        "meanSettleSeconds": 7.4670000076293945,
+        "meanSettleSeconds": 4.050004005432129,
         "bodyCount": 10,
         "peakActiveBodies": 3,
-        "peakStepMs": 0.38499999046325684,
-        "notes": "stars 3, destruction 1.00, tolerance ±0.70°",
-        "validatorVersion": "1.4",
-        "contentHash": "7c32aef1e1a7c0fc",
-        "validatedAtUtc": "2026-12-13T08:21:46Z"
+        "peakStepMs": 0.6953999996185303,
+        "notes": "Two fresh scenes, 3 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "6101373b954334f0",
+        "validatedAtUtc": "2026-12-13T16:22:09Z"
     }
 }

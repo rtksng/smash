@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w3-g06",
     "name": "Humming Pergola",
     "world": 3,
     "index": 8,
     "mode": "classic",
     "difficulty": 2,
+    "ballLimit": 3,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 42,
     "theme": "garden",
     "hint": "The plate releases the pendulum.",
     "teaches": "Pendulums, pressure plates and gears",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -384,6 +388,7 @@
         }
     ],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 9.972000122070313,
         "pitch": 7.448999881744385,
@@ -400,13 +405,13 @@
         "successRatio": 0.9179999828338623,
         "samples": 49,
         "wins": 45,
-        "meanSettleSeconds": 6.7829999923706055,
+        "meanSettleSeconds": 6.783373832702637,
         "bodyCount": 11,
         "peakActiveBodies": 18,
-        "peakStepMs": 1.2760000228881836,
-        "notes": "stars 3, destruction 0.40, tolerance ±0.50°",
-        "validatorVersion": "1.4",
-        "contentHash": "957303765993db94",
-        "validatedAtUtc": "2026-12-13T08:27:39Z"
+        "peakStepMs": 0.4025999903678894,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "d011bfc1c20056ab",
+        "validatedAtUtc": "2026-12-13T16:22:05Z"
     }
 }

@@ -48,10 +48,7 @@ namespace DominoSmash.App
 
             if (_session.State != SessionState.Aiming) return;
             _replayPending = false;
-            SolutionDefinition solution = _session.Level.solution;
-            _session.Aim.Set(solution.yaw, solution.pitch, solution.power);
-            _session.RefreshPreview();
-            _session.Fire();
+            _session.PlayRecording();
         }
 
 #if UNITY_EDITOR

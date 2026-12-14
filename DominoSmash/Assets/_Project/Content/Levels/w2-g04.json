@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w2-g04",
     "name": "Snowy Crevasse",
     "world": 2,
     "index": 10,
     "mode": "classic",
     "difficulty": 1,
+    "ballLimit": 4,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 27,
     "theme": "glacier",
     "hint": "Slide the ice block down its lane.",
     "teaches": "Ice slides and glass panes",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -199,6 +203,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": -4.039999961853027,
         "pitch": 3.7260000705718994,
@@ -215,13 +220,13 @@
         "successRatio": 0.9589999914169312,
         "samples": 49,
         "wins": 47,
-        "meanSettleSeconds": 4.9670000076293945,
+        "meanSettleSeconds": 2.683330774307251,
         "bodyCount": 5,
         "peakActiveBodies": 15,
-        "peakStepMs": 1.4179999828338623,
-        "notes": "stars 3, destruction 1.00, tolerance ±0.62°",
-        "validatorVersion": "1.4",
-        "contentHash": "9a2149a0774b33a3",
-        "validatedAtUtc": "2026-12-13T08:25:01Z"
+        "peakStepMs": 0.40470001101493835,
+        "notes": "Two fresh scenes, 1 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "1326e6b8f61675ae",
+        "validatedAtUtc": "2026-12-13T16:22:03Z"
     }
 }

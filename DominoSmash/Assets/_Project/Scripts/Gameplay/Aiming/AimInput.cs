@@ -7,7 +7,7 @@ namespace DominoSmash.Gameplay
     /// <summary>How a shot is fired on touch screens.</summary>
     public enum FireControl
     {
-        /// <summary>Drag to aim, lift the finger to fire (drag back to where it started to cancel).</summary>
+        /// <summary>Tap a block to shoot. A deliberate drag can still aim a precision shot.</summary>
         Release = 0,
 
         /// <summary>Drag to aim, fire with the on-screen FIRE button.</summary>
@@ -15,11 +15,11 @@ namespace DominoSmash.Gameplay
     }
 
     /// <summary>
-    /// Relative-drag aiming: dragging anywhere outside interactive UI turns the cannon (horizontal = yaw, vertical =
+    /// Taps select a physical target. For precision shots dragging outside interactive UI turns the cannon (horizontal = yaw, vertical =
     /// pitch), so the finger never covers the cannon or the target. With <see cref="FireControl.Release"/> lifting
     /// the finger fires, guarded against accidents:
     /// <list type="bullet">
-    /// <item>a tap, or a drag shorter than <see cref="MinDragFraction"/> of the screen, never fires;</item>
+    /// <item>a short tap goes to target selection, small aborted drags do not fire a manual shot;</item>
     /// <item>the aim must have been steady for <see cref="SteadySeconds"/> before the finger lifts (a flick or a
     /// swipe that ends moving does not fire), and the shot uses the aim from just before lift-off, so the jitter of
     /// lifting a finger never moves the shot;</item>
@@ -86,6 +86,8 @@ namespace DominoSmash.Gameplay
 
         /// <summary>Set for one frame when a release should fire the shot.</summary>
         public bool FireRequested { get; private set; }
+        public bool TapRequested { get; private set; }
+        private Pointer _owner;
 
         /// <summary>Set for one frame when a drag was cancelled by lifting inside the start circle.</summary>
         public bool CancelledThisFrame { get; private set; }
@@ -112,6 +114,7 @@ namespace DominoSmash.Gameplay
         /// <summary>Returns true while the player is actively adjusting the aim this frame.</summary>
         public bool Update(AimState aim, Func<Vector2, bool> isOverUi, float deltaTime)
         {
+            TapRequested = false;
             FireRequested = false;
             CancelledThisFrame = false;
             ReleasedWhileMoving = false;
@@ -122,17 +125,27 @@ namespace DominoSmash.Gameplay
             {
                 bool pressed = pointer.press.isPressed;
                 Vector2 position = pointer.position.ReadValue();
-                if (pressed && !IsDragging && pointer.press.wasPressedThisFrame)
+                if (IsDragging && pointer != _owner) Cancel();
+                if (!IsDragging && pointer.press.wasPressedThisFrame && !(isOverUi?.Invoke(position) ?? false))
                 {
-                    if (isOverUi == null || !isOverUi(position)) Begin(aim, position);
+                    _owner = pointer;
+                    Begin(aim, position);
                 }
-                else if (pressed && IsDragging)
+                if (pressed && IsDragging)
                 {
                     changed = Drag(aim, position, deltaTime);
                 }
                 else if (!pressed && IsDragging)
                 {
-                    Release(aim);
+                    if (!pointer.press.wasReleasedThisFrame || (isOverUi?.Invoke(position) ?? false))
+                        Cancel();
+                    else if (Mathf.Max(_travel, Vector2.Distance(position, DragStart)) <= Mathf.Max(10f, Screen.height * 0.015f))
+                    {
+                        aim.Set(_startYaw, _startPitch, aim.Power);
+                        Cancel();
+                        TapRequested = true;
+                    }
+                    else Release(aim);
                 }
             }
 
@@ -292,6 +305,7 @@ namespace DominoSmash.Gameplay
             IsDragging = false;
             IsSteady = false;
             LeftStart = false;
+            TapRequested = false;
             FireRequested = false;
         }
 

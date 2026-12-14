@@ -1,3 +1,5 @@
+> **Historical baseline.** See [Gameplay overhaul](GameplayOverhaul.md) for the current controls, levels, build status and test results.
+
 # Performance report
 
 > **No figure in this report was measured on a phone or tablet.** The brief's targets (a stable 60 FPS on

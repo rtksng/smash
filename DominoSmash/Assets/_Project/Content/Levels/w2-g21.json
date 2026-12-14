@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w2-g21",
     "name": "Shiny Crevasse",
     "world": 2,
     "index": 16,
     "mode": "classic",
     "difficulty": 3,
+    "ballLimit": 3,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 33,
     "theme": "glacier",
     "hint": "One arc can pass through every crystal.",
     "teaches": "Ice slides and glass panes",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -305,6 +309,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": -10.37399959564209,
         "pitch": 7.066999912261963,
@@ -321,13 +326,13 @@
         "successRatio": 0.6119999885559082,
         "samples": 49,
         "wins": 30,
-        "meanSettleSeconds": 5.333000183105469,
+        "meanSettleSeconds": 3.1999969482421875,
         "bodyCount": 9,
         "peakActiveBodies": 21,
-        "peakStepMs": 1.031000018119812,
-        "notes": "stars 2, destruction 0.50, tolerance ±0.30°",
-        "validatorVersion": "1.4",
-        "contentHash": "2b31d2cdd4bed2c3",
-        "validatedAtUtc": "2026-12-13T08:25:55Z"
+        "peakStepMs": 0.3995000123977661,
+        "notes": "Two fresh scenes, 3 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "d7fa05bab0624fd8",
+        "validatedAtUtc": "2026-12-13T16:22:04Z"
     }
 }

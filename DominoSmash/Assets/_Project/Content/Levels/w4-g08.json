@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w4-g08",
     "name": "Windy Overlook",
     "world": 4,
     "index": 15,
     "mode": "classic",
     "difficulty": 4,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 66,
     "theme": "canyon",
     "hint": "Roll it down the slope.",
     "teaches": "Ramps, boulders and bridges",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -324,6 +328,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 0.6949999928474426,
         "pitch": 9.585000038146973,
@@ -340,13 +345,13 @@
         "successRatio": 0.49000000953674316,
         "samples": 49,
         "wins": 24,
-        "meanSettleSeconds": 5.7829999923706055,
+        "meanSettleSeconds": 11.249992370605469,
         "bodyCount": 10,
         "peakActiveBodies": 15,
-        "peakStepMs": 3.361999988555908,
-        "notes": "stars 3, destruction 0.50, tolerance ±0.30°",
-        "validatorVersion": "1.4",
-        "contentHash": "d43ac6deb044c579",
-        "validatedAtUtc": "2026-12-13T08:31:12Z"
+        "peakStepMs": 0.5123999714851379,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "1c20b92cd7e60d13",
+        "validatedAtUtc": "2026-12-13T16:22:07Z"
     }
 }

@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w8-g31",
     "name": "Zany Fanfare",
     "world": 8,
     "index": 10,
     "mode": "classic",
     "difficulty": 1,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 129,
     "theme": "festival",
     "hint": "Light the first crate; the rest follow.",
     "teaches": "Pop crates and grand finales",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -357,6 +361,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": -2.006999969482422,
         "pitch": 3.9159998893737793,
@@ -373,13 +378,13 @@
         "successRatio": 1.0,
         "samples": 49,
         "wins": 49,
-        "meanSettleSeconds": 5.599999904632568,
+        "meanSettleSeconds": 4.650012016296387,
         "bodyCount": 9,
         "peakActiveBodies": 42,
-        "peakStepMs": 1.3910000324249268,
-        "notes": "stars 3, destruction 1.00, tolerance ±0.70°",
-        "validatorVersion": "1.4",
-        "contentHash": "b6ad7071857f5ead",
-        "validatedAtUtc": "2026-12-13T08:41:34Z"
+        "peakStepMs": 0.5498999953269958,
+        "notes": "Two fresh scenes, 3 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "72a1ec537ac6a422",
+        "validatedAtUtc": "2026-12-13T16:22:13Z"
     }
 }

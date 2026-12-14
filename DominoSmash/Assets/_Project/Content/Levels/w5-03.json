@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w5-03",
     "name": "Swing Shift",
     "world": 5,
     "index": 3,
     "mode": "classic",
     "difficulty": 4,
+    "ballLimit": 3,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 71,
     "theme": "harbor",
     "hint": "Release the side line only — the vase is right below the weight.",
     "teaches": "Cut the right rope",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -405,6 +409,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": -12.17199993133545,
         "pitch": 18.57699966430664,
@@ -421,13 +426,13 @@
         "successRatio": 0.4690000116825104,
         "samples": 49,
         "wins": 23,
-        "meanSettleSeconds": 6.849999904632568,
+        "meanSettleSeconds": 7.933376312255859,
         "bodyCount": 11,
         "peakActiveBodies": 13,
-        "peakStepMs": 1.5069999694824219,
-        "notes": "stars 3, destruction 1.00, tolerance ±0.30°",
-        "validatorVersion": "1.4",
-        "contentHash": "0e3644aaaaf9e89c",
-        "validatedAtUtc": "2026-12-13T08:21:34Z"
+        "peakStepMs": 0.6492999792098999,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "19028a3cb992551f",
+        "validatedAtUtc": "2026-12-13T16:22:08Z"
     }
 }

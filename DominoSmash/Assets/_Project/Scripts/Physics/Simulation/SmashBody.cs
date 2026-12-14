@@ -37,6 +37,7 @@ namespace DominoSmash.Physics
         [System.NonSerialized] public float ActivatedAt = -1f;
         [System.NonSerialized] public bool Broken;
         [System.NonSerialized] public bool Removed;
+        [System.NonSerialized] public bool Cleared;
         [System.NonSerialized] public float Damage;
         [System.NonSerialized] public float LastImpactEventTime = -10f;
         [System.NonSerialized] public Vector3 LastVelocity;
@@ -45,6 +46,7 @@ namespace DominoSmash.Physics
         [System.NonSerialized] public Vector3 PendingDirection;
         [System.NonSerialized] public float PendingStrength;
         [System.NonSerialized] public bool PendingByProjectile;
+        [System.NonSerialized] public SmashBody Striker;
         [System.NonSerialized] public IBreakHandler BreakHandler;
 
         public bool IsDynamic => Body != null && !Body.isKinematic;
@@ -57,11 +59,28 @@ namespace DominoSmash.Physics
             ActivatedAt = -1f;
             Broken = false;
             Removed = false;
+            Cleared = false;
             Damage = 0f;
             LastImpactEventTime = -10f;
             PendingBreak = false;
+            Striker = null;
             PendingByProjectile = false;
             LastVelocity = Vector3.zero;
+        }
+
+        private float _nextScrape;
+        private void OnCollisionStay(Collision collision)
+        {
+            if (Context == null || Removed || !IsDynamic || Role == BodyRole.Debris ||
+                Context.Time < _nextScrape || !Context.HasSlideListener || collision.contactCount == 0) return;
+            Vector3 velocity = collision.relativeVelocity;
+            if (velocity.sqrMagnitude < 1.44f) return;
+            var point = collision.GetContact(0);
+            if (point.normal.y < 0.55f) return;
+            float speed = Vector3.ProjectOnPlane(velocity, point.normal).magnitude;
+            if (speed < 1.2f) return;
+            _nextScrape = Context.Time + 0.29f;
+            Context.Slide(this, point.point, speed);
         }
 
         private void OnCollisionEnter(Collision collision)

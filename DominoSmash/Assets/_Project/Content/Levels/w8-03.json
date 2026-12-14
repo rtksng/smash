@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w8-03",
     "name": "Grand Finale",
     "world": 8,
     "index": 3,
     "mode": "classic",
     "difficulty": 4,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 122,
     "theme": "festival",
     "hint": "Dominoes, a plate, a pendulum and a pop. Start at the front.",
     "teaches": "Everything at once",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -419,6 +423,7 @@
         }
     ],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": -14.236000061035156,
         "pitch": 3.816999912261963,
@@ -435,13 +440,13 @@
         "successRatio": 0.8569999933242798,
         "samples": 49,
         "wins": 42,
-        "meanSettleSeconds": 6.400000095367432,
+        "meanSettleSeconds": 4.31667423248291,
         "bodyCount": 12,
         "peakActiveBodies": 35,
-        "peakStepMs": 3.4010000228881836,
-        "notes": "stars 3, destruction 1.00, tolerance ±0.35°",
-        "validatorVersion": "1.4",
-        "contentHash": "4712ef51c88d8604",
-        "validatedAtUtc": "2026-12-13T08:22:16Z"
+        "peakStepMs": 1.3687000274658203,
+        "notes": "Two fresh scenes, 3 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "abf19bd027d1c98e",
+        "validatedAtUtc": "2026-12-13T16:22:13Z"
     }
 }

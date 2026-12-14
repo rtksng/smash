@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w6-g09",
     "name": "Rattling Line",
     "world": 6,
     "index": 7,
     "mode": "classic",
     "difficulty": 1,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 92,
     "theme": "factory",
     "hint": "The plate fires the spring.",
     "teaches": "Springs, conveyors and movers",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -424,6 +428,7 @@
         }
     ],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 1.3550000190734863,
         "pitch": 6.244999885559082,
@@ -440,13 +445,13 @@
         "successRatio": 1.0,
         "samples": 49,
         "wins": 49,
-        "meanSettleSeconds": 6.566999912261963,
+        "meanSettleSeconds": 5.300020694732666,
         "bodyCount": 13,
         "peakActiveBodies": 13,
-        "peakStepMs": 1.6080000400543213,
-        "notes": "stars 1, destruction 0.43, tolerance ±0.70°",
-        "validatorVersion": "1.4",
-        "contentHash": "3b70733399f976f0",
-        "validatedAtUtc": "2026-12-13T08:35:42Z"
+        "peakStepMs": 0.42989999055862427,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "d6feb29fb62eb680",
+        "validatedAtUtc": "2026-12-13T16:22:10Z"
     }
 }

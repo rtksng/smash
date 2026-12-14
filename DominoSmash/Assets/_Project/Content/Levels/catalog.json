@@ -1,6 +1,6 @@
 {
-    "schemaVersion": 1,
-    "contentVersion": "0.1.0",
+    "schemaVersion": 2,
+    "contentVersion": "0.2.0",
     "worlds": [
         {
             "number": 1,
@@ -8,7 +8,7 @@
             "name": "Toy Workshop",
             "tagline": "Where every chain reaction begins.",
             "theme": "workshop",
-            "mechanic": "Dominoes, towers and careful aim",
+            "mechanic": "Tap blocks, topple towers and start chains",
             "levels": [
                 "w1-01",
                 "w1-02",

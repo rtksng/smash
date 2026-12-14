@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w5-g14",
     "name": "Drifting Mooring",
     "world": 5,
     "index": 16,
     "mode": "classic",
     "difficulty": 3,
+    "ballLimit": 2,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 84,
     "theme": "harbor",
     "hint": "Fly through every rope in one arc.",
     "teaches": "Ropes and hanging weights",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -389,6 +393,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": 7.209000110626221,
         "pitch": 25.405000686645508,
@@ -405,13 +410,13 @@
         "successRatio": 0.5920000076293945,
         "samples": 49,
         "wins": 29,
-        "meanSettleSeconds": 5.550000190734863,
+        "meanSettleSeconds": 2.916663885116577,
         "bodyCount": 11,
         "peakActiveBodies": 8,
-        "peakStepMs": 1.034000039100647,
-        "notes": "stars 3, destruction 0.67, tolerance ±0.30°",
-        "validatorVersion": "1.4",
-        "contentHash": "8a9cddbba7be7279",
-        "validatedAtUtc": "2026-12-13T08:33:44Z"
+        "peakStepMs": 0.36970001459121704,
+        "notes": "Two fresh scenes, 1 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "fbe6834e6f8e09d6",
+        "validatedAtUtc": "2026-12-13T16:22:09Z"
     }
 }

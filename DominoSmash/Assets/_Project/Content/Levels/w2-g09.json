@@ -1,11 +1,14 @@
 {
-    "schemaVersion": 1,
+    "schemaVersion": 2,
     "id": "w2-g09",
     "name": "Shiny Window",
     "world": 2,
     "index": 14,
     "mode": "classic",
     "difficulty": 3,
+    "ballLimit": 4,
+    "shotCooldown": 0.6499999761581421,
+    "campaignNumber": 31,
     "theme": "glacier",
     "hint": "Slide the ice block down its lane.",
     "teaches": "Ice slides and glass panes",
@@ -56,6 +59,7 @@
         "cannonDeck": true
     },
     "objectives": {
+        "toppleBlocks": false,
         "clearAllTargets": true,
         "protectAll": true,
         "requireAllMechanisms": false,
@@ -224,6 +228,7 @@
     ],
     "links": [],
     "solution": {
+        "shots": [],
         "hasSolution": true,
         "yaw": -9.01200008392334,
         "pitch": 4.251999855041504,
@@ -240,13 +245,13 @@
         "successRatio": 0.8569999933242798,
         "samples": 49,
         "wins": 42,
-        "meanSettleSeconds": 5.449999809265137,
+        "meanSettleSeconds": 2.683330774307251,
         "bodyCount": 6,
         "peakActiveBodies": 19,
-        "peakStepMs": 1.3370000123977661,
-        "notes": "stars 3, destruction 1.00, tolerance ±0.35°",
-        "validatorVersion": "1.4",
-        "contentHash": "55c867dbf4abb774",
-        "validatedAtUtc": "2026-12-13T08:25:17Z"
+        "peakStepMs": 0.47279998660087585,
+        "notes": "Two fresh scenes, 2 cleared, 0 lost",
+        "validatorVersion": "2.0",
+        "contentHash": "c6b93f8edcd868e0",
+        "validatedAtUtc": "2026-12-13T16:22:04Z"
     }
 }

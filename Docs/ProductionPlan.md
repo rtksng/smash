@@ -1,3 +1,5 @@
+> **Historical baseline.** See [Gameplay overhaul](GameplayOverhaul.md) for the current controls, levels, build status and test results.
+
 # Production plan and status
 
 The brief defines six phases and says not to advance while critical issues remain in the current phase. This

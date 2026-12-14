@@ -338,6 +338,15 @@ namespace DominoSmash.Physics
             smash.Kind = def.type;
             smash.Role = role;
             smash.Material = material;
+            float friction = def.GetFloat("friction", -1);
+            if (friction >= 0)
+            {
+                foreach (var surface in go.GetComponents<Collider>())
+                {
+                    var custom = surface.material;
+                    custom.dynamicFriction = custom.staticFriction = Mathf.Clamp01(friction);
+                }
+            }
             smash.Body = rb;
             smash.Renderer = renderer;
             smash.IsChainLink = chainLink ?? def.chainLink;

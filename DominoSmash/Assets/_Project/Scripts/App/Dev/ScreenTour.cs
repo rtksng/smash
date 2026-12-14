@@ -136,8 +136,7 @@ namespace DominoSmash.App
             {
                 _app.RetryLevel();
                 yield return BeginLevel(null);
-                AimAway(_app.Session, attempt);
-                _app.Fire();
+                yield return MissAll(attempt);
                 yield return WaitFor(() => Router.Current is VictoryScreen || Router.Current is FailureScreen, 60f, "result of a missed shot");
                 if (Router.Current is FailureScreen) break;
             }
@@ -152,8 +151,7 @@ namespace DominoSmash.App
             yield return Wait(0.6f);
             Router.CloseAllModals();
             yield return ReachAiming();
-            AimAway(_app.Session, 0);
-            _app.Fire();
+            yield return MissAll(0);
             yield return WaitFor(() => Router.Current is FailureScreen || Router.Current is VictoryScreen, 60f, "endless result");
             if (Router.Current is FailureScreen)
             {
@@ -169,6 +167,21 @@ namespace DominoSmash.App
         }
 
         /// <summary>Aims well away from the level so the shot misses (different corners on each try).</summary>
+        private IEnumerator MissAll(int attempt)
+        {
+            LevelSession session = _app.Session;
+            float end = Time.realtimeSinceStartup + 25f;
+            while (session.IsPlaying && session.ShotsUsed < session.ShotsAvailable && Time.realtimeSinceStartup < end)
+            {
+                if (session.CanLaunch)
+                {
+                    AimAway(session, attempt);
+                    _app.Fire();
+                }
+                yield return null;
+            }
+        }
+
         private static void AimAway(LevelSession session, int attempt)
         {
             CannonDefinition c = session.Level.cannon;
